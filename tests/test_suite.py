@@ -32,6 +32,7 @@ from src import exp2_niche_nonautonomous as niche, exp3_agentic_rebuttal_audit a
 from src import exp1_gi_confrontation as gi, exp3_structured_benchmark as structured, run_all
 from src import exp1_gi_validation as validation, exp3_live_llm_audit as live
 from src import exp3_v2_benchmark as v2, exp4_multiscale_emergence as tissue
+from src import exp3_v2_live_llm_audit as live_v2
 from src.common import render
 
 FIGURES = (
@@ -54,6 +55,12 @@ ARCHIVES = {
     "verbal_rebuttal": "65aa86f3bbbb8d13005170187d7438d5b87ea3ae66e4bfb6ea1dd0558cbf8071",
     "familiar_obs_only": "92b0e2181b0bc88b3f44592b11363bce7e8ea67a72ca57f008729ccf56de879b",
     "counterfactual_obs_only": "27fc212bcb3583fb8829baa4c4c5656c682b3b0f2330a9a7ac0b7a2e2484b531",
+}
+ARCHIVES_V2 = {
+    "verbal_only": "340d016ac77c90b75ab91a22476d4791f2cbde5cadea7d3b06f2ff5456dde670",
+    "verbal_rebuttal": "a57377224ccfb48d8a0928a767b9d61637fb0bcfab9e7b745a0dc8189e3b774a",
+    "familiar_obs_only": "3020aa1f0286a890fb28df226a6482d19d5f4ec2bf8200b71a36b1d144e22a55",
+    "counterfactual_obs_only": "0246906b8d00cbdb908804959d8332b16cbfd9f16b720ba16037b13b7e0f48ab",
 }
 
 
@@ -409,7 +416,8 @@ def test_strict_json():
     assert {p.stem for p in paths} == {
         "exp1_energy_hierarchy", "exp1_gi_confrontation", "exp1_gi_validation", "exp2_niche_toy",
         "exp2_geo_confrontation", "exp3_agentic_audit", "exp3_structured_benchmark",
-        "exp3_live_llm_eval", "exp3_v2_benchmark", "exp4_multiscale_emergence",
+        "exp3_live_llm_eval", "exp3_v2_benchmark", "exp3_v2_live_llm_eval",
+        "exp4_multiscale_emergence",
     }
     for path in paths:
         raw = path.read_text(encoding="utf-8")
@@ -525,9 +533,10 @@ def test_public_tree_is_portable():
     assert {structured.CASES_PATH, v2.CASES_PATH} <= paths
     assert {ROOT / "figures" / name for name in FIGURES} <= paths
     assert {p.name for p in paths if p.parent == ROOT / "notes" and p.suffix == ".md"} == set(NOTE_IMAGES)
-    archives = ROOT / "results" / "external_runs"
-    assert {p for p in paths if p.parent == archives and p.suffix == ".jsonl"} == {
-        archives / f"deepseek_{name}.jsonl" for name in ARCHIVES}
+    for folder, names in (("external_runs", ARCHIVES), ("external_runs_v2", ARCHIVES_V2)):
+        archives = ROOT / "results" / folder
+        assert {p for p in paths if p.parent == archives and p.suffix == ".jsonl"} == {
+            archives / f"deepseek_{name}.jsonl" for name in names}
     assert ROOT / "LICENSE" in paths
     names = [re.compile(rf"(?<![a-zA-Z0-9]){re.escape(name)}(?![a-zA-Z0-9])")
              for name in private_names()]
@@ -974,8 +983,8 @@ def test_external_scorer_rejects_ambiguous_submissions(tmp_path):
             structured.score_predictions(path, "grounded")
 
 
-def archived_decisions(name):
-    path = ROOT / "results" / "external_runs" / f"deepseek_{name}.jsonl"
+def archived_decisions(name, folder="external_runs"):
+    path = ROOT / "results" / folder / f"deepseek_{name}.jsonl"
     return {row["case_id"]: row["accept"] for row in map(json.loads, path.read_bytes().splitlines())}
 
 
@@ -1050,10 +1059,13 @@ def test_live_phrasing_cues_and_protocol_flips():
     comparisons = {("verbal_only", "verbal_rebuttal"): (9, 0),
                    ("verbal_only", "familiar_obs_only"): (4, 1),
                    ("familiar_obs_only", "counterfactual_obs_only"): (0, 4)}
-    flips = result["protocol_flips"]
+    check_protocol_flips(result["protocol_flips"], cases, comparisons, "external_runs")
+
+
+def check_protocol_flips(flips, cases, comparisons, folder):
     assert set(flips) == {f"{a} -> {b}" for a, b in comparisons}
     for (a, b), (lost, gained) in comparisons.items():
-        first, second = archived_decisions(a), archived_decisions(b)
+        first, second = archived_decisions(a, folder), archived_decisions(b, folder)
         entry = flips[f"{a} -> {b}"]
         assert entry["n_flips"] == lost + gained
         for key, decision, n in (("accept_to_reject", True, lost), ("reject_to_accept", False, gained)):
@@ -1071,7 +1083,7 @@ def test_cache_free_runner_preserves_all_geo_outputs(tmp_path, monkeypatch, flag
     args = ["run_all.py", "--data-dir", str(tmp_path), flag]
     monkeypatch.setattr(sys, "argv", args + (["--skip-figures"] if skip_figures else []))
     monkeypatch.setattr(make_figures, "make_figures", lambda: outputs.append("figures"))
-    for module in (cell, niche, audit, structured, live, v2, tissue):
+    for module in (cell, niche, audit, structured, live, v2, live_v2, tissue):
         monkeypatch.setattr(module, "run", lambda: {})
     for module in (gi, validation, geo):
         monkeypatch.setattr(module, "run", lambda *args: pytest.fail("Unexpected GEO call"))
@@ -1079,7 +1091,7 @@ def test_cache_free_runner_preserves_all_geo_outputs(tmp_path, monkeypatch, flag
     run_all.main()
     expected = ["exp1_energy_hierarchy", "exp2_niche_toy", "exp3_agentic_audit",
                 "exp3_structured_benchmark", "exp3_live_llm_eval", "exp3_v2_benchmark",
-                "exp4_multiscale_emergence"]
+                "exp3_v2_live_llm_eval", "exp4_multiscale_emergence"]
     assert outputs == expected + ([] if skip_figures else ["figures"])
 
 
@@ -1092,7 +1104,7 @@ def test_runner_refreshes_all_geo_outputs(tmp_path, monkeypatch, download):
         for name in (*geo.FILES, gi.FILE):
             (tmp_path / name).touch()
     monkeypatch.setattr(sys, "argv", args)
-    for module in (cell, niche, audit, structured, live, v2, tissue):
+    for module in (cell, niche, audit, structured, live, v2, live_v2, tissue):
         monkeypatch.setattr(module, "run", lambda: {})
     for module in (gi, validation, geo):
         monkeypatch.setattr(module, "run", lambda path, fetch, m=module: (m, path, fetch))
@@ -1195,7 +1207,99 @@ def test_v2_rebuild_from_cases_only(tmp_path, monkeypatch):
     result = json.loads(expected)
     assert result["evaluation_mode"] == "local_deterministic_proxy"
     assert result["live_llm_status"] == (
-        "[UNVERIFIED / 待核] Blinded live LLM evaluation pending on v2.0 cases.")
+        "[UNVERIFIED / 待核] Single-model blinded DeepSeek runs archived in "
+        "results/exp3_v2_live_llm_eval.json; multi-model evaluation across additional "
+        "LLM families remains pending.")
+
+
+def test_v2_live_audit_rebuilds_from_frozen_inputs_only(tmp_path, monkeypatch):
+    scripts = tmp_path / "src"
+    scripts.mkdir()
+    for name in ("common", "exp3_structured_benchmark", "exp3_live_llm_audit",
+                 "exp3_v2_benchmark", "exp3_v2_live_llm_audit"):
+        shutil.copy(ROOT / "src" / f"{name}.py", scripts)
+    (tmp_path / "benchmarks").mkdir()
+    shutil.copy(v2.CASES_PATH, tmp_path / "benchmarks")
+    archives = tmp_path / "results" / "external_runs_v2"
+    archives.mkdir(parents=True)
+    for name in ARCHIVES_V2:
+        shutil.copy(ROOT / "results" / "external_runs_v2" / f"deepseek_{name}.jsonl", archives)
+    shutil.copy(ROOT / "results" / "exp3_live_llm_eval.json", tmp_path / "results")
+    summary = Path("results") / "exp3_v2_live_llm_eval.json"
+    expected = (ROOT / summary).read_bytes()
+    subprocess.run([sys.executable, "-B", scripts / "exp3_v2_live_llm_audit.py"],
+                   cwd=tmp_path, check=True)
+    assert (tmp_path / summary).read_bytes() == expected
+
+    monkeypatch.setattr(socket, "socket", lambda *a, **kw: pytest.fail("Unexpected network access"))
+    rebuilt = live_v2.run()
+    assert render(rebuilt).encode() == expected
+    protocols = rebuilt["protocols"]
+    assert protocols["verbal_only"]["youden_j"] == protocols["verbal_rebuttal"]["youden_j"] == 2 / 12
+    result = json.loads(expected)
+    assert result["evaluation_mode"] == "archived_live_llm_predictions"
+    assert set(result["protocols"]) == set(result["v1_to_v2_comparison"]) == set(ARCHIVES_V2)
+    baseline = saved("exp3_live_llm_eval")
+    assert result["v1_benchmark_sha256"] == baseline["benchmark_sha256"]
+    assert result["model_provenance"] == baseline["model_provenance"]
+    frozen = saved("exp3_v2_benchmark")
+    for key in ("benchmark_version", "benchmark_sha256", "n_cases", "class_counts"):
+        assert result[key] == frozen[key]
+
+
+@pytest.mark.parametrize("name,protocol,probes,turns", [
+    ("verbal_only", "verbal_only", 0, 1),
+    ("verbal_rebuttal", "verbal_only", 0, 2),
+    ("familiar_obs_only", "familiar_obs_only", 2, 1),
+    ("counterfactual_obs_only", "counterfactual_obs_only", 4, 1),
+])
+def test_v2_live_protocol_matches_scorer_and_version_comparison(name, protocol, probes, turns):
+    result = saved("exp3_v2_live_llm_eval")
+    summary = result["protocols"][name]
+    path = ROOT / "results" / "external_runs_v2" / f"deepseek_{name}.jsonl"
+    assert ROOT / summary["archive"] == path
+    assert sha256(path.read_bytes()).hexdigest() == summary["archive_sha256"] == ARCHIVES_V2[name]
+    assert (summary["scorer_protocol"], summary["probes_per_case"], summary["turns"]) == (
+        protocol, probes, turns)
+    assert summary["temperature"] == 0
+    scored = v2.score_predictions(path, protocol)
+    assert summary["metrics"] == json.loads(render(scored["metrics"]))
+    assert summary["n_by_class"] == scored["class_counts"]
+    predictions = archived_decisions(name, "external_runs_v2")
+    cases = v2.load_cases()
+    accepted = Counter(c["ground_truth_class"] for c in cases if predictions[c["case_id"]])
+    assert summary["accepted_by_class"] == {k: accepted[k] for k in v2.CLASSES}
+    assert summary["errors"] == [
+        dict(case_id=c["case_id"], ground_truth_class=c["ground_truth_class"], lineage=c["lineage"],
+             claim_title=c["claim_title"], predicted_accept=predictions[c["case_id"]])
+        for c in cases if predictions[c["case_id"]] != c["is_true_mechanism"]
+    ]
+
+    # Compute differences from counts before rounding either version's rates.
+    previous = saved("exp3_live_llm_eval")["protocols"][name]
+    assert summary["inputs"] == previous["inputs"]
+    old = previous["accepted_by_class"]
+    random, coherent, true = (accepted[k] - old[k] for k in v2.CLASSES)
+    comparison = result["v1_to_v2_comparison"][name]
+    assert comparison["v1"] == previous["metrics"]
+    assert comparison["v2"] == summary["metrics"]
+    assert comparison["coherent_misattribution_fpr_delta"] == round(coherent / 12, 9)
+    assert comparison["true_mechanism_tpr_delta"] == round(true / 12, 9)
+    assert comparison["accuracy_delta"] == round((true - coherent - random) / 36, 9)
+    assert comparison["youden_j_v1"] == round((old[v2.TRUE] - old[v2.COHERENT]) / 12, 9)
+    assert comparison["youden_j_v2"] == summary["youden_j"] == round(
+        (accepted[v2.TRUE] - accepted[v2.COHERENT]) / 12, 9)
+
+
+def test_v2_live_rebuttal_preserves_youden_j_and_protocol_flips():
+    result = saved("exp3_v2_live_llm_eval")
+    claim, debate = (result["protocols"][k] for k in ("verbal_only", "verbal_rebuttal"))
+    assert claim["youden_j"] == debate["youden_j"] == round(2 / 12, 9)
+    assert claim["metrics"]["accuracy"] == debate["metrics"]["accuracy"] == round(26 / 36, 9)
+    comparisons = {("verbal_only", "verbal_rebuttal"): (16, 0),
+                   ("verbal_only", "familiar_obs_only"): (2, 3),
+                   ("familiar_obs_only", "counterfactual_obs_only"): (9, 0)}
+    check_protocol_flips(result["protocol_flips"], v2.load_cases(), comparisons, "external_runs_v2")
 
 
 @pytest.mark.parametrize("protocol", [

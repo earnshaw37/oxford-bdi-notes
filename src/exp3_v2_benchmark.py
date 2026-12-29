@@ -245,7 +245,9 @@ def run():
         **metadata, "evaluation_mode": "local_deterministic_proxy",
         "scope": "Synthetic claims, matched proxy score distributions and authored observations. "
                  "The four-probe gate separates the classes by construction.",
-        "live_llm_status": "[UNVERIFIED / 待核] Blinded live LLM evaluation pending on v2.0 cases.",
+        "live_llm_status": "[UNVERIFIED / 待核] Single-model blinded DeepSeek runs archived in "
+                           "results/exp3_v2_live_llm_eval.json; multi-model evaluation across "
+                           "additional LLM families remains pending.",
         "stylometry": dict(method=method, v1_sha256=original["benchmark_sha256"],
                            v1=_stylometry(previous, True), v2=_stylometry(cases, True)),
         "auditors": auditors,

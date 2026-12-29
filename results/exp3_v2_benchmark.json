@@ -57,7 +57,7 @@
     "surface_coherent_misattribution": 12
   },
   "evaluation_mode": "local_deterministic_proxy",
-  "live_llm_status": "[UNVERIFIED / 待核] Blinded live LLM evaluation pending on v2.0 cases.",
+  "live_llm_status": "[UNVERIFIED / 待核] Single-model blinded DeepSeek runs archived in results/exp3_v2_live_llm_eval.json; multi-model evaluation across additional LLM families remains pending.",
   "n_cases": 36,
   "probe_sensitivity": {
     "curve": [

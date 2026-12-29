@@ -69,13 +69,13 @@ def row(panel, y, name, xs, values, *, header=False, left=.035, colors=None, siz
         label(panel, x, y, value, align="center", color=color, size=size, bold=header)
 
 
-def matrix(panel, rect, values, names, columns, *, rates=False):
+def matrix(panel, rect, values, names, columns, *, rates=False, previous=None):
     """Shade negative R² and false positives orange. Cap negative R² shading at −1."""
     ax = panel.add_axes(rect)
     cmap = LinearSegmentedColormap.from_list("score", ["#F2BE93", "#F6F8FA", "#80BEDD"])
     shades = np.array(values)
     if rates:
-        shades[:, :2] *= -1
+        shades[:, 0] *= -1  # Coherent FPR is the only false-positive column.
     ax.imshow(shades, cmap=cmap, norm=TwoSlopeNorm(0, -1, 1), aspect="auto",
               interpolation="nearest")
     ax.set_xticks(range(len(columns)), columns, fontweight="bold", fontsize=9.5 if rates else 10)
@@ -87,11 +87,13 @@ def matrix(panel, rect, values, names, columns, *, rates=False):
         if i:
             ax.axhline(i - .5, color="white", lw=4 if i == 2 and not rates else 1)
         for j, value in enumerate(line):
-            if rates:
+            if previous is not None:
+                text = f"{previous[i][j]:.0%} → {value:.0%}"
+            elif rates:
                 text = f"{value:.0%}" if value in (0, 1) else f"{value:.1%}"
             else:
                 text = number(value, signed=True)
-            ax.text(j, i, text, ha="center", va="center", fontsize=11,
+            ax.text(j, i, text, ha="center", va="center", fontsize=10 if previous is not None else 11,
                     weight="bold" if rates or i == 2 else "normal")
     for j in range(1, len(columns)):
         ax.axvline(j - .5, color="white", lw=4 if j == 2 and not rates else 1)
@@ -388,7 +390,7 @@ def debate_panel(panel, debate):
     ax.grid(axis="y")
 
 
-def benchmark_panel(panel, data, live):
+def benchmark_panel(panel, data, live, live_v2):
     auditors = {
         "coherence_single_agent": "Single-agent coherence",
         "symmetric_verbal_consensus": "Verbal consensus",
@@ -403,18 +405,30 @@ def benchmark_panel(panel, data, live):
         "familiar_obs_only": "Familiar observations",
         "counterfactual_obs_only": "Counterfactual observations",
     }
-    metrics = ["random_decoy_fpr", "coherent_misattribution_fpr", "true_mechanism_tpr", "accuracy"]
-    columns = ["Random FPR", "Coherent FPR", "True TPR", "Accuracy"]
-    label(panel, .035, .806, "Local deterministic proxies", bold=True, size=10)
-    values = [[data["auditors"][k][m] for m in metrics] for k in auditors]
-    matrix(panel, [.345, .555, .62, .228], values, list(auditors.values()), columns, rates=True)
-    rule(panel, .535)
-    label(panel, .035, .5, "Live DeepSeek protocols", bold=True, size=10)
-    values = [[live["protocols"][k]["metrics"][m] for m in metrics] for k in protocols]
-    matrix(panel, [.345, .325, .62, .152], values, list(protocols.values()), columns, rates=True)
+    metrics = ["coherent_misattribution_fpr", "true_mechanism_tpr", "accuracy"]
+    columns = ["Coherent FPR", "True TPR", "Accuracy"]
+
+    def rates(record):
+        if record["random_decoy_fpr"] != 0:
+            raise ValueError("The shared footnote requires zero random decoy FPR in every row.")
+        return [record[m] for m in metrics]
+
+    label(panel, .035, .810, f"Local deterministic proxies (v{data['benchmark_version']})",
+          bold=True, size=9.5)
+    values = [rates(data["auditors"][k]) for k in auditors]
+    matrix(panel, [.455, .577, .510, .210], values, list(auditors.values()), columns, rates=True)
+    rule(panel, .56)
+    versions = f"v{live['benchmark_version']} → v{live_v2['benchmark_version']}"
+    label(panel, .035, .527, f"Live DeepSeek protocols ({versions})", bold=True, size=9.5)
+    v1, v2 = [[rates(run["protocols"][k]["metrics"]) for k in protocols]
+              for run in (live, live_v2)]
+    matrix(panel, [.455, .352, .510, .152], v2, list(protocols.values()), columns,
+           rates=True, previous=v1)
+    label(panel, .035, .327, "Random decoy FPR was 0% across all protocols in both versions. "
+          f"Lower table colors show v{live_v2['benchmark_version']}.", size=9.5, color=MUTED)
     rule(panel, .303)
     curve = data["probe_sensitivity"]["curve"]
-    for x, metric, title in zip((.095, .58), metrics[1:3], ("Coherent FPR", "True mechanism TPR")):
+    for x, metric, title in zip((.095, .58), metrics[:2], ("Coherent FPR", "True mechanism TPR")):
         ax = panel.add_axes([x, .134, .365, .108])
         for budget, color, marker in [(2, BLUE, "o"), (3, ORANGE, "s"), (4, TEAL, "^")]:
             rows = [r for r in curve if r["probes_per_case"] == budget]
@@ -427,15 +441,15 @@ def benchmark_panel(panel, data, live):
     panel.legend(*ax.get_legend_handles_labels(), ncol=3, loc="center", bbox_to_anchor=(.51, .034))
 
 
-def rebuttal_and_audit(audit, benchmark, live):
+def rebuttal_and_audit(audit, benchmark, live, live_v2):
     debate = audit["debate"]
     rounds = debate["adversarial_skepticism"]["T"]
     fig, a, b = panels(
         ("Gaussian debate and the ROC curve", f"{rounds} rounds   ·   Verbal skepticism and independent counterfactual evidence"),
-        ("Frozen structured audit", f"{benchmark['n_cases']} authored cases   ·   "
+        ("Frozen structured audit", f"{benchmark['n_cases']} authored cases per version   ·   "
          f"{benchmark['class_counts']['cross_scale_true_mechanism']} per class   ·   Blinding was self-reported"))
     debate_panel(a, debate)
-    benchmark_panel(b, benchmark, live)
+    benchmark_panel(b, benchmark, live, live_v2)
     return fig
 
 
@@ -526,18 +540,17 @@ def multiscale_emergence(data):
     return fig
 
 
-FROZEN_FIGURES = {
+FIGURES = {
     "fig1_energy_and_gi.png": (energy_and_gi, "exp1_energy_hierarchy", "exp1_gi_confrontation",
                                "exp1_gi_validation"),
     "fig2_niche_and_deconvolution.png": (niche_and_deconvolution, "exp2_niche_toy"),
     "fig3_geo_spatial_stratification.png": (geo_spatial, "exp2_geo_confrontation"),
     "fig4_rebuttal_roc_and_audit.png": (rebuttal_and_audit, "exp3_agentic_audit",
-                                         "exp3_structured_benchmark", "exp3_live_llm_eval"),
-}
-FIGURES = {
-    **FROZEN_FIGURES,
+                                         "exp3_structured_benchmark", "exp3_live_llm_eval",
+                                         "exp3_v2_live_llm_eval"),
     "fig5_multiscale_emergence.png": (multiscale_emergence, "exp4_multiscale_emergence"),
 }
+FROZEN_FIGURES = FIGURES.keys() - {"fig4_rebuttal_roc_and_audit.png"}
 
 
 def make_figures(results_dir=ROOT / "results", output_dir=ROOT / "figures"):
