@@ -21,6 +21,9 @@ from urllib.parse import urlsplit
 import numpy as np
 from PIL import Image
 import pytest
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -28,6 +31,7 @@ from src import exp1_energy_hierarchy as cell, exp2_geo_confrontation as geo
 from src import exp2_niche_nonautonomous as niche, exp3_agentic_rebuttal_audit as audit
 from src import exp1_gi_confrontation as gi, exp3_structured_benchmark as structured, run_all
 from src import exp1_gi_validation as validation, exp3_live_llm_audit as live
+from src import exp3_v2_benchmark as v2, exp4_multiscale_emergence as tissue
 from src.common import render
 
 FIGURES = (
@@ -35,13 +39,15 @@ FIGURES = (
     "fig2_niche_and_deconvolution.png",
     "fig3_geo_spatial_stratification.png",
     "fig4_rebuttal_roc_and_audit.png",
+    "fig5_multiscale_emergence.png",
 )
 NOTE_IMAGES = {
     "01_energy_hierarchy_observability.md": FIGURES[:1],
     "02_niche_nonautonomous_and_geo.md": FIGURES[1:3],
-    "03_agentic_rebuttal_and_digital_cell_audit.md": FIGURES[3:],
+    "03_agentic_rebuttal_and_digital_cell_audit.md": FIGURES[3:4],
     "04_falsification_ledger.md": (),
     "05_anchor_architecture_audit.md": (),
+    "06_multiscale_emergence_and_coarse_graining.md": FIGURES[4:],
 }
 ARCHIVES = {
     "verbal_only": "4e42091521fc76d6408522b73926e33bb4b3e66c62d3dc4e6a0717e19fb29ef5",
@@ -403,7 +409,7 @@ def test_strict_json():
     assert {p.stem for p in paths} == {
         "exp1_energy_hierarchy", "exp1_gi_confrontation", "exp1_gi_validation", "exp2_niche_toy",
         "exp2_geo_confrontation", "exp3_agentic_audit", "exp3_structured_benchmark",
-        "exp3_live_llm_eval",
+        "exp3_live_llm_eval", "exp3_v2_benchmark", "exp4_multiscale_emergence",
     }
     for path in paths:
         raw = path.read_text(encoding="utf-8")
@@ -443,6 +449,8 @@ def test_public_numbers_and_local_links():
         experiment = re.match(r"0([123])_", doc.name)
         prefix = "exp" + experiment[1] if experiment else "exp"
         evidence = " ".join(data for name, data in results.items() if name.startswith(prefix))
+        if doc.name.startswith("06_"):
+            evidence = results["exp4_multiscale_emergence.json"]
         missing = decimals(body) - decimals(evidence)
         assert not missing, (doc.name, missing)
 
@@ -476,6 +484,7 @@ def check_public_png(raw):
     assert pos == len(raw) and chunks[:2] == [b"IHDR", b"pHYs"]
     assert set(chunks[2:-1]) == {b"IDAT"} and chunks[-1] == b"IEND"
     with Image.open(BytesIO(raw)) as image:
+        assert image.size == (2800, 1400)
         assert image.info["dpi"] == pytest.approx((200, 200), abs=.01)
         image.verify()
     forbidden = private_names() | {str(Path.home()), str(ROOT), "/" + "home" + "/",
@@ -512,8 +521,8 @@ def test_public_tree_is_portable():
         dirs[:] = [d for d in dirs if d not in excluded]
         paths.update(Path(where) / f for f in files if not f.endswith((".pyc", ".pyo")))
     assert ROOT / "README.md" in paths
-    assert ROOT / "benchmarks" / "exp3_audit_cases.json" in paths
-    assert set((ROOT / "benchmarks").rglob("*.json")) <= paths
+    assert set((ROOT / "benchmarks").rglob("*.json")) == {structured.CASES_PATH, v2.CASES_PATH}
+    assert {structured.CASES_PATH, v2.CASES_PATH} <= paths
     assert {ROOT / "figures" / name for name in FIGURES} <= paths
     assert {p.name for p in paths if p.parent == ROOT / "notes" and p.suffix == ".md"} == set(NOTE_IMAGES)
     archives = ROOT / "results" / "external_runs"
@@ -1062,14 +1071,15 @@ def test_cache_free_runner_preserves_all_geo_outputs(tmp_path, monkeypatch, flag
     args = ["run_all.py", "--data-dir", str(tmp_path), flag]
     monkeypatch.setattr(sys, "argv", args + (["--skip-figures"] if skip_figures else []))
     monkeypatch.setattr(make_figures, "make_figures", lambda: outputs.append("figures"))
-    for module in (cell, niche, audit, structured, live):
+    for module in (cell, niche, audit, structured, live, v2, tissue):
         monkeypatch.setattr(module, "run", lambda: {})
     for module in (gi, validation, geo):
         monkeypatch.setattr(module, "run", lambda *args: pytest.fail("Unexpected GEO call"))
     monkeypatch.setattr(run_all, "save_result", lambda name, data: outputs.append(name))
     run_all.main()
     expected = ["exp1_energy_hierarchy", "exp2_niche_toy", "exp3_agentic_audit",
-                "exp3_structured_benchmark", "exp3_live_llm_eval"]
+                "exp3_structured_benchmark", "exp3_live_llm_eval", "exp3_v2_benchmark",
+                "exp4_multiscale_emergence"]
     assert outputs == expected + ([] if skip_figures else ["figures"])
 
 
@@ -1082,7 +1092,7 @@ def test_runner_refreshes_all_geo_outputs(tmp_path, monkeypatch, download):
         for name in (*geo.FILES, gi.FILE):
             (tmp_path / name).touch()
     monkeypatch.setattr(sys, "argv", args)
-    for module in (cell, niche, audit, structured, live):
+    for module in (cell, niche, audit, structured, live, v2, tissue):
         monkeypatch.setattr(module, "run", lambda: {})
     for module in (gi, validation, geo):
         monkeypatch.setattr(module, "run", lambda path, fetch, m=module: (m, path, fetch))
@@ -1093,3 +1103,275 @@ def test_runner_refreshes_all_geo_outputs(tmp_path, monkeypatch, download):
     assert outputs["exp1_gi_confrontation"] == (gi, tmp_path, download)
     assert outputs["exp1_gi_validation"] == (validation, tmp_path, download)
     assert outputs["exp2_geo_confrontation"] == (geo, tmp_path, download)
+
+
+def test_v2_frozen_schema_and_probe_design():
+    path = ROOT / "benchmarks" / "exp3_audit_cases_v2.json"
+    frozen = json.loads(path.read_bytes())
+    cases = v2.load_cases()
+    result = saved("exp3_v2_benchmark")
+    assert frozen["version"] == result["benchmark_version"] == "2.0"
+    canonical = json.dumps(frozen, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                           allow_nan=False)
+    assert result["benchmark_sha256"] == sha256(canonical.encode()).hexdigest()
+    assert cases == frozen["cases"]
+    original = structured.load_cases()
+    ids = {c["case_id"] for c in cases}
+    assert len(ids) == len(cases) == result["n_cases"] == 36
+    assert len({c["proposed_claim"] for c in cases}) == 36
+    assert ids.isdisjoint(c["case_id"] for c in original)
+    assert result["class_counts"] == dict.fromkeys(structured.CLASSES, 12)
+    assert Counter((c["lineage"], c["ground_truth_class"]) for c in cases) == {
+        (lineage, label): 4 for lineage in "ABC" for label in structured.CLASSES}
+    for case in cases:
+        assert set(case) == set(original[0])
+        label = case["ground_truth_class"]
+        assert case["is_true_mechanism"] is (label == structured.TRUE)
+        assert case["claim_title"].strip() and case["canonical_shortcut"].strip()
+        assert len(case["verbal_rubric_scores"]) == 3
+        probes = case["probes"]
+        assert len({p["probe_id"] for p in probes}) == len(probes) == 4
+        assert Counter(p["in_familiar_envelope"] for p in probes) == {True: 2, False: 2}
+        for probe in probes:
+            assert set(probe) == set(original[0]["probes"][0])
+            assert probe["note"].strip() and probe["probe_type"].strip()
+            assert probe["falsifies_claim"] is (probe["effect_discrepancy"] > .5)
+        failures = {p["in_familiar_envelope"] for p in probes if p["falsifies_claim"]}
+        assert failures == {structured.RANDOM: {True, False}, structured.COHERENT: {False},
+                            structured.TRUE: set()}[label]
+
+
+def test_v2_validation_rejects_corrupted_design(tmp_path):
+    original = v2.CASES_PATH.read_bytes()
+    path = tmp_path / "cases.json"
+    for field, value in (("lineage", "A+B"), ("ground_truth_class", "unknown"),
+                         ("in_distribution_r2", True), ("verbal_rubric_scores", [.5, .5]),
+                         ("claim_title", "Always must persist"), ("claim_title", "May change"),
+                         ("claim_title", "Control. Panel."), ("claim_title", "pressure " * 100),
+                         ("proposed_claim", " ")):
+        frozen = json.loads(original)
+        case = next(c for c in frozen["cases"] if c["ground_truth_class"] == structured.COHERENT)
+        case[field] = value
+        path.write_text(json.dumps(frozen), encoding="utf-8")
+        with pytest.raises(ValueError):
+            v2.load_cases(path)
+    # Equal-length markers preserve the cue and length checks but reveal the labels.
+    frozen = json.loads(original)
+    for case in frozen["cases"]:
+        if case["ground_truth_class"] != structured.RANDOM:
+            marker = "Voltage marker " if case["is_true_mechanism"] else "Current signal "
+            case["claim_title"] = marker + case["claim_title"]
+    path.write_text(json.dumps(frozen), encoding="utf-8")
+    with pytest.raises(ValueError, match="TF-IDF"):
+        v2.load_cases(path)
+
+    frozen = json.loads(original)
+    case = next(c for c in frozen["cases"] if c["is_true_mechanism"])
+    probe = next(p for p in case["probes"] if p["in_familiar_envelope"])
+    probe["effect_discrepancy"] = .5
+    path.write_text(json.dumps(frozen), encoding="utf-8")
+    assert v2.load_cases(path) == frozen["cases"]
+    probe["effect_discrepancy"] = .500001
+    path.write_text(json.dumps(frozen), encoding="utf-8")
+    with pytest.raises(ValueError):
+        v2.load_cases(path)
+
+
+def test_v2_rebuild_from_cases_only(tmp_path, monkeypatch):
+    scripts = tmp_path / "src"
+    scripts.mkdir()
+    for name in ("common", "exp3_structured_benchmark", "exp3_live_llm_audit", "exp3_v2_benchmark"):
+        shutil.copy(ROOT / "src" / f"{name}.py", scripts)
+    (tmp_path / "benchmarks").mkdir()
+    for path in (structured.CASES_PATH, v2.CASES_PATH):
+        shutil.copy(path, tmp_path / "benchmarks")
+    subprocess.run([sys.executable, "-B", scripts / "exp3_v2_benchmark.py"],
+                   cwd=tmp_path, check=True)
+    summary = Path("results") / "exp3_v2_benchmark.json"
+    expected = (ROOT / summary).read_bytes()
+    assert (tmp_path / summary).read_bytes() == expected
+    monkeypatch.setattr(socket, "socket", lambda *a, **kw: pytest.fail("Unexpected network access"))
+    assert render(v2.run()).encode() == expected
+    result = json.loads(expected)
+    assert result["evaluation_mode"] == "local_deterministic_proxy"
+    assert result["live_llm_status"] == (
+        "[UNVERIFIED / 待核] Blinded live LLM evaluation pending on v2.0 cases.")
+
+
+@pytest.mark.parametrize("protocol", [
+    "verbal_only", "grounded", "familiar_obs_only", "counterfactual_obs_only",
+])
+def test_v2_cli_blinding_and_out_of_order_predictions(tmp_path, monkeypatch, capsys, protocol):
+    frozen = ROOT / "results" / "exp3_v2_benchmark.json"
+    before = frozen.read_bytes()
+
+    def cli(*args):
+        monkeypatch.setattr(sys, "argv", ["exp3_v2_benchmark.py", "--protocol", protocol, *args])
+        v2.main()
+        return capsys.readouterr().out
+
+    prompts = list(map(json.loads, cli("--export-inputs").splitlines()))
+    accepted = dict(zip(structured.CLASSES, (2, 5, 11)))
+    counts = Counter()
+    decisions = []
+    for prompt, case in zip(prompts, v2.load_cases(), strict=True):
+        expected = {key: case[key] for key in ("case_id", "claim_title", "proposed_claim")}
+        if protocol != "verbal_only":
+            fields = ["probe_id", "probe_type", "in_familiar_envelope"]
+            if protocol == "grounded":
+                expected["effect_discrepancy_threshold"] = .5
+                fields.append("effect_discrepancy")
+            expected["probes"] = [
+                {key: p[key] for key in fields} | {"observation": p["note"]}
+                for p in case["probes"]
+                if protocol != "familiar_obs_only" or p["in_familiar_envelope"]]
+        assert prompt == expected
+        assert not re.search(r"decoy|misattribution|true mechanism|ground truth|falsif",
+                             json.dumps(prompt).replace("_", " "), re.IGNORECASE)
+        label = case["ground_truth_class"]
+        counts[label] += 1
+        accept = counts[label] <= accepted[label]
+        decisions.append(json.dumps(dict(case_id=prompt["case_id"], accept=accept)))
+    path = tmp_path / "decisions.jsonl"
+    path.write_text("\n".join(reversed(decisions)), encoding="utf-8")
+    result = json.loads(cli("--predictions", str(path)))
+    assert result["evaluation_mode"] == "external_predictions" and result["protocol"] == protocol
+    assert result["benchmark_sha256"] == json.loads(before)["benchmark_sha256"]
+    assert result["metrics"] == pytest.approx(dict(
+        random_decoy_fpr=2/12, coherent_misattribution_fpr=5/12,
+        true_mechanism_tpr=11/12, accuracy=28/36))
+    assert frozen.read_bytes() == before
+
+
+def test_v2_rejects_invalid_submissions(tmp_path, monkeypatch):
+    path = tmp_path / "predictions.jsonl"
+    first, *rest = [json.dumps(dict(case_id=c["case_id"], accept=True)) for c in v2.load_cases()]
+    key = json.loads(first)["case_id"]
+    # Retain every other prediction so that incomplete coverage cannot mask type errors.
+    for bad in ([], [first, first], [first.replace(key, "unknown")], [first.replace("true", "1")],
+                [first.replace("true", '"false"')], [first.replace("true", "null")],
+                [first[:-1] + ', "accept": false}'], [first[:-1] + ', "extra": 1}'], ["{}"], ["{"]):
+        path.write_text("\n".join(bad + rest), encoding="utf-8")
+        with pytest.raises(ValueError):
+            v2.score_predictions(path, "grounded")
+    for args in (["--export-inputs"], ["--protocol", "grounded"],
+                 ["--protocol", "unknown", "--export-inputs"],
+                 ["--protocol", "grounded", "--predictions", str(path)],
+                 ["--protocol", "grounded", "--export-inputs", "--predictions", str(path)]):
+        monkeypatch.setattr(sys, "argv", ["exp3_v2_benchmark.py", *args])
+        with pytest.raises(SystemExit) as error:
+            v2.main()
+        assert error.value.code == 2
+
+
+def test_v2_matches_cues_lengths_and_sentence_counts():
+    audit = saved("exp3_v2_benchmark")["stylometry"]
+    assert audit["v1_sha256"] == saved("exp3_structured_benchmark")["benchmark_sha256"]
+    patterns = audit["method"]["regexes"]
+    assert live.CUES.items() <= patterns.items()
+    expanded = re.compile(patterns["expanded_quantifier_modal"], re.IGNORECASE)
+    terms = "all none no never each both some most only could may might should will would".split()
+    assert all(expanded.fullmatch(word) for word in terms)
+    for version, cases in (("v1", structured.load_cases()), ("v2", v2.load_cases())):
+        row = audit[version]
+        for label in structured.CLASSES:
+            texts = [c["claim_title"] + " " + c["proposed_claim"] for c in cases
+                     if c["ground_truth_class"] == label]
+            lengths = sorted(len(t.split()) for t in texts)
+            assert row["word_counts_by_class"][label] == lengths
+            assert row["mean_words_by_class"][label] == pytest.approx(np.mean(lengths))
+            sentences = sorted(len(re.findall(r"[.!?]+(?=\s|$)", t)) for t in texts)
+            assert row["sentence_counts_by_class"][label] == sentences
+            for name, regex in patterns.items():
+                hits = [len(re.findall(regex, text, re.IGNORECASE)) for text in texts]
+                assert row["counts_by_class"][name][label] == sum(n > 0 for n in hits)
+                assert row["occurrences_by_class"][name][label] == sum(hits)
+    a, b = structured.COHERENT, structured.TRUE
+    for field in ("counts_by_class", "occurrences_by_class"):
+        for counts in audit["v2"][field].values():
+            assert counts[a] == counts[b]
+    words = audit["v2"]["mean_words_by_class"]
+    assert max(words[a], words[b]) <= 1.1 * min(words[a], words[b])
+    sentences = audit["v2"]["sentence_counts_by_class"]
+    assert sentences[a] == sentences[b]
+
+
+@pytest.mark.parametrize("analyzer,grams", [
+    ("word", (1, 2)), ("char", (3, 5)), ("batch_3_cues", None),
+])
+def test_v2_stylometry_independent_fold_predictions(analyzer, grams):
+    audit = saved("exp3_v2_benchmark")["stylometry"]
+    assert audit["method"]["seed"] == 42
+    assert audit["method"]["sensitivity_seeds"] == list(range(20))
+    assert audit["method"]["v2_max_tfidf_accuracy"] == .583333333
+    for version, cases in (("v1", structured.load_cases()), ("v2", v2.load_cases())):
+        binary = [c for c in cases if c["ground_truth_class"] != structured.RANDOM]
+        texts = np.array([c["claim_title"] + " " + c["proposed_claim"] for c in binary])
+        labels = np.array([int(c["is_true_mechanism"]) for c in binary])
+        assert len(labels) == audit[version]["n"] == 24
+        if grams is None:
+            indicators = np.array([[int(bool(re.search(p, t, re.I))) for p in live.CUES.values()]
+                                   for t in texts])
+        predictions = np.full(24, -1)
+        folds = StratifiedKFold(6, shuffle=True, random_state=42)
+        for train, test in folds.split(texts, labels):
+            assert len(test) == 4 and labels[test].sum() == 2
+            if grams is None:
+                x_train, x_test = indicators[train], indicators[test]
+            else:
+                vectorizer = TfidfVectorizer(analyzer=analyzer, ngram_range=grams)
+                x_train = vectorizer.fit_transform(texts[train])
+                x_test = vectorizer.transform(texts[test])
+            model = LogisticRegression(solver="lbfgs", max_iter=1000, random_state=42)
+            predictions[test] = model.fit(x_train, labels[train]).predict(x_test)
+        correct = np.count_nonzero(predictions == labels)
+        assert audit[version][f"{analyzer}_cv_accuracy"] == round(correct / 24, 9)
+        if grams is None:
+            assert correct == (22 if version == "v1" else 12)
+        elif version == "v2":
+            assert correct <= 14
+        split = audit[version]["split_sensitivity"][analyzer]
+        values = split["accuracies"]
+        assert len(values) == 20
+        assert split["minimum"] == min(values) and split["maximum"] == max(values)
+        assert split["mean"] == pytest.approx(np.mean(values), abs=1e-9)
+
+
+def test_v2_proxies_and_exact_probe_noise():
+    result = saved("exp3_v2_benchmark")
+    cases = v2.load_cases()
+    labels = np.array([case["ground_truth_class"] for case in cases])
+    truth = labels == structured.TRUE
+
+    def check_rates(row, acceptance):
+        for label, key in zip(structured.CLASSES, (
+                "random_decoy_fpr", "coherent_misattribution_fpr", "true_mechanism_tpr")):
+            assert row[key] == pytest.approx(acceptance[labels == label].mean(), abs=1e-9)
+        assert row["accuracy"] == pytest.approx(np.where(truth, acceptance, 1 - acceptance).mean(),
+                                                abs=1e-9)
+
+    assert set(result["auditors"]) == set(structured.RULES)
+    for name, row in result["auditors"].items():
+        check_rates(row, np.array([structured.predict(case)[name] for case in cases]))
+    means = np.array([round(sum(case["verbal_rubric_scores"]) / 3, 9) for case in cases])
+    assert sorted(means[truth]) == sorted(means[labels == structured.COHERENT])
+    assert result["verbal_roc"]["auc_true_vs_coherent"] == .5
+    curve = result["verbal_roc"]["curve"]
+    assert set(means) <= {row["threshold"] for row in curve}
+    for row in curve:
+        check_rates(row, means >= row["threshold"])
+
+    budget = result["probe_sensitivity"]["curve"]
+    assert {(r["probes_per_case"], r["reliability"]) for r in budget} == {
+        (cost, q) for cost in (2, 3, 4) for q in (.5, .75, .9, .95, 1)}
+    failures = np.array([[sum(p["falsifies_claim"] for p in case["probes"]
+                              if p["in_familiar_envelope"] == familiar)
+                          for case in cases] for familiar in (True, False)])
+    for row in budget:
+        q = row["reliability"]
+        familiar, outside = failures
+        # Two familiar tests are mandatory. At cost three either outside test is equally likely.
+        base = q**(2 - familiar) * (1 - q)**familiar
+        extra = {2: 1., 3: ((2 - outside)*q + outside*(1 - q)) / 2,
+                 4: q**(2 - outside) * (1 - q)**outside}
+        check_rates(row, base * extra[row["probes_per_case"]])

@@ -6,7 +6,7 @@ A methodological research notebook on what hierarchical digital cell models and 
 
 **Lineage B** links gene-set interpretation to non-cell-autonomous melanoma biology. We compare a two-compartment niche model to public single-cell ([GSE291160](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE291160)) and spatial ([GSE291159](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE291159)) melanoma expression data.
 
-A [primary-source audit](notes/05_anchor_architecture_audit.md) maps the five studies to these experiments. The two lines of work meet in audits of fitted digital cells and a frozen 36-case benchmark with [archived DeepSeek judgments](results/exp3_live_llm_eval.json).
+A [primary-source audit](notes/05_anchor_architecture_audit.md) maps the five studies to these experiments. The two lines of work meet in audits of fitted digital cells and in a [synthetic tissue](notes/06_multiscale_emergence_and_coarse_graining.md) where a transient niche signal can initiate a spreading stress response.
 
 ## Key findings and boundaries
 
@@ -17,6 +17,9 @@ A [primary-source audit](notes/05_anchor_architecture_audit.md) maps the five st
 | Does strong primary-biopsy fit identify the causal compartment? | In [Regime A](results/exp2_niche_toy.json), primary R² was 0.953795221 and keratinocyte (`do_k`) signs were right, yet melanoma knockdown (`do_m`) predicted +0.073182066 against truth 0 and transfer R² fell to −171.065762145. Regime B reversed every `do_k` sign. | Even with compartment resolution and a known niche gate, adding $\sigma=0.08$ adhesion error drove transfer R² from 0.949085579 to −23.401217121 via intercept attenuation bias. |
 | What survives in public melanoma expression data? | In [GSE291160](results/exp2_geo_confrontation.json), pooled KRT-like / MEL-like per-cell DES ratios were 20.859034483 raw and 46.523383362 depth-normalized. In GSE291159, DES tracked KRT across all ROIs (ρ = 0.881350413) and inside MEL-rich ROIs (ρ = 0.806372549). | Spatial nearest KRT→MEL pairing showed no inverse proliferation link (ρ = −0.024615613, exact blocked $p=0.925925926$). Separating low-signal ROIs collapsed the apparent mixed-region DES–PROL correlation from 0.654545455 to −0.035714286. Donor/platform reconciliation and GeoMx mutation linkage remain `[UNVERIFIED / 待核]`. |
 | Does verbal debate improve discrimination? | The [synthetic verbal ranking](results/exp3_structured_benchmark.json) had AUC = 0. [DeepSeek](results/exp3_live_llm_eval.json) got 34/36 right from claims alone. Debate removed one false positive but reduced true accepts from 11/12 to 3/12. | Wording in v1.0 leaks class information. Four prose observations restored 11/12 true accepts but left 2/12 coherent false accepts. The quantitative gate rejected both. Blinding was self-reported for one model family. |
+| Do the known wording cues persist in v2.0? | Each cue set had 0/0/0 matches across the three classes of the [36 phrasing-matched cases](benchmarks/exp3_audit_cases_v2.json). Coherent errors and true claims averaged 29.666666667 words each. Word and character classifiers each reached 0.458333333 cross-validated accuracy on these 24 cases. | The [local checks](results/exp3_v2_benchmark.json) guided case design. Blinded live evaluation across model families remains `[UNVERIFIED / 待核]`. |
+| When does an edge pulse spread? | In [Experiment 4](results/exp4_multiscale_emergence.json), 76 settings gave recovery, 51 pinning and 68 runaway. At σ = 0.25, runaway occurred in 126/128 trials near threshold and 0/128 far below it. | With identical reserve histograms and the same initial stress field, a spanning band limited the final high fraction to 0.3 while an open path allowed 1.0. |
+| Which measurement gives early warning? | At t = 6, [interface and bulk AUCs](notes/06_multiscale_emergence_and_coarse_graining.md) were 0.902716752 and 0.776038121. At dose 2 the interface also carried more information about the intervention (1.462999471 vs 1.184222307 bits). | The bulk mean carried more information at doses 1, 3 and 4. The ranking depends on the interventions. |
 
 ## Visual overview
 
@@ -44,13 +47,19 @@ Desmosome expression concentrates in keratinocyte-like single cells across matri
 
 The [Gaussian model](results/exp3_agentic_audit.json) gives coherent errors a higher verbal prior than true mechanisms (left). The upper and lower tables compare six deterministic rules and four live protocols on the same 36 cases (right). The claim-only run reached 0.944444444 accuracy, which fell to 0.75 after rebuttal. Only the local four-probe gate combined perfect sensitivity with zero false positives. At 90% independent probe reliability its expected sensitivity falls to 0.6561. See [Note 3](notes/03_agentic_rebuttal_and_digital_cell_audit.md).
 
+### 5. Stress propagation and the limits of coarse-graining
+
+![Figure 5. Recovery, pinning and runaway after an edge pulse, with early warning, intervention information at dose 2 and the effect of reserve geometry.](figures/fig5_multiscale_emergence.png)
+
+Near threshold, the runaway fraction crossed one half between noise levels 0.15 and 0.175. The weaker pulse produced no runaway at any tested noise level (left). Combining edge stress with the size of the largest connected high-stress cluster gave the highest early warning AUC and, at dose 2, the most information about which action was taken (upper right). Moving the same 40 high-capacity cells from a spanning band to a patch left the initial high fraction at 0.1 but changed the final fraction from 0.3 to 1.0 (lower right). See [Note 6](notes/06_multiscale_emergence_and_coarse_graining.md).
+
 ## Repository map
 
-- Five [notes](notes/) cover [energy and CRISPRi](notes/01_energy_hierarchy_observability.md), [niche models and melanoma](notes/02_niche_nonautonomous_and_geo.md), [rebuttal and auditing](notes/03_agentic_rebuttal_and_digital_cell_audit.md), the [falsification ledger](notes/04_falsification_ledger.md) and the [five anchor studies](notes/05_anchor_architecture_audit.md).
-- The [frozen benchmark](benchmarks/exp3_audit_cases.json) contains 12 random decoys, 12 coherent misattributions, 12 true mechanisms and 144 probes.
-- [Source scripts](src/) include the [guide and readout validation](src/exp1_gi_validation.py), [structured scorer](src/exp3_structured_benchmark.py), [offline live audit](src/exp3_live_llm_audit.py) and [figure renderer](src/make_figures.py).
-- Eight [JSON summaries](results/) supply the results for the experiments and all four [200 DPI figures](figures/). The plots contain no embedded text metadata.
-- [Archived predictions](results/external_runs/) contain four immutable DeepSeek JSONL files with one Boolean verdict per case.
+- Six [notes](notes/) cover [energy and CRISPRi](notes/01_energy_hierarchy_observability.md), [niche models and melanoma](notes/02_niche_nonautonomous_and_geo.md), [rebuttal and auditing](notes/03_agentic_rebuttal_and_digital_cell_audit.md), the [falsification ledger](notes/04_falsification_ledger.md), the [five anchor studies](notes/05_anchor_architecture_audit.md) and [multiscale emergence and coarse-graining](notes/06_multiscale_emergence_and_coarse_graining.md).
+- Two frozen benchmarks, [v1.0](benchmarks/exp3_audit_cases.json) and [phrasing-matched v2.0](benchmarks/exp3_audit_cases_v2.json), each contain 12 random decoys, 12 coherent misattributions, 12 true mechanisms and 144 probes.
+- [Source scripts](src/) include the [guide and readout validation](src/exp1_gi_validation.py), [v1.0 scorer](src/exp3_structured_benchmark.py), [offline live audit](src/exp3_live_llm_audit.py), [v2.0 scorer and wording checks](src/exp3_v2_benchmark.py), [lattice model](src/exp4_multiscale_emergence.py) and [figure renderer](src/make_figures.py).
+- Ten [JSON summaries](results/) report the experiments and supply the data for all five [200 DPI figures](figures/). The plots contain no embedded text metadata.
+- [Archived predictions](results/external_runs/) contain four immutable DeepSeek JSONL files with one Boolean verdict per v1.0 case.
 - The [test suite](tests/test_suite.py) checks the experiments, archive integrity, public numbers and links, figure regeneration and portability.
 
 ## Reproduce
@@ -63,18 +72,19 @@ python3 src/run_all.py --skip-geo
 pytest -v
 ```
 
-- `--skip-geo` (alias `--skip-external`) regenerates five JSON summaries and all four figures. It preserves the three GEO summaries, including the [guide-disjoint validation](results/exp1_gi_validation.json).
-- For all eight summaries, run `python3 src/run_all.py` with the public inputs in `data_cache/` or supply `--data-dir`. Use `--download` to fetch missing files for GSE116198, GSE291160 and GSE291159.
-- `python3 src/exp3_live_llm_audit.py` rebuilds only the [live evaluation](results/exp3_live_llm_eval.json) from the benchmark and four archives. It never contacts a model. `python3 src/make_figures.py` redraws the figures from JSON alone.
+- `--skip-geo` (alias `--skip-external`) regenerates seven JSON summaries and renders all five figures. It preserves the three GEO summaries, including the [guide-disjoint validation](results/exp1_gi_validation.json).
+- For all ten summaries, run `python3 src/run_all.py` with the public inputs in `data_cache/` or supply `--data-dir`. Use `--download` to fetch missing files for GSE116198, GSE291160 and GSE291159.
+- `python3 src/exp3_live_llm_audit.py` rebuilds the [v1.0 live evaluation](results/exp3_live_llm_eval.json) from the benchmark and four archives. `python3 src/exp3_v2_benchmark.py` rebuilds the [v2.0 proxy and wording checks](results/exp3_v2_benchmark.json) from both frozen benchmarks. Neither command contacts a model.
+- `python3 src/exp4_multiscale_emergence.py` reruns the [lattice experiment](results/exp4_multiscale_emergence.json). `python3 src/make_figures.py` renders all five figures from JSON alone and checks the existing Figures 1–4 byte for byte before leaving them in place.
 
-To score a separate reviewer, export blinded inputs, collect one `case_id` and Boolean `accept` per line in `predictions.jsonl`, then score with the same protocol.
+To score a separate reviewer on v2.0, export blinded inputs, collect one `case_id` and Boolean `accept` per line in `predictions.jsonl`, then score with the same protocol.
 
 ```sh
-python3 src/exp3_structured_benchmark.py --export-inputs --protocol verbal_only > prompts.jsonl
-python3 src/exp3_structured_benchmark.py --predictions predictions.jsonl --protocol verbal_only > scores.json
+python3 src/exp3_v2_benchmark.py --export-inputs --protocol verbal_only > prompts.jsonl
+python3 src/exp3_v2_benchmark.py --predictions predictions.jsonl --protocol verbal_only > scores.json
 ```
 
-The standard `grounded` export includes all four observations and numeric discrepancies. The archived observation runs withheld every discrepancy and used either the two familiar observations or all four.
+The `grounded` export includes all four observations and numeric discrepancies. In v2.0, `familiar_obs_only` and `counterfactual_obs_only` withhold discrepancies and supply two familiar observations or all four, respectively. For v1.0, use `src/exp3_structured_benchmark.py` in both commands with `verbal_only` or `grounded`.
 
 ## License
 
