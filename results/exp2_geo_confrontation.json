@@ -1,0 +1,1391 @@
+{
+  "GSE291159": {
+    "Q3_Norm": {
+      "named_NTC_columns": 0,
+      "sample_columns": 48,
+      "target_rows": 18695
+    },
+    "caution": "Interface is an expression label. Physical contact is unverified. Small, nested strata and changing membership limit comparisons of rho. The difference between overlapping sets is descriptive.",
+    "method": "Mean across genes of per-gene z(log2(Q3+1)) over non-NTC ROIs. A positive lineage score exceeding the other by >=0.5 defines enrichment (sensitivity gaps 0.25 and 1.0). Of the remaining ROIs, interface has KRT > 0 or MEL > 0 and low_signal has both <= 0. The mixed_combined comparison pools these two strata and reports the change in DES-PROL Spearman rho when low_signal is excluded. Partial rho uses rank residuals.",
+    "mixed_combined": {
+      "DES_KRT_rho": 0.754545455,
+      "DES_MEL_rho": 0.609090909,
+      "DES_PROL_rho": 0.654545455,
+      "interface_minus_combined_rho": -0.69025974,
+      "n": 11,
+      "partial_KRT_MEL": 0.228853374,
+      "partial_KRT_MEL_slide": 0.294461612
+    },
+    "mixed_combined_sensitivity_gap": {
+      "0.25": {
+        "DES_KRT_rho": 0.833333333,
+        "DES_MEL_rho": 0.738095238,
+        "DES_PROL_rho": 0.666666667,
+        "interface_minus_combined_rho": -0.666666667,
+        "n": 8,
+        "partial_KRT_MEL": 0.274016373,
+        "partial_KRT_MEL_slide": 0.50766129
+      },
+      "1.0": {
+        "DES_KRT_rho": 0.783116883,
+        "DES_MEL_rho": 0.281818182,
+        "DES_PROL_rho": 0.264935065,
+        "interface_minus_combined_rho": -0.495327222,
+        "n": 21,
+        "partial_KRT_MEL": 0.169481871,
+        "partial_KRT_MEL_slide": 0.525724056
+      }
+    },
+    "n_slides": 4,
+    "nearest": {
+      "blocked": {
+        "exact_two_sided_p": 0.925925926,
+        "informative_clusters": 3,
+        "permutations": 216,
+        "within_cluster_rank_correlation": 0.026726124
+      },
+      "caution": "Clusters are inferred. Distances are in workbook units. Nearest centroids need not be adjacent. Few clusters, reused ROIs and uncertain within-cluster exchangeability limit inference.",
+      "clusters": [
+        {
+          "KRT_rich": 2,
+          "MEL_rich": 3,
+          "cluster": "MKD 1_2 #1",
+          "rois": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "same_as_Y_split": true
+        },
+        {
+          "KRT_rich": 1,
+          "MEL_rich": 2,
+          "cluster": "MKD 1_2 #2",
+          "rois": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "same_as_Y_split": true
+        },
+        {
+          "KRT_rich": 3,
+          "MEL_rich": 2,
+          "cluster": "MKD 3_5 #1",
+          "rois": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "same_as_Y_split": true
+        },
+        {
+          "KRT_rich": 3,
+          "MEL_rich": 2,
+          "cluster": "MKD 3_5 #2",
+          "rois": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "same_as_Y_split": true
+        },
+        {
+          "KRT_rich": 4,
+          "MEL_rich": 3,
+          "cluster": "MKD 4_6 #1",
+          "rois": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "same_as_Y_split": false
+        },
+        {
+          "KRT_rich": 3,
+          "MEL_rich": 2,
+          "cluster": "MKD 4_6 #2",
+          "rois": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "same_as_Y_split": false
+        },
+        {
+          "KRT_rich": 2,
+          "MEL_rich": 3,
+          "cluster": "MKD 7_8 #1",
+          "rois": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "same_as_Y_split": true
+        },
+        {
+          "KRT_rich": 2,
+          "MEL_rich": 0,
+          "cluster": "MKD 7_8 #2",
+          "rois": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "same_as_Y_split": true
+        }
+      ],
+      "max_uses": 2,
+      "method": "Two Ward clusters per slide on XY. Euclidean nearest KRT-rich ROI per MEL-rich ROI in cluster. Permute PROL within clusters on centered global ranks.",
+      "n_pairs": 17,
+      "n_reused_KRT": 7,
+      "n_unique_KRT": 10,
+      "pairs": [
+        {
+          "KRT_DES": 0.536530719,
+          "KRT_roi": 1,
+          "MEL_PROL": 0.414590265,
+          "MEL_roi": 4,
+          "cluster": "MKD 1_2 #1",
+          "distance": 693.976094689
+        },
+        {
+          "KRT_DES": 0.777429247,
+          "KRT_roi": 2,
+          "MEL_PROL": 0.831640028,
+          "MEL_roi": 7,
+          "cluster": "MKD 1_2 #1",
+          "distance": 798.100645282
+        },
+        {
+          "KRT_DES": 0.777429247,
+          "KRT_roi": 2,
+          "MEL_PROL": -0.488091039,
+          "MEL_roi": 8,
+          "cluster": "MKD 1_2 #1",
+          "distance": 845.127948893
+        },
+        {
+          "KRT_DES": 0.614264276,
+          "KRT_roi": 10,
+          "MEL_PROL": -1.112476659,
+          "MEL_roi": 11,
+          "cluster": "MKD 1_2 #2",
+          "distance": 1367.087813566
+        },
+        {
+          "KRT_DES": 0.614264276,
+          "KRT_roi": 10,
+          "MEL_PROL": -1.155264686,
+          "MEL_roi": 12,
+          "cluster": "MKD 1_2 #2",
+          "distance": 3935.186309439
+        },
+        {
+          "KRT_DES": 0.693412286,
+          "KRT_roi": 5,
+          "MEL_PROL": -0.430993491,
+          "MEL_roi": 1,
+          "cluster": "MKD 3_5 #1",
+          "distance": 5956.716599772
+        },
+        {
+          "KRT_DES": 0.693412286,
+          "KRT_roi": 5,
+          "MEL_PROL": 0.332314836,
+          "MEL_roi": 4,
+          "cluster": "MKD 3_5 #1",
+          "distance": 2109.713772055
+        },
+        {
+          "KRT_DES": 0.444849438,
+          "KRT_roi": 12,
+          "MEL_PROL": -0.033380943,
+          "MEL_roi": 7,
+          "cluster": "MKD 3_5 #2",
+          "distance": 3503.038773693
+        },
+        {
+          "KRT_DES": 0.444849438,
+          "KRT_roi": 12,
+          "MEL_PROL": -0.234481322,
+          "MEL_roi": 11,
+          "cluster": "MKD 3_5 #2",
+          "distance": 2163.728894756
+        },
+        {
+          "KRT_DES": 0.637478484,
+          "KRT_roi": 7,
+          "MEL_PROL": 2.300816796,
+          "MEL_roi": 1,
+          "cluster": "MKD 4_6 #1",
+          "distance": 2473.128597546
+        },
+        {
+          "KRT_DES": 0.637478484,
+          "KRT_roi": 7,
+          "MEL_PROL": 1.928261421,
+          "MEL_roi": 2,
+          "cluster": "MKD 4_6 #1",
+          "distance": 3905.956749633
+        },
+        {
+          "KRT_DES": 1.282327191,
+          "KRT_roi": 6,
+          "MEL_PROL": 2.097709242,
+          "MEL_roi": 3,
+          "cluster": "MKD 4_6 #1",
+          "distance": 4243.111096825
+        },
+        {
+          "KRT_DES": 0.806367445,
+          "KRT_roi": 11,
+          "MEL_PROL": -0.817001878,
+          "MEL_roi": 9,
+          "cluster": "MKD 4_6 #2",
+          "distance": 1379.547103219
+        },
+        {
+          "KRT_DES": 0.806367445,
+          "KRT_roi": 11,
+          "MEL_PROL": -0.63782765,
+          "MEL_roi": 10,
+          "cluster": "MKD 4_6 #2",
+          "distance": 1954.293255886
+        },
+        {
+          "KRT_DES": 0.915152162,
+          "KRT_roi": 5,
+          "MEL_PROL": -1.367466167,
+          "MEL_roi": 1,
+          "cluster": "MKD 7_8 #1",
+          "distance": 5881.709024595
+        },
+        {
+          "KRT_DES": 1.021594601,
+          "KRT_roi": 3,
+          "MEL_PROL": 0.618099148,
+          "MEL_roi": 2,
+          "cluster": "MKD 7_8 #1",
+          "distance": 4967.742364495
+        },
+        {
+          "KRT_DES": 0.915152162,
+          "KRT_roi": 5,
+          "MEL_PROL": -0.919617584,
+          "MEL_roi": 4,
+          "cluster": "MKD 7_8 #1",
+          "distance": 1080.276098967
+        }
+      ],
+      "pooled_rho": -0.024615613,
+      "unique_KRT_median_PROL_rho": 0.163636364,
+      "unmatched_MEL": 0
+    },
+    "nearest_sensitivity_gap": {
+      "0.25": {
+        "blocked": {
+          "exact_two_sided_p": 0.922222222,
+          "informative_clusters": 3,
+          "permutations": 4320,
+          "within_cluster_rank_correlation": 0.024008332
+        },
+        "max_uses": 3,
+        "n_pairs": 19,
+        "n_reused_KRT": 8,
+        "n_unique_KRT": 10,
+        "pooled_rho": -0.056413179,
+        "unique_KRT_median_PROL_rho": 0.163636364,
+        "unmatched_MEL": 0
+      },
+      "1.0": {
+        "blocked": {
+          "exact_two_sided_p": 1.0,
+          "informative_clusters": 1,
+          "permutations": 6,
+          "within_cluster_rank_correlation": 0.0
+        },
+        "max_uses": 3,
+        "n_pairs": 12,
+        "n_reused_KRT": 5,
+        "n_unique_KRT": 6,
+        "pooled_rho": -0.404295993,
+        "unique_KRT_median_PROL_rho": -0.371428571,
+        "unmatched_MEL": 4
+      }
+    },
+    "pooled": {
+      "DES_KRT_rho": 0.881350413,
+      "DES_MEL_rho": -0.559596179,
+      "DES_PROL_rho": 0.177920104,
+      "n": 48,
+      "partial_KRT_MEL": 0.166799662,
+      "partial_KRT_MEL_slide": 0.289561907
+    },
+    "rois": [
+      {
+        "DES": 0.536530719,
+        "KRT": 0.816984836,
+        "MEL": -0.082574853,
+        "PROL": -0.802259951,
+        "roi": 1,
+        "slide": "MKD 1_2",
+        "stratum": "KRT-rich",
+        "xy": [
+          14386.0,
+          63497.3
+        ]
+      },
+      {
+        "DES": 0.777429247,
+        "KRT": 0.855087428,
+        "MEL": -0.224189201,
+        "PROL": -0.587338268,
+        "roi": 2,
+        "slide": "MKD 1_2",
+        "stratum": "KRT-rich",
+        "xy": [
+          11835.7,
+          56709.6
+        ]
+      },
+      {
+        "DES": 0.369335911,
+        "KRT": 0.383699976,
+        "MEL": 0.755711566,
+        "PROL": 0.369638021,
+        "roi": 3,
+        "slide": "MKD 1_2",
+        "stratum": "interface",
+        "xy": [
+          13124.2,
+          61508.3
+        ]
+      },
+      {
+        "DES": -0.513616679,
+        "KRT": -0.260138603,
+        "MEL": 0.668130021,
+        "PROL": 0.414590265,
+        "roi": 4,
+        "slide": "MKD 1_2",
+        "stratum": "MEL-rich",
+        "xy": [
+          14221.1,
+          64171.4
+        ]
+      },
+      {
+        "DES": -0.081523887,
+        "KRT": 0.332821504,
+        "MEL": 0.812918746,
+        "PROL": -0.16547182,
+        "roi": 5,
+        "slide": "MKD 1_2",
+        "stratum": "interface",
+        "xy": [
+          15155.9,
+          67468.0
+        ]
+      },
+      {
+        "DES": 0.639035393,
+        "KRT": 0.685940002,
+        "MEL": 0.209326158,
+        "PROL": -0.139339893,
+        "roi": 6,
+        "slide": "MKD 1_2",
+        "stratum": "interface",
+        "xy": [
+          22449.9,
+          62137.5
+        ]
+      },
+      {
+        "DES": -0.914864797,
+        "KRT": -0.540489434,
+        "MEL": 0.860482229,
+        "PROL": 0.831640028,
+        "roi": 7,
+        "slide": "MKD 1_2",
+        "stratum": "MEL-rich",
+        "xy": [
+          11916.5,
+          55915.6
+        ]
+      },
+      {
+        "DES": -0.619965235,
+        "KRT": -0.921863785,
+        "MEL": 0.565697067,
+        "PROL": -0.488091039,
+        "roi": 8,
+        "slide": "MKD 1_2",
+        "stratum": "MEL-rich",
+        "xy": [
+          12488.7,
+          57246.1
+        ]
+      },
+      {
+        "DES": -0.198206907,
+        "KRT": 0.463390856,
+        "MEL": 0.634489935,
+        "PROL": 0.098161647,
+        "roi": 9,
+        "slide": "MKD 1_2",
+        "stratum": "interface",
+        "xy": [
+          16099.9,
+          17626.0
+        ]
+      },
+      {
+        "DES": 0.614264276,
+        "KRT": 0.831774345,
+        "MEL": 0.30326667,
+        "PROL": -1.14400174,
+        "roi": 10,
+        "slide": "MKD 1_2",
+        "stratum": "KRT-rich",
+        "xy": [
+          13387.8,
+          19793.0
+        ]
+      },
+      {
+        "DES": -0.896678041,
+        "KRT": -1.346850635,
+        "MEL": 0.226720644,
+        "PROL": -1.112476659,
+        "roi": 11,
+        "slide": "MKD 1_2",
+        "stratum": "MEL-rich",
+        "xy": [
+          13503.3,
+          18430.8
+        ]
+      },
+      {
+        "DES": -0.974420557,
+        "KRT": -1.148806026,
+        "MEL": 0.327111893,
+        "PROL": -1.155264686,
+        "roi": 12,
+        "slide": "MKD 1_2",
+        "stratum": "MEL-rich",
+        "xy": [
+          15952.3,
+          16808.2
+        ]
+      },
+      {
+        "DES": -0.594593075,
+        "KRT": -0.697135041,
+        "MEL": 0.649714823,
+        "PROL": -0.430993491,
+        "roi": 1,
+        "slide": "MKD 3_5",
+        "stratum": "MEL-rich",
+        "xy": [
+          8249.3,
+          43049.6
+        ]
+      },
+      {
+        "DES": 0.216938479,
+        "KRT": 0.655050918,
+        "MEL": 0.634921314,
+        "PROL": -0.294959815,
+        "roi": 2,
+        "slide": "MKD 3_5",
+        "stratum": "interface",
+        "xy": [
+          13822.0,
+          52272.4
+        ]
+      },
+      {
+        "DES": 0.463485104,
+        "KRT": 0.803100081,
+        "MEL": -0.376821979,
+        "PROL": -0.27029415,
+        "roi": 3,
+        "slide": "MKD 3_5",
+        "stratum": "KRT-rich",
+        "xy": [
+          13832.3,
+          50733.8
+        ]
+      },
+      {
+        "DES": -0.925918556,
+        "KRT": -1.293533992,
+        "MEL": 0.401389539,
+        "PROL": 0.332314836,
+        "roi": 4,
+        "slide": "MKD 3_5",
+        "stratum": "MEL-rich",
+        "xy": [
+          8058.0,
+          47187.0
+        ]
+      },
+      {
+        "DES": 0.693412286,
+        "KRT": 0.887235072,
+        "MEL": -0.150819703,
+        "PROL": 0.17539149,
+        "roi": 5,
+        "slide": "MKD 3_5",
+        "stratum": "KRT-rich",
+        "xy": [
+          6699.6,
+          48801.2
+        ]
+      },
+      {
+        "DES": 0.846131508,
+        "KRT": 0.671690006,
+        "MEL": -0.588191077,
+        "PROL": 0.403472225,
+        "roi": 6,
+        "slide": "MKD 3_5",
+        "stratum": "KRT-rich",
+        "xy": [
+          20462.0,
+          43115.0
+        ]
+      },
+      {
+        "DES": -0.531950791,
+        "KRT": -0.456051107,
+        "MEL": 0.735386021,
+        "PROL": -0.033380943,
+        "roi": 7,
+        "slide": "MKD 3_5",
+        "stratum": "MEL-rich",
+        "xy": [
+          13582.9,
+          7117.9
+        ]
+      },
+      {
+        "DES": 0.543501111,
+        "KRT": 0.741919318,
+        "MEL": -0.188959795,
+        "PROL": 0.170090238,
+        "roi": 8,
+        "slide": "MKD 3_5",
+        "stratum": "KRT-rich",
+        "xy": [
+          22328.1,
+          12164.1
+        ]
+      },
+      {
+        "DES": 0.265091272,
+        "KRT": 0.746383479,
+        "MEL": 0.156711078,
+        "PROL": -0.141555936,
+        "roi": 9,
+        "slide": "MKD 3_5",
+        "stratum": "KRT-rich",
+        "xy": [
+          21960.1,
+          12647.8
+        ]
+      },
+      {
+        "DES": -0.186407003,
+        "KRT": 0.51205756,
+        "MEL": 0.352957206,
+        "PROL": 0.627661879,
+        "roi": 10,
+        "slide": "MKD 3_5",
+        "stratum": "interface",
+        "xy": [
+          13002.0,
+          7111.0
+        ]
+      },
+      {
+        "DES": -0.525069823,
+        "KRT": -0.452052771,
+        "MEL": 0.742562461,
+        "PROL": -0.234481322,
+        "roi": 11,
+        "slide": "MKD 3_5",
+        "stratum": "MEL-rich",
+        "xy": [
+          14390.0,
+          6049.0
+        ]
+      },
+      {
+        "DES": 0.444849438,
+        "KRT": 0.79461792,
+        "MEL": -0.187776916,
+        "PROL": 0.385967742,
+        "roi": 12,
+        "slide": "MKD 3_5",
+        "stratum": "KRT-rich",
+        "xy": [
+          15717.3,
+          4340.2
+        ]
+      },
+      {
+        "DES": -1.263849295,
+        "KRT": -1.377696643,
+        "MEL": 0.68435868,
+        "PROL": 2.300816796,
+        "roi": 1,
+        "slide": "MKD 4_6",
+        "stratum": "MEL-rich",
+        "xy": [
+          25857.7,
+          54575.2
+        ]
+      },
+      {
+        "DES": -1.219965499,
+        "KRT": -1.287844119,
+        "MEL": 0.65054306,
+        "PROL": 1.928261421,
+        "roi": 2,
+        "slide": "MKD 4_6",
+        "stratum": "MEL-rich",
+        "xy": [
+          25582.4,
+          53168.0
+        ]
+      },
+      {
+        "DES": -1.213976837,
+        "KRT": -1.333498247,
+        "MEL": 0.667907063,
+        "PROL": 2.097709242,
+        "roi": 3,
+        "slide": "MKD 4_6",
+        "stratum": "MEL-rich",
+        "xy": [
+          26656.6,
+          51978.7
+        ]
+      },
+      {
+        "DES": 0.172434547,
+        "KRT": 0.319628962,
+        "MEL": -0.257127627,
+        "PROL": 1.707854076,
+        "roi": 4,
+        "slide": "MKD 4_6",
+        "stratum": "KRT-rich",
+        "xy": [
+          27136.7,
+          56818.0
+        ]
+      },
+      {
+        "DES": 1.348459623,
+        "KRT": 1.124573156,
+        "MEL": -1.902025468,
+        "PROL": 0.198343846,
+        "roi": 5,
+        "slide": "MKD 4_6",
+        "stratum": "KRT-rich",
+        "xy": [
+          28129.0,
+          56686.1
+        ]
+      },
+      {
+        "DES": 1.282327191,
+        "KRT": 1.059766167,
+        "MEL": -1.734729617,
+        "PROL": -0.003781302,
+        "roi": 6,
+        "slide": "MKD 4_6",
+        "stratum": "KRT-rich",
+        "xy": [
+          25769.3,
+          47829.4
+        ]
+      },
+      {
+        "DES": 0.637478484,
+        "KRT": 0.839451415,
+        "MEL": -0.20211513,
+        "PROL": 1.185227479,
+        "roi": 7,
+        "slide": "MKD 4_6",
+        "stratum": "KRT-rich",
+        "xy": [
+          26448.6,
+          56976.7
+        ]
+      },
+      {
+        "DES": 1.001402545,
+        "KRT": 0.70327631,
+        "MEL": -1.763257321,
+        "PROL": -0.717303515,
+        "roi": 8,
+        "slide": "MKD 4_6",
+        "stratum": "KRT-rich",
+        "xy": [
+          19403.0,
+          35408.0
+        ]
+      },
+      {
+        "DES": -0.982981821,
+        "KRT": -0.747870655,
+        "MEL": 0.653305574,
+        "PROL": -0.817001878,
+        "roi": 9,
+        "slide": "MKD 4_6",
+        "stratum": "MEL-rich",
+        "xy": [
+          14800.3,
+          20235.7
+        ]
+      },
+      {
+        "DES": -0.881802899,
+        "KRT": -0.923861988,
+        "MEL": 0.604145551,
+        "PROL": -0.63782765,
+        "roi": 10,
+        "slide": "MKD 4_6",
+        "stratum": "MEL-rich",
+        "xy": [
+          14346.0,
+          19879.6
+        ]
+      },
+      {
+        "DES": 0.806367445,
+        "KRT": 1.056265471,
+        "MEL": 0.398945507,
+        "PROL": 0.685915899,
+        "roi": 11,
+        "slide": "MKD 4_6",
+        "stratum": "KRT-rich",
+        "xy": [
+          15973.3,
+          20961.8
+        ]
+      },
+      {
+        "DES": 0.880765127,
+        "KRT": 1.14194244,
+        "MEL": 0.419280505,
+        "PROL": -0.121873709,
+        "roi": 12,
+        "slide": "MKD 4_6",
+        "stratum": "KRT-rich",
+        "xy": [
+          18429.0,
+          21616.0
+        ]
+      },
+      {
+        "DES": -1.151707529,
+        "KRT": -1.361997998,
+        "MEL": 0.53273741,
+        "PROL": -1.367466167,
+        "roi": 1,
+        "slide": "MKD 7_8",
+        "stratum": "MEL-rich",
+        "xy": [
+          19834.0,
+          54662.0
+        ]
+      },
+      {
+        "DES": -0.405909107,
+        "KRT": -0.322315281,
+        "MEL": 0.87255587,
+        "PROL": 0.618099148,
+        "roi": 2,
+        "slide": "MKD 7_8",
+        "stratum": "MEL-rich",
+        "xy": [
+          22775.0,
+          55837.6
+        ]
+      },
+      {
+        "DES": 1.021594601,
+        "KRT": 1.055777237,
+        "MEL": -0.050364017,
+        "PROL": 0.812561279,
+        "roi": 3,
+        "slide": "MKD 7_8",
+        "stratum": "KRT-rich",
+        "xy": [
+          22592.8,
+          60802.0
+        ]
+      },
+      {
+        "DES": -0.913032248,
+        "KRT": -0.853800705,
+        "MEL": 0.941418479,
+        "PROL": -0.919617584,
+        "roi": 4,
+        "slide": "MKD 7_8",
+        "stratum": "MEL-rich",
+        "xy": [
+          17208.5,
+          59273.5
+        ]
+      },
+      {
+        "DES": 0.915152162,
+        "KRT": 0.73511449,
+        "MEL": 0.080448456,
+        "PROL": -0.262325935,
+        "roi": 5,
+        "slide": "MKD 7_8",
+        "stratum": "KRT-rich",
+        "xy": [
+          17796.7,
+          60179.6
+        ]
+      },
+      {
+        "DES": 1.017735824,
+        "KRT": 0.386860747,
+        "MEL": 0.275297102,
+        "PROL": 0.271700727,
+        "roi": 6,
+        "slide": "MKD 7_8",
+        "stratum": "interface",
+        "xy": [
+          23366.7,
+          61925.6
+        ]
+      },
+      {
+        "DES": -0.850328793,
+        "KRT": -1.23894565,
+        "MEL": -1.064081435,
+        "PROL": -1.032791261,
+        "roi": 7,
+        "slide": "MKD 7_8",
+        "stratum": "low_signal",
+        "xy": [
+          31318.8,
+          26583.5
+        ]
+      },
+      {
+        "DES": -0.856240642,
+        "KRT": -1.156168208,
+        "MEL": -1.038710688,
+        "PROL": -0.800058008,
+        "roi": 8,
+        "slide": "MKD 7_8",
+        "stratum": "low_signal",
+        "xy": [
+          30536.4,
+          27703.0
+        ]
+      },
+      {
+        "DES": 1.345643355,
+        "KRT": 0.758718549,
+        "MEL": -1.872845698,
+        "PROL": 0.22366516,
+        "roi": 9,
+        "slide": "MKD 7_8",
+        "stratum": "KRT-rich",
+        "xy": [
+          29865.9,
+          16554.1
+        ]
+      },
+      {
+        "DES": 1.410789289,
+        "KRT": 0.447545365,
+        "MEL": -2.118331522,
+        "PROL": 0.195265977,
+        "roi": 10,
+        "slide": "MKD 7_8",
+        "stratum": "KRT-rich",
+        "xy": [
+          13114.0,
+          14978.0
+        ]
+      },
+      {
+        "DES": -0.818266531,
+        "KRT": -1.057780651,
+        "MEL": -1.243333028,
+        "PROL": -0.807891669,
+        "roi": 11,
+        "slide": "MKD 7_8",
+        "stratum": "low_signal",
+        "xy": [
+          13680.2,
+          14665.2
+        ]
+      },
+      {
+        "DES": -0.728878384,
+        "KRT": -1.031972072,
+        "MEL": -0.772185552,
+        "PROL": -1.546501033,
+        "roi": 12,
+        "slide": "MKD 7_8",
+        "stratum": "low_signal",
+        "xy": [
+          30632.5,
+          17134.5
+        ]
+      }
+    ],
+    "sensitivity_gap": {
+      "0.25": {
+        "KRT-rich": {
+          "DES_KRT_rho": 0.232467532,
+          "DES_MEL_rho": -0.41038961,
+          "DES_PROL_rho": 0.107792208,
+          "n": 21,
+          "partial_KRT_MEL": 0.017992318,
+          "partial_KRT_MEL_slide": -0.208220629
+        },
+        "MEL-rich": {
+          "DES_KRT_rho": 0.861403509,
+          "DES_MEL_rho": 0.40877193,
+          "DES_PROL_rho": -0.043859649,
+          "n": 19,
+          "partial_KRT_MEL": -0.189735902,
+          "partial_KRT_MEL_slide": 0.031041824
+        },
+        "interface": {
+          "DES_KRT_rho": -0.2,
+          "DES_MEL_rho": -0.4,
+          "DES_PROL_rho": 0.0,
+          "n": 4,
+          "partial_KRT_MEL": null,
+          "partial_KRT_MEL_slide": null
+        },
+        "low_signal": {
+          "DES_KRT_rho": 0.8,
+          "DES_MEL_rho": 0.2,
+          "DES_PROL_rho": -0.8,
+          "n": 4,
+          "partial_KRT_MEL": null,
+          "partial_KRT_MEL_slide": null
+        }
+      },
+      "1.0": {
+        "KRT-rich": {
+          "DES_KRT_rho": 0.009090909,
+          "DES_MEL_rho": -0.727272727,
+          "DES_PROL_rho": 0.118181818,
+          "n": 11,
+          "partial_KRT_MEL": 0.43646131,
+          "partial_KRT_MEL_slide": 0.148780952
+        },
+        "MEL-rich": {
+          "DES_KRT_rho": 0.770588235,
+          "DES_MEL_rho": 0.238235294,
+          "DES_PROL_rho": -0.170588235,
+          "n": 16,
+          "partial_KRT_MEL": -0.142385235,
+          "partial_KRT_MEL_slide": 0.019712808
+        },
+        "interface": {
+          "DES_KRT_rho": 0.593137255,
+          "DES_MEL_rho": -0.345588235,
+          "DES_PROL_rho": -0.230392157,
+          "n": 17,
+          "partial_KRT_MEL": -0.078595453,
+          "partial_KRT_MEL_slide": 0.060310436
+        },
+        "low_signal": {
+          "DES_KRT_rho": 0.8,
+          "DES_MEL_rho": 0.2,
+          "DES_PROL_rho": -0.8,
+          "n": 4,
+          "partial_KRT_MEL": null,
+          "partial_KRT_MEL_slide": null
+        }
+      }
+    },
+    "strata": {
+      "KRT-rich": {
+        "DES_KRT_rho": 0.227067669,
+        "DES_MEL_rho": -0.433082707,
+        "DES_PROL_rho": 0.081203008,
+        "n": 20,
+        "partial_KRT_MEL": 0.003547045,
+        "partial_KRT_MEL_slide": -0.372793536
+      },
+      "MEL-rich": {
+        "DES_KRT_rho": 0.806372549,
+        "DES_MEL_rho": 0.281862745,
+        "DES_PROL_rho": -0.107843137,
+        "n": 17,
+        "partial_KRT_MEL": -0.163753539,
+        "partial_KRT_MEL_slide": 0.064001623
+      },
+      "interface": {
+        "DES_KRT_rho": 0.071428571,
+        "DES_MEL_rho": -0.392857143,
+        "DES_PROL_rho": -0.035714286,
+        "n": 7,
+        "partial_KRT_MEL": -0.349642809,
+        "partial_KRT_MEL_slide": 0.211034153
+      },
+      "low_signal": {
+        "DES_KRT_rho": 0.8,
+        "DES_MEL_rho": 0.2,
+        "DES_PROL_rho": -0.8,
+        "n": 4,
+        "partial_KRT_MEL": null,
+        "partial_KRT_MEL_slide": null
+      }
+    }
+  },
+  "GSE291160": {
+    "caution": "MEL-like is a melanocytic proxy. Matrix depth, sparse detection and replicate dependence limit cell-level inference. Pooled means weight cells equally and can reflect sample composition. Pooled rho ignores sample nesting. Near-zero correlation cannot establish uncoupling.",
+    "donors": "[UNVERIFIED / 待核] GEO overall design says two patients, sample titles list donors 1, 2 and 3 with replicated material. No donor assignment applied.",
+    "method": "Scores average log1p counts per 10,000 across genes. Require >=2 detected lineage genes and >2x opposing score (sensitivity uses >=1). Per-cell DES is the sum of raw DES panel counts or that sum times 10,000 divided by total counts in the cell. Means include DES zeros. Normalized estimates exclude zero-depth cells. Shares divide each group's sum by the corresponding total. Ratios divide the KRT-like mean by the MEL-like mean. Empty means and zero-denominator ratios are null.",
+    "pooled": {
+      "DES_sum": 1482.0,
+      "KRT_over_MEL_mean_ratio": {
+        "DES_mean_per_cell": 20.859034483,
+        "DES_mean_per_cell_per_10000": 46.523383362
+      },
+      "MEL_like": {
+        "DES_PROL_rho": 0.009818547,
+        "DES_detected": 103,
+        "PROL_detected": 202,
+        "both_detected": 24,
+        "rho_adjusted_depth": -0.064368143
+      },
+      "groups": {
+        "KRT-like": {
+          "DES_fraction": 0.519568151,
+          "DES_fraction_depth_normalized": 0.339703164,
+          "DES_mean_per_cell": 2.655172414,
+          "DES_mean_per_cell_per_10000": 37.630419335,
+          "DES_sum": 770.0,
+          "n": 290,
+          "n_positive_depth": 290
+        },
+        "MEL-like": {
+          "DES_fraction": 0.084345479,
+          "DES_fraction_depth_normalized": 0.024725313,
+          "DES_mean_per_cell": 0.127291242,
+          "DES_mean_per_cell_per_10000": 0.808849585,
+          "DES_sum": 125.0,
+          "n": 982,
+          "n_positive_depth": 982
+        },
+        "other": {
+          "DES_fraction": 0.39608637,
+          "DES_fraction_depth_normalized": 0.635571523,
+          "DES_mean_per_cell": 0.087247325,
+          "DES_mean_per_cell_per_10000": 3.034701024,
+          "DES_sum": 587.0,
+          "n": 6728,
+          "n_positive_depth": 6728
+        }
+      },
+      "n_cells": 8000
+    },
+    "samples": {
+      "GSM8830227_SKCMHs0": {
+        "DES_sum": 155.0,
+        "KRT_over_MEL_mean_ratio": {
+          "DES_mean_per_cell": null,
+          "DES_mean_per_cell_per_10000": null
+        },
+        "MEL_like": {
+          "DES_PROL_rho": 0.012100696,
+          "DES_detected": 94,
+          "PROL_detected": 199,
+          "both_detected": 24,
+          "rho_adjusted_depth": -0.061104843
+        },
+        "groups": {
+          "KRT-like": {
+            "DES_fraction": 0.0,
+            "DES_fraction_depth_normalized": 0.0,
+            "DES_mean_per_cell": null,
+            "DES_mean_per_cell_per_10000": null,
+            "DES_sum": 0.0,
+            "n": 0,
+            "n_positive_depth": 0
+          },
+          "MEL-like": {
+            "DES_fraction": 0.748387097,
+            "DES_fraction_depth_normalized": 0.370146145,
+            "DES_mean_per_cell": 0.130925508,
+            "DES_mean_per_cell_per_10000": 0.641713691,
+            "DES_sum": 116.0,
+            "n": 886,
+            "n_positive_depth": 886
+          },
+          "other": {
+            "DES_fraction": 0.251612903,
+            "DES_fraction_depth_normalized": 0.629853855,
+            "DES_mean_per_cell": 0.035008977,
+            "DES_mean_per_cell_per_10000": 0.868473153,
+            "DES_sum": 39.0,
+            "n": 1114,
+            "n_positive_depth": 1114
+          }
+        },
+        "n_cells": 2000
+      },
+      "GSM8830228_SKCMHs1": {
+        "DES_sum": 359.0,
+        "KRT_over_MEL_mean_ratio": {
+          "DES_mean_per_cell": 23.619047619,
+          "DES_mean_per_cell_per_10000": 25.014168178
+        },
+        "MEL_like": {
+          "DES_PROL_rho": -0.059669842,
+          "DES_detected": 3,
+          "PROL_detected": 1,
+          "both_detected": 0,
+          "rho_adjusted_depth": -0.076062438
+        },
+        "groups": {
+          "KRT-like": {
+            "DES_fraction": 0.579387187,
+            "DES_fraction_depth_normalized": 0.384386852,
+            "DES_mean_per_cell": 2.285714286,
+            "DES_mean_per_cell_per_10000": 42.777152814,
+            "DES_sum": 208.0,
+            "n": 91,
+            "n_positive_depth": 91
+          },
+          "MEL-like": {
+            "DES_fraction": 0.008356546,
+            "DES_fraction_depth_normalized": 0.005234832,
+            "DES_mean_per_cell": 0.096774194,
+            "DES_mean_per_cell_per_10000": 1.710116943,
+            "DES_sum": 3.0,
+            "n": 31,
+            "n_positive_depth": 31
+          },
+          "other": {
+            "DES_fraction": 0.412256267,
+            "DES_fraction_depth_normalized": 0.610378316,
+            "DES_mean_per_cell": 0.078807242,
+            "DES_mean_per_cell_per_10000": 3.291457503,
+            "DES_sum": 148.0,
+            "n": 1878,
+            "n_positive_depth": 1878
+          }
+        },
+        "n_cells": 2000
+      },
+      "GSM8830229_SKCMHs2_rep1": {
+        "DES_sum": 469.0,
+        "KRT_over_MEL_mean_ratio": {
+          "DES_mean_per_cell": 20.574766355,
+          "DES_mean_per_cell_per_10000": 10.382015799
+        },
+        "MEL_like": {
+          "DES_PROL_rho": -0.063408949,
+          "DES_detected": 4,
+          "PROL_detected": 1,
+          "both_detected": 0,
+          "rho_adjusted_depth": -0.078245914
+        },
+        "groups": {
+          "KRT-like": {
+            "DES_fraction": 0.552238806,
+            "DES_fraction_depth_normalized": 0.36436073,
+            "DES_mean_per_cell": 2.420560748,
+            "DES_mean_per_cell_per_10000": 34.187620972,
+            "DES_sum": 259.0,
+            "n": 107,
+            "n_positive_depth": 107
+          },
+          "MEL-like": {
+            "DES_fraction": 0.008528785,
+            "DES_fraction_depth_normalized": 0.011151801,
+            "DES_mean_per_cell": 0.117647059,
+            "DES_mean_per_cell_per_10000": 3.292965609,
+            "DES_sum": 4.0,
+            "n": 34,
+            "n_positive_depth": 34
+          },
+          "other": {
+            "DES_fraction": 0.439232409,
+            "DES_fraction_depth_normalized": 0.624487469,
+            "DES_mean_per_cell": 0.110812265,
+            "DES_mean_per_cell_per_10000": 3.372604634,
+            "DES_sum": 206.0,
+            "n": 1859,
+            "n_positive_depth": 1859
+          }
+        },
+        "n_cells": 2000
+      },
+      "GSM8830230_SKCMHs2_rep2": {
+        "DES_sum": 499.0,
+        "KRT_over_MEL_mean_ratio": {
+          "DES_mean_per_cell": 51.048913043,
+          "DES_mean_per_cell_per_10000": 18.645537016
+        },
+        "MEL_like": {
+          "DES_PROL_rho": -0.047919686,
+          "DES_detected": 2,
+          "PROL_detected": 1,
+          "both_detected": 0,
+          "rho_adjusted_depth": -0.048140208
+        },
+        "groups": {
+          "KRT-like": {
+            "DES_fraction": 0.607214429,
+            "DES_fraction_depth_normalized": 0.322597215,
+            "DES_mean_per_cell": 3.293478261,
+            "DES_mean_per_cell_per_10000": 36.543752793,
+            "DES_sum": 303.0,
+            "n": 92,
+            "n_positive_depth": 92
+          },
+          "MEL-like": {
+            "DES_fraction": 0.004008016,
+            "DES_fraction_depth_normalized": 0.00582988,
+            "DES_mean_per_cell": 0.064516129,
+            "DES_mean_per_cell_per_10000": 1.959919565,
+            "DES_sum": 2.0,
+            "n": 31,
+            "n_positive_depth": 31
+          },
+          "other": {
+            "DES_fraction": 0.388777555,
+            "DES_fraction_depth_normalized": 0.671572905,
+            "DES_mean_per_cell": 0.10335642,
+            "DES_mean_per_cell_per_10000": 3.728801383,
+            "DES_sum": 194.0,
+            "n": 1877,
+            "n_positive_depth": 1877
+          }
+        },
+        "n_cells": 2000
+      }
+    },
+    "sensitivity_min_1_gene": {
+      "DES_sum": 1482.0,
+      "KRT_over_MEL_mean_ratio": {
+        "DES_mean_per_cell": 10.069276888,
+        "DES_mean_per_cell_per_10000": 15.257466381
+      },
+      "MEL_like": {
+        "DES_PROL_rho": 0.019762338,
+        "DES_detected": 150,
+        "PROL_detected": 246,
+        "both_detected": 26,
+        "rho_adjusted_depth": -0.056831153
+      },
+      "groups": {
+        "KRT-like": {
+          "DES_fraction": 0.627530364,
+          "DES_fraction_depth_normalized": 0.474262287,
+          "DES_mean_per_cell": 1.09929078,
+          "DES_mean_per_cell_per_10000": 18.008838031,
+          "DES_sum": 930.0,
+          "n": 846,
+          "n_positive_depth": 846
+        },
+        "MEL-like": {
+          "DES_fraction": 0.130904184,
+          "DES_fraction_depth_normalized": 0.065290987,
+          "DES_mean_per_cell": 0.109172763,
+          "DES_mean_per_cell_per_10000": 1.180329524,
+          "DES_sum": 194.0,
+          "n": 1777,
+          "n_positive_depth": 1777
+        },
+        "other": {
+          "DES_fraction": 0.241565452,
+          "DES_fraction_depth_normalized": 0.460446726,
+          "DES_mean_per_cell": 0.066579877,
+          "DES_mean_per_cell_per_10000": 2.75091275,
+          "DES_sum": 358.0,
+          "n": 5377,
+          "n_positive_depth": 5377
+        }
+      },
+      "n_cells": 8000
+    }
+  },
+  "modules": {
+    "DES": [
+      "DSP",
+      "JUP",
+      "DSG1",
+      "DSG2",
+      "DSG3",
+      "DSC1",
+      "DSC2",
+      "DSC3",
+      "PKP1",
+      "PKP2",
+      "PKP3"
+    ],
+    "KRT": [
+      "KRT5",
+      "KRT14",
+      "KRT10",
+      "KRT1",
+      "KRT6A"
+    ],
+    "MEL": [
+      "PMEL",
+      "MLANA",
+      "SOX10",
+      "MITF",
+      "DCT",
+      "TYR",
+      "S100B"
+    ],
+    "PROL": [
+      "MKI67",
+      "TOP2A",
+      "PCNA",
+      "CDK1",
+      "CCNB1",
+      "UBE2C"
+    ]
+  },
+  "scope": "Expression proxies only. [UNVERIFIED / 待核] Mutation burden is unavailable in these expression inputs. No genotype or causal inference."
+}

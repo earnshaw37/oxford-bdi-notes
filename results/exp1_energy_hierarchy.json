@@ -1,0 +1,584 @@
+{
+  "budget": {
+    "E_tot": 1.0,
+    "L_c": 0.8,
+    "drug_increment": 0.07,
+    "housekeeping": 0.2,
+    "post_load_folds": [
+      0.683774955,
+      0.838112522
+    ]
+  },
+  "dynamics": "Precondition at loads 0.60 and 0.90, equilibrate at genotype load, then increase load by drug. Buffer b recruits up to 0.025 per step. dx/dt = x - x^3 + 4 (b + 2 (load - b) - 0.78). Early x after three steps of size 0.06. Resistance if asymptotic x > 0.",
+  "epistasis": {
+    "finite": {
+      "fitness": [
+        1.0,
+        0.975309912,
+        0.311535123,
+        0.904837418
+      ],
+      "load": [
+        0.4,
+        0.29,
+        0.85,
+        0.74
+      ],
+      "relief_effect": [
+        -0.024690088,
+        0.593302295
+      ]
+    },
+    "order": [
+      "WT",
+      "relief",
+      "three_hits",
+      "three_hits_plus_relief"
+    ],
+    "relief_gene": 19,
+    "unconstrained": {
+      "fitness": [
+        1.0,
+        0.975309912,
+        0.927743486,
+        0.904837418
+      ],
+      "load": [
+        0.4,
+        0.29,
+        0.85,
+        0.74
+      ],
+      "relief_effect": [
+        -0.024690088,
+        -0.022906068
+      ]
+    },
+    "zero_based_hits": [
+      3,
+      7,
+      11
+    ]
+  },
+  "equilibrium_cycle": {
+    "decreasing_x": [
+      -1.254555145,
+      -1.159704853,
+      0.693424435,
+      0.907583421,
+      1.0,
+      1.103407469,
+      1.132501772,
+      1.159704853,
+      1.295806261
+    ],
+    "increasing_x": [
+      -1.254555145,
+      -1.159704853,
+      -1.146319568,
+      -1.07203054,
+      -1.0,
+      -0.846439154,
+      -0.761391353,
+      1.159704853,
+      1.295806261
+    ],
+    "load": [
+      0.6,
+      0.68,
+      0.69,
+      0.74,
+      0.78,
+      0.82,
+      0.83,
+      0.84,
+      0.9
+    ]
+  },
+  "held_out": {
+    "all": {
+      "discordant_pairs": 151,
+      "dynamic_accuracy": 1.0,
+      "genotypes": 1000,
+      "mlp_accuracy": 0.9245,
+      "paired_accuracy_ceiling": 0.9245,
+      "resistance_rate": 0.6105,
+      "static_accuracy": 0.9245,
+      "static_brier": 0.045782496
+    },
+    "bistable": {
+      "discordant_pairs": 151,
+      "dynamic_accuracy": 1.0,
+      "genotypes": 279,
+      "mlp_accuracy": 0.729390681,
+      "paired_accuracy_ceiling": 0.729390681,
+      "resistance_rate": 0.270609319,
+      "static_accuracy": 0.729390681,
+      "static_brier": 0.158345407
+    },
+    "costly_mutation_ramp": {
+      "dynamic_p": [
+        0.015625,
+        0.15625,
+        0.5,
+        0.8359375,
+        0.984375,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "k": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "mean_load": [
+        0.63296875,
+        0.72609375,
+        0.80703125,
+        0.87921875,
+        0.96078125,
+        1.04078125,
+        1.11109375,
+        1.19359375
+      ],
+      "paths": 64,
+      "static_p": [
+        0.020322493,
+        0.199655119,
+        0.48941265,
+        0.820302384,
+        0.967809202,
+        0.997302982,
+        0.999927727,
+        0.999998913
+      ],
+      "truth_rate": [
+        0.015625,
+        0.15625,
+        0.5,
+        0.8359375,
+        0.984375,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "discordant": {
+      "discordant_pairs": 151,
+      "dynamic_accuracy": 1.0,
+      "genotypes": 151,
+      "mlp_accuracy": 0.5,
+      "paired_accuracy_ceiling": 0.5,
+      "resistance_rate": 0.5,
+      "static_accuracy": 0.5,
+      "static_brier": 0.283951747
+    },
+    "example": {
+      "disrupted": [
+        13,
+        15,
+        17,
+        18,
+        20,
+        23
+      ],
+      "dynamic_p": [
+        0.0,
+        1.0
+      ],
+      "early_x": [
+        -1.092485479,
+        0.757012182
+      ],
+      "final_x": [
+        -1.037826654,
+        0.957304564
+      ],
+      "mlp_p": [
+        0.123001702,
+        0.123001702
+      ],
+      "post_load": 0.76,
+      "snapshot_max_gap": 0.0,
+      "static_p": [
+        0.219183645,
+        0.219183645
+      ]
+    },
+    "majority_baseline_accuracy": 0.6105,
+    "subcritical": {
+      "discordant_pairs": 0,
+      "dynamic_accuracy": 1.0,
+      "genotypes": 186,
+      "mlp_accuracy": 1.0,
+      "paired_accuracy_ceiling": 1.0,
+      "resistance_rate": 0.0,
+      "static_accuracy": 1.0,
+      "static_brier": 8.5755e-05
+    },
+    "supercritical": {
+      "discordant_pairs": 0,
+      "dynamic_accuracy": 1.0,
+      "genotypes": 535,
+      "mlp_accuracy": 1.0,
+      "paired_accuracy_ceiling": 1.0,
+      "resistance_rate": 1.0,
+      "static_accuracy": 1.0,
+      "static_brier": 0.002968556
+    },
+    "train_genotypes": 3000
+  },
+  "model": "24 gene bits -> 6 assemblies -> serial fitness and hidden cubic stress memory",
+  "perturbations": {
+    "finite": {
+      "by_disruption": [
+        {
+          "bits": 0.0,
+          "fraction_over_half": 0.0,
+          "k": 0,
+          "median": 0.0,
+          "q99": 0.0,
+          "q99_over_median": null
+        },
+        {
+          "bits": 4.584962501,
+          "fraction_over_half": 0.0,
+          "k": 1,
+          "median": 0.017838968,
+          "q99": 0.024690088,
+          "q99_over_median": 1.384053633
+        },
+        {
+          "bits": 8.108524457,
+          "fraction_over_half": 0.0,
+          "k": 2,
+          "median": 0.038249291,
+          "q99": 0.048770575,
+          "q99_over_median": 1.275071365
+        },
+        {
+          "bits": 10.982993575,
+          "fraction_over_half": 0.0024,
+          "k": 3,
+          "median": 0.055405931,
+          "q99": 0.068575292,
+          "q99_over_median": 1.237688658
+        },
+        {
+          "bits": 13.375310997,
+          "fraction_over_half": 0.0516,
+          "k": 4,
+          "median": 0.073183793,
+          "q99": 0.835949872,
+          "q99_over_median": 11.42260919
+        },
+        {
+          "bits": 15.375310997,
+          "fraction_over_half": 0.2252,
+          "k": 5,
+          "median": 0.092443994,
+          "q99": 0.976738024,
+          "q99_over_median": 10.56572724
+        },
+        {
+          "bits": 17.03827601,
+          "fraction_over_half": 0.4136,
+          "k": 6,
+          "median": 0.120146621,
+          "q99": 0.994469208,
+          "q99_over_median": 8.277130068
+        },
+        {
+          "bits": 18.40084609,
+          "fraction_over_half": 0.5556,
+          "k": 7,
+          "median": 0.708362356,
+          "q99": 0.998276678,
+          "q99_over_median": 1.409274038
+        },
+        {
+          "bits": 19.488308931,
+          "fraction_over_half": 0.6988,
+          "k": 8,
+          "median": 0.916088423,
+          "q99": 0.999508855,
+          "q99_over_median": 1.091061549
+        },
+        {
+          "bits": 20.318383929,
+          "fraction_over_half": 0.8256,
+          "k": 9,
+          "median": 0.9738869,
+          "q99": 0.999824405,
+          "q99_over_median": 1.026632974
+        },
+        {
+          "bits": 20.90334643,
+          "fraction_over_half": 0.8984,
+          "k": 10,
+          "median": 0.991293125,
+          "q99": 0.99994933,
+          "q99_over_median": 1.008732235
+        }
+      ],
+      "max_median_step": 0.588215735,
+      "spearman_k_severity": 0.940217137,
+      "steepest_step_ends_at_k": 7
+    },
+    "information": "k flipped binary genes, log2 binomial(24,k) bits to specify their identities",
+    "load_ramp": {
+      "finite_loss": [
+        0.0,
+        0.0,
+        0.0,
+        0.48451729,
+        0.727950681
+      ],
+      "load": [
+        0.74,
+        0.77,
+        0.8,
+        0.83,
+        0.86
+      ],
+      "unconstrained_loss": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "sample_per_k": 2500,
+    "severity": "1 - product of six assembly activities",
+    "unconstrained": {
+      "by_disruption": [
+        {
+          "bits": 0.0,
+          "fraction_over_half": 0.0,
+          "k": 0,
+          "median": 0.0,
+          "q99": 0.0,
+          "q99_over_median": null
+        },
+        {
+          "bits": 4.584962501,
+          "fraction_over_half": 0.0,
+          "k": 1,
+          "median": 0.017838968,
+          "q99": 0.024690088,
+          "q99_over_median": 1.384053633
+        },
+        {
+          "bits": 8.108524457,
+          "fraction_over_half": 0.0,
+          "k": 2,
+          "median": 0.038249291,
+          "q99": 0.048770575,
+          "q99_over_median": 1.275071365
+        },
+        {
+          "bits": 10.982993575,
+          "fraction_over_half": 0.0,
+          "k": 3,
+          "median": 0.055405931,
+          "q99": 0.068575292,
+          "q99_over_median": 1.237688658
+        },
+        {
+          "bits": 13.375310997,
+          "fraction_over_half": 0.0,
+          "k": 4,
+          "median": 0.073183793,
+          "q99": 0.091535984,
+          "q99_over_median": 1.250768505
+        },
+        {
+          "bits": 15.375310997,
+          "fraction_over_half": 0.0,
+          "k": 5,
+          "median": 0.090627066,
+          "q99": 0.110414807,
+          "q99_over_median": 1.218342514
+        },
+        {
+          "bits": 17.03827601,
+          "fraction_over_half": 0.0,
+          "k": 6,
+          "median": 0.10684934,
+          "q99": 0.126284088,
+          "q99_over_median": 1.18188927
+        },
+        {
+          "bits": 18.40084609,
+          "fraction_over_half": 0.0,
+          "k": 7,
+          "median": 0.124534908,
+          "q99": 0.144449361,
+          "q99_over_median": 1.15991061
+        },
+        {
+          "bits": 19.488308931,
+          "fraction_over_half": 0.0,
+          "k": 8,
+          "median": 0.141011719,
+          "q99": 0.163057577,
+          "q99_over_median": 1.156340603
+        },
+        {
+          "bits": 20.318383929,
+          "fraction_over_half": 0.0,
+          "k": 9,
+          "median": 0.157178427,
+          "q99": 0.178809367,
+          "q99_over_median": 1.137620287
+        },
+        {
+          "bits": 20.90334643,
+          "fraction_over_half": 0.0,
+          "k": 10,
+          "median": 0.172213493,
+          "q99": 0.195078076,
+          "q99_over_median": 1.132768822
+        }
+      ],
+      "max_median_step": 0.020410323,
+      "spearman_k_severity": 0.989169338,
+      "steepest_step_ends_at_k": 2
+    }
+  },
+  "relaxation_ramp": {
+    "dt": 0.06,
+    "initial_displacement": -0.01,
+    "linear_relaxation_time": [
+      0.408538714,
+      0.472207555,
+      0.571658513,
+      1.352904673,
+      2.259823982,
+      3.872302451,
+      12.5,
+      37.792432863
+    ],
+    "load": [
+      0.74,
+      0.77,
+      0.8,
+      0.83,
+      0.835,
+      0.837,
+      0.838,
+      0.8381
+    ],
+    "lower_branch_x": [
+      -1.07203054,
+      -1.019430042,
+      -0.957304564,
+      -0.761391353,
+      -0.693424435,
+      -0.647622393,
+      -0.6,
+      -0.584938835
+    ],
+    "method": "Euler return to absolute tolerance after displacing the low equilibrium. Local e-folding time is the inverse magnitude of the linearized drift.",
+    "settling_steps": [
+      58,
+      68,
+      83,
+      203,
+      341,
+      586,
+      1872,
+      5476
+    ],
+    "settling_time": [
+      3.48,
+      4.08,
+      4.98,
+      12.18,
+      20.46,
+      35.16,
+      112.32,
+      328.56
+    ],
+    "tolerance": 1e-06,
+    "upper_fold": 0.838112522
+  },
+  "scope": [
+    "Bounded upper-tail amplification does not establish a power law.",
+    "Held-out core uses equal history weights. Each ceiling is specific to its assay and design.",
+    "Logistic and tanh MLP use identical pre-drug genes and assemblies. The tree uses post-load and early slow-state measurement.",
+    "Monostable stratum labels are constant. Overall accuracy tests separation across regimes."
+  ],
+  "seed": 2026,
+  "skewed_noisy": {
+    "design": "Same genotype split, exact history weights in training and scoring. Refit the tree at each sigma using additive Gaussian noise only on early x. Independent test draws, common standard normals across sigma. Illustrative units.",
+    "history_weights": {
+      "high": 0.15,
+      "low": 0.85
+    },
+    "mlp_accuracy": {
+      "all": 0.96025,
+      "discordant": 0.743377483
+    },
+    "noise_sweep": [
+      {
+        "dynamic_accuracy": {
+          "all": 1.0,
+          "discordant": 1.0
+        },
+        "sigma_obs": 0.0
+      },
+      {
+        "dynamic_accuracy": {
+          "all": 0.999946875,
+          "discordant": 0.999736134
+        },
+        "sigma_obs": 0.25
+      },
+      {
+        "dynamic_accuracy": {
+          "all": 0.999285938,
+          "discordant": 0.99667322
+        },
+        "sigma_obs": 0.35
+      },
+      {
+        "dynamic_accuracy": {
+          "all": 0.995978906,
+          "discordant": 0.980484272
+        },
+        "sigma_obs": 0.5
+      },
+      {
+        "dynamic_accuracy": {
+          "all": 0.990283594,
+          "discordant": 0.935652939
+        },
+        "sigma_obs": 0.75
+      },
+      {
+        "dynamic_accuracy": {
+          "all": 0.984552344,
+          "discordant": 0.897697641
+        },
+        "sigma_obs": 1.0
+      }
+    ],
+    "static_accuracy": {
+      "all": 0.95635,
+      "discordant": 0.710927152
+    },
+    "static_accuracy_ceiling": {
+      "all": 0.97735,
+      "discordant": 0.85
+    },
+    "test_draws_per_history": 64
+  }
+}

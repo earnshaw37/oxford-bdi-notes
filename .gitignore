@@ -1,0 +1,13 @@
+# Local Python & test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Downloaded public external datasets (re-fetched on demand by scripts)
+data_cache/
+
+# OS / editor noise
+.DS_Store
+*.swp
