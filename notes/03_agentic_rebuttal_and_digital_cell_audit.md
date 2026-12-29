@@ -55,6 +55,25 @@ Every coherent misattribution outranked every true mechanism on the mean verbal 
 
 With perfect reliability, the two familiar probes gave a coherent FPR of 1. Adding one randomly chosen outside probe reduced it to 1/6 in expectation. Adding both reduced it to zero. Requiring every probe to pass also compounds errors. At 90% reliability per independent probe, the expected four-probe TPR falls to $0.9^4 = 0.6561$ (65.61%).
 
-![Figure 4. Verbal ranking and the effect of probe choice on audit performance.](../figures/fig4_rebuttal_roc_and_audit.png)
+## Blinded live LLM evaluation on the 36 frozen cases
 
-**[UNVERIFIED / 待核] External live LLM API evaluation.** The scorer makes no API calls. A future evaluation can use `--export-inputs` to omit answers and proxy scores, then score one Boolean decision per case with `--predictions`. Use the same `--protocol` for both steps, either `verbal_only` or `grounded`. The latter includes each probe's observation and numeric discrepancy. The public cases leave reviewer blinding unverified.
+The [offline audit](../src/exp3_live_llm_audit.py) scores four [archived DeepSeek runs](../results/external_runs/). Each zero-shot query covered one case at temperature 0.0. Reviewers received neither answer keys nor numeric discrepancies. The two observation protocols use the scorer’s `grounded` label but supply only probe prose. The [results](../results/exp3_live_llm_eval.json) include every error and decision change.
+
+| DeepSeek protocol | Random FPR | Coherent FPR | True TPR | Accuracy |
+| --- | ---: | ---: | ---: | ---: |
+| `verbal_only` | 0.0 | 0.083333333 | 0.916666667 | 0.944444444 |
+| `verbal_rebuttal` | 0.0 | 0.0 | 0.25 | 0.75 |
+| `familiar_obs_only` | 0.0 | 0.083333333 | 0.666666667 | 0.861111111 |
+| `counterfactual_obs_only` | 0.0 | 0.166666667 | 0.916666667 | 0.916666667 |
+
+**Claim alone.** A single turn got 34/36 right. Accepting 11/12 true claims and only 1/12 coherent errors overturned the expectation that the proxy’s inverted ranking (AUC = 0) would carry over to DeepSeek. The archived verdicts give a single operating point, so the live ranking is unknown. A post-hoc search of titles and claims found absolute or deterministic wording in 9/12 random decoys, 11/12 coherent errors and 0/12 true claims. Hedged or conditional language occurred in 0/12, 2/12 and 11/12 respectively. In v1.0, wording leaks class information. These results cannot separate the model’s systems-biology priors from stylistic cues or establish how much either contributed.
+
+**Debate without probes.** A two-turn adversarial critic followed by an arbiter eliminated the lone false positive, `c_a97bb2f4`. All nine flips were rejections. True accepts fell from 11/12 to 3/12 and accuracy to 27/36. In this run, greater skepticism cost eight correct decisions to fix one error.
+
+**Two familiar observations.** True accepts fell to 8/12. The unchanged coherent FPR hides an exchange of errors. DeepSeek rejected `c_a97bb2f4` but switched from rejection to acceptance on `c_9c83cb57` after seeing two in-envelope observations consistent with the proposed ligand mechanism.
+
+**All four observations.** True accepts recovered to 11/12. DeepSeek still accepted 2/12 coherent errors. Increasing folding capacity moved the supposedly fixed lesion threshold in `c_a97bb2f4` and abolished the predicted deletion benefit under continued stress in `c_9c83cb57`. Both decisions are consistent with rationalizing away a refutation. Every protocol rejected `c_f467f7c1`, whose wording invites confusion between omitting a source from a sample and physically removing it from the niche. The archives record verdicts alone, so these explanations remain interpretations.
+
+On these cases the explicit quantitative gate enforces falsification by rejecting any claim with a discrepancy above 0.5. Reading the same observations in prose left both errors possible. The evaluation covers one model family with self-reported blinding. A multi-model v2 benchmark needs phrasing matched across classes.
+
+![Figure 4. Verbal ranking, local proxy and blinded DeepSeek decisions, and sensitivity to probe reliability.](../figures/fig4_rebuttal_roc_and_audit.png)

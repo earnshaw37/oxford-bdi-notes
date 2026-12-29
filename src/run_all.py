@@ -7,6 +7,7 @@ if __package__:
     from . import exp1_energy_hierarchy as energy, exp2_niche_nonautonomous as niche
     from . import exp2_geo_confrontation as geo, exp3_agentic_rebuttal_audit as audit
     from . import exp1_gi_confrontation as gi, exp3_structured_benchmark as structured
+    from . import exp1_gi_validation as validation, exp3_live_llm_audit as live
     from .common import ROOT, save_result
 else:
     import exp1_energy_hierarchy as energy
@@ -14,7 +15,9 @@ else:
     import exp2_geo_confrontation as geo
     import exp3_agentic_rebuttal_audit as audit
     import exp1_gi_confrontation as gi
+    import exp1_gi_validation as validation
     import exp3_structured_benchmark as structured
+    import exp3_live_llm_audit as live
     from common import ROOT, save_result
 
 
@@ -24,7 +27,7 @@ def main():
     parser.add_argument("--skip-figures", action="store_true", help="Refresh JSON only")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--skip-geo", "--skip-external", action="store_true",
-                      help="Leave both GEO summaries untouched")
+                      help="Leave all GEO summaries untouched")
     mode.add_argument("--download", action="store_true", help="Fetch missing GEO files")
     args = parser.parse_args()
     if not (args.skip_geo or args.download) and not all(
@@ -34,9 +37,11 @@ def main():
     save_result("exp2_niche_toy", niche.run())
     if not args.skip_geo:
         save_result("exp1_gi_confrontation", gi.run(args.data_dir, args.download))
+        save_result("exp1_gi_validation", validation.run(args.data_dir, args.download))
         save_result("exp2_geo_confrontation", geo.run(args.data_dir, args.download))
     save_result("exp3_agentic_audit", audit.run())
     save_result("exp3_structured_benchmark", structured.run())
+    save_result("exp3_live_llm_eval", live.run())
     if not args.skip_figures:
         if __package__:
             from .make_figures import make_figures
