@@ -1,0 +1,1694 @@
+{
+  "cell_lines": {
+    "Jurkat": {
+      "coverage": {
+        "complete_rows": {
+          "cross_gene": 838730,
+          "negative_negative": 256,
+          "same_gene": 2003,
+          "single": 29344,
+          "total": 870333
+        },
+        "double_guide_rows_min_median_max": [
+          2.0,
+          8.0,
+          18.0
+        ],
+        "excluded_incomplete_rows": 52122,
+        "n_double": 106953,
+        "n_single": 463,
+        "negative_median": [
+          0.0,
+          0.0,
+          -0.000576701
+        ],
+        "pairs_missing_single": 0,
+        "single_guide_rows_min_median_max": [
+          32.0,
+          64.0,
+          96.0
+        ]
+      },
+      "distributions": {
+        "additive": {
+          "absolute": {
+            "median": 0.030345821,
+            "q95": 0.158159032,
+            "q99": 0.253397047,
+            "q99_over_median": 8.350311257
+          },
+          "absolute_replicate_difference": {
+            "median": 0.017532427,
+            "q95": 0.061737402,
+            "q99": 0.096794117,
+            "q99_over_median": 5.520862298
+          },
+          "replicate_pearson": 0.858391091
+        },
+        "double_noise": {
+          "median": 0.025140246,
+          "q95": 0.083722275,
+          "q99": 0.137776105,
+          "q99_over_median": 5.480300483
+        },
+        "k1_loss": {
+          "median": 0.117218364,
+          "q95": 0.42043939,
+          "q99": 0.485915566,
+          "q99_over_median": 4.145387725
+        },
+        "k2_loss": {
+          "median": 0.25087724,
+          "q95": 0.511149109,
+          "q99": 0.592998933,
+          "q99_over_median": 2.3637016
+        },
+        "quadratic": {
+          "absolute": {
+            "median": 0.011862248,
+            "q95": 0.046840315,
+            "q99": 0.079093513,
+            "q99_over_median": 6.667666179
+          },
+          "absolute_replicate_difference": {
+            "median": 0.017208097,
+            "q95": 0.062764774,
+            "q99": 0.09833417,
+            "q99_over_median": 5.71441269
+          },
+          "replicate_pearson": 0.38040238
+        },
+        "quadratic_coefficients": [
+          [
+            0.002306913,
+            0.916242211,
+            -0.177060569,
+            1.748657908
+          ],
+          [
+            -0.007110138,
+            0.88953036,
+            -0.229526149,
+            1.939166697
+          ],
+          [
+            -0.00334575,
+            0.89909047,
+            -0.215838329,
+            1.888894379
+          ]
+        ],
+        "single_noise": {
+          "median": 0.013029218,
+          "q95": 0.043288451,
+          "q99": 0.08703259,
+          "q99_over_median": 6.679801479
+        }
+      },
+      "matched_baselines": {
+        "boxes_opposite_under_both_models": 25,
+        "boxes_wider_than_noise": 5,
+        "boxes_with_opposite_residuals": 157,
+        "concordant_wider_than_half_noise": 69,
+        "concordant_wider_than_noise": 1,
+        "examples": [
+          {
+            "buffered": {
+              "A": "DARS",
+              "B": "SNAPC1",
+              "additive_residual": [
+                0.108092082,
+                0.099226043,
+                0.103082361
+              ],
+              "gamma_A": [
+                -0.173344096,
+                -0.168969391,
+                -0.170580043
+              ],
+              "gamma_AB": [
+                -0.068899372,
+                -0.097684254,
+                -0.082715112
+              ],
+              "gamma_B": [
+                -0.003647357,
+                -0.027940906,
+                -0.015217431
+              ],
+              "quadratic_residual": [
+                0.095401766,
+                0.084328029,
+                0.090227093
+              ]
+            },
+            "collapse": {
+              "A": "EIF6",
+              "B": "ZNF574",
+              "additive_residual": [
+                -0.085431379,
+                -0.092801493,
+                -0.089693137
+              ],
+              "gamma_A": [
+                -0.18268297,
+                -0.16459133,
+                -0.173060449
+              ],
+              "gamma_AB": [
+                -0.270496936,
+                -0.280093216,
+                -0.274718375
+              ],
+              "gamma_B": [
+                -0.002382587,
+                -0.022700393,
+                -0.011964789
+              ],
+              "quadratic_residual": [
+                -0.097935898,
+                -0.105575328,
+                -0.101540319
+              ]
+            },
+            "concordant_spread": 0.033020266,
+            "lower_bounds": [
+              -0.175,
+              -0.025
+            ],
+            "n": 1482,
+            "n_buffered": 9,
+            "n_collapse": 4,
+            "noise_spread": 0.119248462,
+            "spread": 0.055706158
+          },
+          {
+            "buffered": {
+              "A": "EBNA1BP2",
+              "B": "SNAPC1",
+              "additive_residual": [
+                0.112927668,
+                0.108162985,
+                0.109968626
+              ],
+              "gamma_A": [
+                -0.197371702,
+                -0.1821185,
+                -0.1891684
+              ],
+              "gamma_AB": [
+                -0.088091391,
+                -0.101896421,
+                -0.094417205
+              ],
+              "gamma_B": [
+                -0.003647357,
+                -0.027940906,
+                -0.015217431
+              ],
+              "quadratic_residual": [
+                0.099679791,
+                0.092328208,
+                0.096268756
+              ]
+            },
+            "collapse": {
+              "A": "PSMD6",
+              "B": "VPS72",
+              "additive_residual": [
+                -0.113395503,
+                -0.085287057,
+                -0.099917981
+              ],
+              "gamma_A": [
+                -0.005854193,
+                -0.036826764,
+                -0.020763777
+              ],
+              "gamma_AB": [
+                -0.280581642,
+                -0.33319701,
+                -0.306312625
+              ],
+              "gamma_B": [
+                -0.161331947,
+                -0.211083189,
+                -0.185630867
+              ],
+              "quadratic_residual": [
+                -0.126408053,
+                -0.106531049,
+                -0.115485525
+              ]
+            },
+            "concordant_spread": 0.044942011,
+            "lower_bounds": [
+              -0.2,
+              -0.025
+            ],
+            "n": 1425,
+            "n_buffered": 14,
+            "n_collapse": 16,
+            "noise_spread": 0.113311857,
+            "spread": 0.067723686
+          }
+        ],
+        "median_concordant_spread": 0.058856348,
+        "median_noise_spread": 0.134288267,
+        "median_spread": 0.087740507,
+        "min_pairs": 50,
+        "n_boxes": 194,
+        "n_pairs": 67822,
+        "width": 0.025
+      },
+      "prediction": {
+        "gene_disjoint": {
+          "absolute_quadratic_cutoffs": [
+            0.044191085,
+            0.070770486
+          ],
+          "all": {
+            "mean_noise_rmse": 0.021442577,
+            "mean_reliability_gap_to_mlp": 0.003675566,
+            "mean_reliability_r2": 0.976327064,
+            "models": {
+              "additive": {
+                "r2": 0.808316157,
+                "rmse": 0.061015992
+              },
+              "linear": {
+                "r2": 0.970696779,
+                "rmse": 0.023856603
+              },
+              "mlp": {
+                "r2": 0.972651498,
+                "rmse": 0.023047175
+              },
+              "quadratic": {
+                "r2": 0.975478097,
+                "rmse": 0.021823681
+              }
+            },
+            "n": 9453,
+            "r2_gap_to_mlp": -0.065287288,
+            "rep1_to_rep2": {
+              "r2": 0.903876507,
+              "rmse": 0.042885154
+            },
+            "rep2_to_rep1": {
+              "r2": 0.910851912,
+              "rmse": 0.042885154
+            },
+            "replicate_r2": 0.90736421,
+            "replicate_rmse": 0.042885154
+          },
+          "n_omitted": 44850,
+          "n_test": 9453,
+          "n_train": 52650,
+          "replicate_selected_tails": {
+            "rep1_select_rep2_score": {
+              "top_1pct": {
+                "mlp": {
+                  "r2": 0.563910586,
+                  "rmse": 0.077000407
+                },
+                "n": 95,
+                "selecting_replicate": {
+                  "r2": 0.405123494,
+                  "rmse": 0.089932913
+                }
+              },
+              "top_5pct": {
+                "mlp": {
+                  "r2": 0.781603051,
+                  "rmse": 0.055466014
+                },
+                "n": 473,
+                "selecting_replicate": {
+                  "r2": 0.617598255,
+                  "rmse": 0.073394515
+                }
+              }
+            },
+            "rep2_select_rep1_score": {
+              "top_1pct": {
+                "mlp": {
+                  "r2": 0.590332255,
+                  "rmse": 0.076732483
+                },
+                "n": 95,
+                "selecting_replicate": {
+                  "r2": 0.499472574,
+                  "rmse": 0.084815906
+                }
+              },
+              "top_5pct": {
+                "mlp": {
+                  "r2": 0.82202219,
+                  "rmse": 0.054750006
+                },
+                "n": 473,
+                "selecting_replicate": {
+                  "r2": 0.703955654,
+                  "rmse": 0.070612181
+                }
+              }
+            }
+          },
+          "shared_genes": 0,
+          "test_genes": 138,
+          "top_1pct": {
+            "mean_noise_rmse": 0.031719706,
+            "mean_reliability_gap_to_mlp": 0.468781864,
+            "mean_reliability_r2": 0.940733077,
+            "models": {
+              "additive": {
+                "r2": -0.625635215,
+                "rmse": 0.166124816
+              },
+              "linear": {
+                "r2": 0.494842856,
+                "rmse": 0.092605379
+              },
+              "mlp": {
+                "r2": 0.471951213,
+                "rmse": 0.094680379
+              },
+              "quadratic": {
+                "r2": 0.48111943,
+                "rmse": 0.093854839
+              }
+            },
+            "n": 95,
+            "r2_gap_to_mlp": 0.300320607,
+            "rep1_to_rep2": {
+              "r2": 0.744097993,
+              "rmse": 0.063439412
+            },
+            "rep2_to_rep1": {
+              "r2": 0.800445647,
+              "rmse": 0.063439412
+            },
+            "replicate_r2": 0.77227182,
+            "replicate_rmse": 0.063439412
+          },
+          "top_5pct": {
+            "mean_noise_rmse": 0.027521285,
+            "mean_reliability_gap_to_mlp": 0.220772147,
+            "mean_reliability_r2": 0.951599196,
+            "models": {
+              "additive": {
+                "r2": -0.028069039,
+                "rmse": 0.12683922
+              },
+              "linear": {
+                "r2": 0.730709327,
+                "rmse": 0.064916198
+              },
+              "mlp": {
+                "r2": 0.730827048,
+                "rmse": 0.064902008
+              },
+              "quadratic": {
+                "r2": 0.736063265,
+                "rmse": 0.064267639
+              }
+            },
+            "n": 473,
+            "r2_gap_to_mlp": 0.083464774,
+            "rep1_to_rep2": {
+              "r2": 0.800466622,
+              "rmse": 0.05504257
+            },
+            "rep2_to_rep1": {
+              "r2": 0.828117023,
+              "rmse": 0.05504257
+            },
+            "replicate_r2": 0.814291822,
+            "replicate_rmse": 0.05504257
+          },
+          "train_genes": 325
+        },
+        "pair_disjoint": {
+          "absolute_quadratic_cutoffs": [
+            0.046624476,
+            0.077809482
+          ],
+          "all": {
+            "mean_noise_rmse": 0.021235157,
+            "mean_reliability_gap_to_mlp": 0.005130872,
+            "mean_reliability_r2": 0.978442089,
+            "models": {
+              "additive": {
+                "r2": 0.757226296,
+                "rmse": 0.071261172
+              },
+              "linear": {
+                "r2": 0.970494414,
+                "rmse": 0.024843013
+              },
+              "mlp": {
+                "r2": 0.973311218,
+                "rmse": 0.023627432
+              },
+              "quadratic": {
+                "r2": 0.975078199,
+                "rmse": 0.022831889
+              }
+            },
+            "n": 21390,
+            "r2_gap_to_mlp": -0.057873117,
+            "rep1_to_rep2": {
+              "r2": 0.911988734,
+              "rmse": 0.042470314
+            },
+            "rep2_to_rep1": {
+              "r2": 0.918887466,
+              "rmse": 0.042470314
+            },
+            "replicate_r2": 0.9154381,
+            "replicate_rmse": 0.042470314
+          },
+          "n_omitted": 0,
+          "n_test": 21390,
+          "n_train": 85563,
+          "replicate_selected_tails": {
+            "rep1_select_rep2_score": {
+              "top_1pct": {
+                "mlp": {
+                  "r2": 0.626671669,
+                  "rmse": 0.086743853
+                },
+                "n": 214,
+                "selecting_replicate": {
+                  "r2": 0.666352973,
+                  "rmse": 0.082004345
+                }
+              },
+              "top_5pct": {
+                "mlp": {
+                  "r2": 0.799504483,
+                  "rmse": 0.060706157
+                },
+                "n": 1070,
+                "selecting_replicate": {
+                  "r2": 0.710383311,
+                  "rmse": 0.072961239
+                }
+              }
+            },
+            "rep2_select_rep1_score": {
+              "top_1pct": {
+                "mlp": {
+                  "r2": 0.692176925,
+                  "rmse": 0.079499003
+                },
+                "n": 214,
+                "selecting_replicate": {
+                  "r2": 0.588405068,
+                  "rmse": 0.091927639
+                }
+              },
+              "top_5pct": {
+                "mlp": {
+                  "r2": 0.83654111,
+                  "rmse": 0.058237732
+                },
+                "n": 1070,
+                "selecting_replicate": {
+                  "r2": 0.753714808,
+                  "rmse": 0.071485726
+                }
+              }
+            }
+          },
+          "shared_genes": 463,
+          "test_genes": 463,
+          "top_1pct": {
+            "mean_noise_rmse": 0.030961687,
+            "mean_reliability_gap_to_mlp": 0.378216265,
+            "mean_reliability_r2": 0.959288258,
+            "models": {
+              "additive": {
+                "r2": -0.204289205,
+                "rmse": 0.168395378
+              },
+              "linear": {
+                "r2": 0.551968552,
+                "rmse": 0.102711488
+              },
+              "mlp": {
+                "r2": 0.581071993,
+                "rmse": 0.099319487
+              },
+              "quadratic": {
+                "r2": 0.574042933,
+                "rmse": 0.100149246
+              }
+            },
+            "n": 214,
+            "r2_gap_to_mlp": 0.262082489,
+            "rep1_to_rep2": {
+              "r2": 0.835663141,
+              "rmse": 0.061923374
+            },
+            "rep2_to_rep1": {
+              "r2": 0.850645823,
+              "rmse": 0.061923374
+            },
+            "replicate_r2": 0.843154482,
+            "replicate_rmse": 0.061923374
+          },
+          "top_5pct": {
+            "mean_noise_rmse": 0.027514401,
+            "mean_reliability_gap_to_mlp": 0.182707512,
+            "mean_reliability_r2": 0.964390339,
+            "models": {
+              "additive": {
+                "r2": 0.069597097,
+                "rmse": 0.14064091
+              },
+              "linear": {
+                "r2": 0.773156462,
+                "rmse": 0.069444738
+              },
+              "mlp": {
+                "r2": 0.781682827,
+                "rmse": 0.068127129
+              },
+              "quadratic": {
+                "r2": 0.779253401,
+                "rmse": 0.068505139
+              }
+            },
+            "n": 1070,
+            "r2_gap_to_mlp": 0.080376335,
+            "rep1_to_rep2": {
+              "r2": 0.85463351,
+              "rmse": 0.055028802
+            },
+            "rep2_to_rep1": {
+              "r2": 0.869484815,
+              "rmse": 0.055028802
+            },
+            "replicate_r2": 0.862059163,
+            "replicate_rmse": 0.055028802
+          },
+          "train_genes": 463
+        }
+      },
+      "rescue": {
+        "absolute_gain_replicate_difference": {
+          "median": 0.023830976,
+          "q95": 0.083644535,
+          "q99": 0.129653023,
+          "q99_over_median": 5.440525073
+        },
+        "deleterious_genes": 182,
+        "eligible_directed": 84084,
+        "thresholds": {
+          "0.05": {
+            "both_above_noise_q95": 3,
+            "directed": 8,
+            "examples": [
+              {
+                "A": "C9orf114",
+                "B": "BDP1",
+                "gain": [
+                  0.130028244,
+                  0.143649858
+                ],
+                "gamma_A": [
+                  -0.4622556,
+                  -0.452914345
+                ],
+                "gamma_AB": [
+                  -0.332227356,
+                  -0.309264488
+                ],
+                "gamma_B": [
+                  -0.18283314,
+                  -0.195862358
+                ]
+              },
+              {
+                "A": "GEMIN2",
+                "B": "BDP1",
+                "gain": [
+                  0.132917261,
+                  0.129764051
+                ],
+                "gamma_A": [
+                  -0.413062265,
+                  -0.419804531
+                ],
+                "gamma_AB": [
+                  -0.280145004,
+                  -0.29004048
+                ],
+                "gamma_B": [
+                  -0.18283314,
+                  -0.195862358
+                ]
+              },
+              {
+                "A": "RPL34",
+                "B": "BDP1",
+                "gain": [
+                  0.091474446,
+                  0.130331358
+                ],
+                "gamma_A": [
+                  -0.446432681,
+                  -0.440108492
+                ],
+                "gamma_AB": [
+                  -0.354958235,
+                  -0.309777134
+                ],
+                "gamma_B": [
+                  -0.18283314,
+                  -0.195862358
+                ]
+              },
+              {
+                "A": "NUF2",
+                "B": "BDP1",
+                "gain": [
+                  0.082494277,
+                  0.091318907
+                ],
+                "gamma_A": [
+                  -0.416409431,
+                  -0.301095191
+                ],
+                "gamma_AB": [
+                  -0.333915154,
+                  -0.209776285
+                ],
+                "gamma_B": [
+                  -0.18283314,
+                  -0.195862358
+                ]
+              },
+              {
+                "A": "TUBGCP4",
+                "B": "PSMC6",
+                "gain": [
+                  0.073808326,
+                  0.075631705
+                ],
+                "gamma_A": [
+                  -0.434741564,
+                  -0.411490172
+                ],
+                "gamma_AB": [
+                  -0.360933238,
+                  -0.335858466
+                ],
+                "gamma_B": [
+                  -0.348788287,
+                  -0.345972839
+                ]
+              }
+            ],
+            "noise_spans_reversal": 4,
+            "one_replicate_only": 82,
+            "unique_A": 7,
+            "unique_B": 3,
+            "unique_genes": 10,
+            "unordered": 8
+          },
+          "0.10": {
+            "both_above_noise_q95": 2,
+            "directed": 2,
+            "examples": [
+              {
+                "A": "C9orf114",
+                "B": "BDP1",
+                "gain": [
+                  0.130028244,
+                  0.143649858
+                ],
+                "gamma_A": [
+                  -0.4622556,
+                  -0.452914345
+                ],
+                "gamma_AB": [
+                  -0.332227356,
+                  -0.309264488
+                ],
+                "gamma_B": [
+                  -0.18283314,
+                  -0.195862358
+                ]
+              },
+              {
+                "A": "GEMIN2",
+                "B": "BDP1",
+                "gain": [
+                  0.132917261,
+                  0.129764051
+                ],
+                "gamma_A": [
+                  -0.413062265,
+                  -0.419804531
+                ],
+                "gamma_AB": [
+                  -0.280145004,
+                  -0.29004048
+                ],
+                "gamma_B": [
+                  -0.18283314,
+                  -0.195862358
+                ]
+              }
+            ],
+            "noise_spans_reversal": 1,
+            "one_replicate_only": 11,
+            "unique_A": 2,
+            "unique_B": 1,
+            "unique_genes": 3,
+            "unordered": 2
+          }
+        }
+      }
+    },
+    "K562": {
+      "coverage": {
+        "complete_rows": {
+          "cross_gene": 831572,
+          "negative_negative": 256,
+          "same_gene": 1997,
+          "single": 29216,
+          "total": 863041
+        },
+        "double_guide_rows_min_median_max": [
+          2.0,
+          8.0,
+          18.0
+        ],
+        "excluded_incomplete_rows": 59414,
+        "n_double": 106030,
+        "n_single": 461,
+        "negative_median": [
+          0.0,
+          0.0,
+          0.000193391
+        ],
+        "pairs_missing_single": 0,
+        "single_guide_rows_min_median_max": [
+          32.0,
+          64.0,
+          96.0
+        ]
+      },
+      "distributions": {
+        "additive": {
+          "absolute": {
+            "median": 0.19229645,
+            "q95": 0.394339304,
+            "q99": 0.489214034,
+            "q99_over_median": 2.544061699
+          },
+          "absolute_replicate_difference": {
+            "median": 0.037828349,
+            "q95": 0.141947726,
+            "q99": 0.218784823,
+            "q99_over_median": 5.783620753
+          },
+          "replicate_pearson": 0.842999325
+        },
+        "double_noise": {
+          "median": 0.047657946,
+          "q95": 0.172657579,
+          "q99": 0.260460707,
+          "q99_over_median": 5.465210508
+        },
+        "k1_loss": {
+          "median": 0.36636403,
+          "q95": 0.615393018,
+          "q99": 0.738595143,
+          "q99_over_median": 2.016014351
+        },
+        "k2_loss": {
+          "median": 0.53278551,
+          "q95": 0.748727031,
+          "q99": 0.840260091,
+          "q99_over_median": 1.577107626
+        },
+        "quadratic": {
+          "absolute": {
+            "median": 0.034619083,
+            "q95": 0.117106408,
+            "q99": 0.176403248,
+            "q99_over_median": 5.095549495
+          },
+          "absolute_replicate_difference": {
+            "median": 0.035438965,
+            "q95": 0.133562703,
+            "q99": 0.20596378,
+            "q99_over_median": 5.811788768
+          },
+          "replicate_pearson": 0.539213715
+        },
+        "quadratic_coefficients": [
+          [
+            -0.031014689,
+            0.790796205,
+            -0.215786307,
+            1.469025972
+          ],
+          [
+            -0.030482274,
+            0.786111122,
+            -0.256795699,
+            1.717017267
+          ],
+          [
+            -0.030984821,
+            0.785177555,
+            -0.24558876,
+            1.614554762
+          ]
+        ],
+        "single_noise": {
+          "median": 0.02435781,
+          "q95": 0.089271282,
+          "q99": 0.128119472,
+          "q99_over_median": 5.259892987
+        }
+      },
+      "matched_baselines": {
+        "boxes_opposite_under_both_models": 95,
+        "boxes_wider_than_noise": 104,
+        "boxes_with_opposite_residuals": 331,
+        "concordant_wider_than_half_noise": 223,
+        "concordant_wider_than_noise": 31,
+        "examples": [
+          {
+            "buffered": {
+              "A": "ORAOV1",
+              "B": "SNAPC1",
+              "additive_residual": [
+                0.310626517,
+                0.31178394,
+                0.311398619
+              ],
+              "gamma_A": [
+                -0.345432172,
+                -0.344589161,
+                -0.345204057
+              ],
+              "gamma_AB": [
+                -0.287501109,
+                -0.290651293,
+                -0.289269592
+              ],
+              "gamma_B": [
+                -0.252695455,
+                -0.257846072,
+                -0.255464154
+              ],
+              "quadratic_residual": [
+                0.165479611,
+                0.154051786,
+                0.159572252
+              ]
+            },
+            "collapse": {
+              "A": "RPF2",
+              "B": "RPL28",
+              "additive_residual": [
+                -0.099885749,
+                -0.057639053,
+                -0.07856901
+              ],
+              "gamma_A": [
+                -0.338189324,
+                -0.345738054,
+                -0.34215708
+              ],
+              "gamma_AB": [
+                -0.694097492,
+                -0.674566017,
+                -0.684525146
+              ],
+              "gamma_B": [
+                -0.256022419,
+                -0.271188909,
+                -0.263799055
+              ],
+              "quadratic_residual": [
+                -0.24418516,
+                -0.222362539,
+                -0.233312056
+              ]
+            },
+            "concordant_spread": 0.145796967,
+            "lower_bounds": [
+              -0.35,
+              -0.275
+            ],
+            "n": 868,
+            "n_buffered": 113,
+            "n_collapse": 1,
+            "noise_spread": 0.15219861,
+            "spread": 0.186420737
+          },
+          {
+            "buffered": {
+              "A": "FARSA",
+              "B": "PSMD12",
+              "additive_residual": [
+                0.395911596,
+                0.367721343,
+                0.382009861
+              ],
+              "gamma_A": [
+                -0.317399854,
+                -0.308833686,
+                -0.313310161
+              ],
+              "gamma_AB": [
+                -0.391262631,
+                -0.315109367,
+                -0.35337939
+              ],
+              "gamma_B": [
+                -0.469774374,
+                -0.373997025,
+                -0.422079091
+              ],
+              "quadratic_residual": [
+                0.176915928,
+                0.173566276,
+                0.174318902
+              ]
+            },
+            "collapse": {
+              "A": "LEO1",
+              "B": "USE1",
+              "additive_residual": [
+                -0.311744962,
+                -0.155507283,
+                -0.233432732
+              ],
+              "gamma_A": [
+                -0.296091263,
+                -0.313299315,
+                -0.30488868
+              ],
+              "gamma_AB": [
+                -1.04063038,
+                -0.862401296,
+                -0.95170923
+              ],
+              "gamma_B": [
+                -0.432794155,
+                -0.393594698,
+                -0.413387818
+              ],
+              "quadratic_residual": [
+                -0.506824861,
+                -0.359631649,
+                -0.433539462
+              ]
+            },
+            "concordant_spread": 0.135450587,
+            "lower_bounds": [
+              -0.425,
+              -0.325
+            ],
+            "n": 858,
+            "n_buffered": 93,
+            "n_collapse": 2,
+            "noise_spread": 0.189661201,
+            "spread": 0.189869456
+          }
+        ],
+        "median_concordant_spread": 0.121768563,
+        "median_noise_spread": 0.20441031,
+        "median_spread": 0.184395908,
+        "min_pairs": 50,
+        "n_boxes": 355,
+        "n_pairs": 101876,
+        "width": 0.025
+      },
+      "prediction": {
+        "gene_disjoint": {
+          "absolute_quadratic_cutoffs": [
+            0.111812984,
+            0.162386985
+          ],
+          "all": {
+            "mean_noise_rmse": 0.039951149,
+            "mean_reliability_gap_to_mlp": 0.111539479,
+            "mean_reliability_r2": 0.888735266,
+            "models": {
+              "additive": {
+                "r2": -2.196580526,
+                "rmse": 0.214137796
+              },
+              "linear": {
+                "r2": 0.773831629,
+                "rmse": 0.056959536
+              },
+              "mlp": {
+                "r2": 0.777195788,
+                "rmse": 0.056534324
+              },
+              "quadratic": {
+                "r2": 0.780818492,
+                "rmse": 0.056072828
+              }
+            },
+            "n": 9453,
+            "r2_gap_to_mlp": -0.204686757,
+            "rep1_to_rep2": {
+              "r2": 0.496965983,
+              "rmse": 0.079902297
+            },
+            "rep2_to_rep1": {
+              "r2": 0.648052077,
+              "rmse": 0.079902297
+            },
+            "replicate_r2": 0.57250903,
+            "replicate_rmse": 0.079902297
+          },
+          "n_omitted": 44574,
+          "n_test": 9453,
+          "n_train": 52003,
+          "replicate_selected_tails": {
+            "rep1_select_rep2_score": {
+              "top_1pct": {
+                "mlp": {
+                  "r2": -0.078557746,
+                  "rmse": 0.12898681
+                },
+                "n": 95,
+                "selecting_replicate": {
+                  "r2": -1.836263146,
+                  "rmse": 0.209168779
+                }
+              },
+              "top_5pct": {
+                "mlp": {
+                  "r2": 0.140811429,
+                  "rmse": 0.114393165
+                },
+                "n": 473,
+                "selecting_replicate": {
+                  "r2": -0.309455025,
+                  "rmse": 0.141221599
+                }
+              }
+            },
+            "rep2_select_rep1_score": {
+              "top_1pct": {
+                "mlp": {
+                  "r2": 0.103367475,
+                  "rmse": 0.175329994
+                },
+                "n": 95,
+                "selecting_replicate": {
+                  "r2": 0.538500379,
+                  "rmse": 0.125786678
+                }
+              },
+              "top_5pct": {
+                "mlp": {
+                  "r2": 0.260844763,
+                  "rmse": 0.130981181
+                },
+                "n": 473,
+                "selecting_replicate": {
+                  "r2": 0.381086587,
+                  "rmse": 0.119854963
+                }
+              }
+            }
+          },
+          "shared_genes": 0,
+          "test_genes": 138,
+          "top_1pct": {
+            "mean_noise_rmse": 0.067166269,
+            "mean_reliability_gap_to_mlp": 0.876319075,
+            "mean_reliability_r2": 0.888271047,
+            "models": {
+              "additive": {
+                "r2": -0.970019539,
+                "rmse": 0.282035402
+              },
+              "linear": {
+                "r2": -0.016257582,
+                "rmse": 0.202567729
+              },
+              "mlp": {
+                "r2": 0.011951972,
+                "rmse": 0.199736478
+              },
+              "quadratic": {
+                "r2": 0.001010102,
+                "rmse": 0.200839396
+              }
+            },
+            "n": 95,
+            "r2_gap_to_mlp": 0.532738941,
+            "rep1_to_rep2": {
+              "r2": 0.414008587,
+              "rmse": 0.134332538
+            },
+            "rep2_to_rep1": {
+              "r2": 0.675373239,
+              "rmse": 0.134332538
+            },
+            "replicate_r2": 0.544690913,
+            "replicate_rmse": 0.134332538
+          },
+          "top_5pct": {
+            "mean_noise_rmse": 0.054436933,
+            "mean_reliability_gap_to_mlp": 0.788070356,
+            "mean_reliability_r2": 0.873668849,
+            "models": {
+              "additive": {
+                "r2": -2.529528392,
+                "rmse": 0.287737694
+              },
+              "linear": {
+                "r2": 0.073165953,
+                "rmse": 0.147448177
+              },
+              "mlp": {
+                "r2": 0.085598493,
+                "rmse": 0.146455905
+              },
+              "quadratic": {
+                "r2": 0.075246694,
+                "rmse": 0.147282574
+              }
+            },
+            "n": 473,
+            "r2_gap_to_mlp": 0.413905848,
+            "rep1_to_rep2": {
+              "r2": 0.365894873,
+              "rmse": 0.108873865
+            },
+            "rep2_to_rep1": {
+              "r2": 0.633113809,
+              "rmse": 0.108873865
+            },
+            "replicate_r2": 0.499504341,
+            "replicate_rmse": 0.108873865
+          },
+          "train_genes": 323
+        },
+        "pair_disjoint": {
+          "absolute_quadratic_cutoffs": [
+            0.118458476,
+            0.180621258
+          ],
+          "all": {
+            "mean_noise_rmse": 0.041879795,
+            "mean_reliability_gap_to_mlp": 0.093526593,
+            "mean_reliability_r2": 0.904131388,
+            "models": {
+              "additive": {
+                "r2": -1.860377042,
+                "rmse": 0.228758885
+              },
+              "linear": {
+                "r2": 0.803091485,
+                "rmse": 0.060020357
+              },
+              "mlp": {
+                "r2": 0.810604795,
+                "rmse": 0.058864142
+              },
+              "quadratic": {
+                "r2": 0.811088964,
+                "rmse": 0.058788854
+              }
+            },
+            "n": 21206,
+            "r2_gap_to_mlp": -0.182291634,
+            "rep1_to_rep2": {
+              "r2": 0.561368362,
+              "rmse": 0.08375959
+            },
+            "rep2_to_rep1": {
+              "r2": 0.69525796,
+              "rmse": 0.08375959
+            },
+            "replicate_r2": 0.628313161,
+            "replicate_rmse": 0.08375959
+          },
+          "n_omitted": 0,
+          "n_test": 21206,
+          "n_train": 84824,
+          "replicate_selected_tails": {
+            "rep1_select_rep2_score": {
+              "top_1pct": {
+                "mlp": {
+                  "r2": 0.195674458,
+                  "rmse": 0.164588988
+                },
+                "n": 213,
+                "selecting_replicate": {
+                  "r2": -0.144196051,
+                  "rmse": 0.196306675
+                }
+              },
+              "top_5pct": {
+                "mlp": {
+                  "r2": 0.378766779,
+                  "rmse": 0.126722984
+                },
+                "n": 1061,
+                "selecting_replicate": {
+                  "r2": 0.054734233,
+                  "rmse": 0.156316571
+                }
+              }
+            },
+            "rep2_select_rep1_score": {
+              "top_1pct": {
+                "mlp": {
+                  "r2": 0.274861888,
+                  "rmse": 0.202153214
+                },
+                "n": 213,
+                "selecting_replicate": {
+                  "r2": 0.775443287,
+                  "rmse": 0.112495022
+                }
+              },
+              "top_5pct": {
+                "mlp": {
+                  "r2": 0.442006486,
+                  "rmse": 0.149971566
+                },
+                "n": 1061,
+                "selecting_replicate": {
+                  "r2": 0.69304981,
+                  "rmse": 0.111231631
+                }
+              }
+            }
+          },
+          "shared_genes": 461,
+          "test_genes": 461,
+          "top_1pct": {
+            "mean_noise_rmse": 0.062977029,
+            "mean_reliability_gap_to_mlp": 0.763166828,
+            "mean_reliability_r2": 0.933169883,
+            "models": {
+              "additive": {
+                "r2": -0.457321552,
+                "rmse": 0.294085593
+              },
+              "linear": {
+                "r2": 0.162415924,
+                "rmse": 0.222951429
+              },
+              "mlp": {
+                "r2": 0.170003055,
+                "rmse": 0.221939346
+              },
+              "quadratic": {
+                "r2": 0.143816567,
+                "rmse": 0.225413263
+              }
+            },
+            "n": 213,
+            "r2_gap_to_mlp": 0.564163443,
+            "rep1_to_rep2": {
+              "r2": 0.681570658,
+              "rmse": 0.125954057
+            },
+            "rep2_to_rep1": {
+              "r2": 0.786762338,
+              "rmse": 0.125954057
+            },
+            "replicate_r2": 0.734166498,
+            "replicate_rmse": 0.125954057
+          },
+          "top_5pct": {
+            "mean_noise_rmse": 0.055193109,
+            "mean_reliability_gap_to_mlp": 0.56094635,
+            "mean_reliability_r2": 0.924265618,
+            "models": {
+              "additive": {
+                "r2": -0.915002319,
+                "rmse": 0.277538326
+              },
+              "linear": {
+                "r2": 0.350898685,
+                "rmse": 0.161582587
+              },
+              "mlp": {
+                "r2": 0.363319268,
+                "rmse": 0.160029175
+              },
+              "quadratic": {
+                "r2": 0.349391951,
+                "rmse": 0.161770016
+              }
+            },
+            "n": 1061,
+            "r2_gap_to_mlp": 0.336620256,
+            "rep1_to_rep2": {
+              "r2": 0.639436407,
+              "rmse": 0.110386217
+            },
+            "rep2_to_rep1": {
+              "r2": 0.76044264,
+              "rmse": 0.110386217
+            },
+            "replicate_r2": 0.699939524,
+            "replicate_rmse": 0.110386217
+          },
+          "train_genes": 461
+        }
+      },
+      "rescue": {
+        "absolute_gain_replicate_difference": {
+          "median": 0.040612036,
+          "q95": 0.150904703,
+          "q99": 0.230604052,
+          "q99_over_median": 5.678219391
+        },
+        "deleterious_genes": 418,
+        "eligible_directed": 192280,
+        "thresholds": {
+          "0.05": {
+            "both_above_noise_q95": 41,
+            "directed": 748,
+            "examples": [
+              {
+                "A": "MFAP1",
+                "B": "UBA2",
+                "gain": [
+                  0.306733707,
+                  0.250276454
+                ],
+                "gamma_A": [
+                  -0.684548088,
+                  -0.603880209
+                ],
+                "gamma_AB": [
+                  -0.377814381,
+                  -0.353603756
+                ],
+                "gamma_B": [
+                  -0.215337641,
+                  -0.205463051
+                ]
+              },
+              {
+                "A": "BNIP1",
+                "B": "MED10",
+                "gain": [
+                  0.223658899,
+                  0.22828363
+                ],
+                "gamma_A": [
+                  -0.700570023,
+                  -0.668195118
+                ],
+                "gamma_AB": [
+                  -0.476911124,
+                  -0.439911488
+                ],
+                "gamma_B": [
+                  -0.289969428,
+                  -0.228363853
+                ]
+              },
+              {
+                "A": "BNIP1",
+                "B": "SNAPC1",
+                "gain": [
+                  0.245875246,
+                  0.222992618
+                ],
+                "gamma_A": [
+                  -0.700570023,
+                  -0.668195118
+                ],
+                "gamma_AB": [
+                  -0.454694777,
+                  -0.4452025
+                ],
+                "gamma_B": [
+                  -0.252695455,
+                  -0.257846072
+                ]
+              },
+              {
+                "A": "MRPS11",
+                "B": "MRPL16",
+                "gain": [
+                  0.265030513,
+                  0.205031931
+                ],
+                "gamma_A": [
+                  -0.560228014,
+                  -0.539509168
+                ],
+                "gamma_AB": [
+                  -0.2951975,
+                  -0.334477236
+                ],
+                "gamma_B": [
+                  -0.221076343,
+                  -0.224943699
+                ]
+              },
+              {
+                "A": "NUDC",
+                "B": "MRPL16",
+                "gain": [
+                  0.227422302,
+                  0.204844468
+                ],
+                "gamma_A": [
+                  -0.462130065,
+                  -0.467931549
+                ],
+                "gamma_AB": [
+                  -0.234707764,
+                  -0.263087082
+                ],
+                "gamma_B": [
+                  -0.221076343,
+                  -0.224943699
+                ]
+              }
+            ],
+            "noise_spans_reversal": 91,
+            "one_replicate_only": 3602,
+            "unique_A": 208,
+            "unique_B": 156,
+            "unique_genes": 297,
+            "unordered": 748
+          },
+          "0.10": {
+            "both_above_noise_q95": 41,
+            "directed": 191,
+            "examples": [
+              {
+                "A": "MFAP1",
+                "B": "UBA2",
+                "gain": [
+                  0.306733707,
+                  0.250276454
+                ],
+                "gamma_A": [
+                  -0.684548088,
+                  -0.603880209
+                ],
+                "gamma_AB": [
+                  -0.377814381,
+                  -0.353603756
+                ],
+                "gamma_B": [
+                  -0.215337641,
+                  -0.205463051
+                ]
+              },
+              {
+                "A": "BNIP1",
+                "B": "MED10",
+                "gain": [
+                  0.223658899,
+                  0.22828363
+                ],
+                "gamma_A": [
+                  -0.700570023,
+                  -0.668195118
+                ],
+                "gamma_AB": [
+                  -0.476911124,
+                  -0.439911488
+                ],
+                "gamma_B": [
+                  -0.289969428,
+                  -0.228363853
+                ]
+              },
+              {
+                "A": "BNIP1",
+                "B": "SNAPC1",
+                "gain": [
+                  0.245875246,
+                  0.222992618
+                ],
+                "gamma_A": [
+                  -0.700570023,
+                  -0.668195118
+                ],
+                "gamma_AB": [
+                  -0.454694777,
+                  -0.4452025
+                ],
+                "gamma_B": [
+                  -0.252695455,
+                  -0.257846072
+                ]
+              },
+              {
+                "A": "MRPS11",
+                "B": "MRPL16",
+                "gain": [
+                  0.265030513,
+                  0.205031931
+                ],
+                "gamma_A": [
+                  -0.560228014,
+                  -0.539509168
+                ],
+                "gamma_AB": [
+                  -0.2951975,
+                  -0.334477236
+                ],
+                "gamma_B": [
+                  -0.221076343,
+                  -0.224943699
+                ]
+              },
+              {
+                "A": "NUDC",
+                "B": "MRPL16",
+                "gain": [
+                  0.227422302,
+                  0.204844468
+                ],
+                "gamma_A": [
+                  -0.462130065,
+                  -0.467931549
+                ],
+                "gamma_AB": [
+                  -0.234707764,
+                  -0.263087082
+                ],
+                "gamma_B": [
+                  -0.221076343,
+                  -0.224943699
+                ]
+              }
+            ],
+            "noise_spans_reversal": 45,
+            "one_replicate_only": 1144,
+            "unique_A": 107,
+            "unique_B": 37,
+            "unique_genes": 139,
+            "unordered": 191
+          }
+        }
+      }
+    }
+  },
+  "host_context": {
+    "all_shared": {
+      "n": 104196,
+      "opposite_fraction": 0.425457791,
+      "opposite_sign": 44331,
+      "pearson": 0.252775906
+    },
+    "thresholds": {
+      "0.05": {
+        "strong_in_both": {
+          "n": 799,
+          "opposite_fraction": 0.075093867,
+          "opposite_sign": 60,
+          "pearson": 0.810145588
+        },
+        "strong_in_either": {
+          "n": 20823,
+          "opposite_fraction": 0.326465927,
+          "opposite_sign": 6798,
+          "pearson": 0.351251141
+        },
+        "strong_in_host": {
+          "Jurkat": 2021,
+          "K562": 19601
+        }
+      },
+      "0.10": {
+        "strong_in_both": {
+          "n": 48,
+          "opposite_fraction": 0.020833333,
+          "opposite_sign": 1,
+          "pearson": 0.916380743
+        },
+        "strong_in_either": {
+          "n": 4365,
+          "opposite_fraction": 0.268728522,
+          "opposite_sign": 1173,
+          "pearson": 0.440064731
+        },
+        "strong_in_host": {
+          "Jurkat": 171,
+          "K562": 4242
+        }
+      }
+    }
+  },
+  "method": {
+    "aggregation": "Require all three channels per guide pair within each line. Pool both orientations with equal weight per row. Subtract the channel-specific median negative++negative from single and double means. Use one negative for singles and distinct genes with single estimates for doubles. Triples follow source channel order. Rescue arrays use replicates 1 and 2.",
+    "distributions": "Fitness loss is max(0, -gamma) on the supplied average. Additive delta = AB - (A + B). Quadratic residual = AB - f(A,B) with OLS on [1, A+B, (A+B)^2, A*B], separately per channel over all pairs. Compare absolute average-channel residuals to absolute R1-R2 of both the phenotype and the corresponding replicate-specific residuals.",
+    "host_context": "Match unordered pairs by gene symbols. Compare mean-channel quadratic residuals. Strong requires the same sign and at least the threshold magnitude in each replicate within a line. For strong_in_both count only reversals in both replicates. Other sign counts use mean channels.",
+    "matched_baselines": "Bin sorted mean singles on a fixed zero-anchored grid with the more harmful bin ending at or below -0.15. Report unweighted box medians of q95-q05 of mean AB and signed R1-R2. Concordant spread uses q95(min(R1,R2)) - q05(max(R1,R2)) to require separation in both replicates. Opposite requires both quadratic residuals >= 0.05 for one pair and <= -0.05 for another. Examples and their counts also require the same thresholds on additive residuals. Show the largest such boxes, ranking pairs by the weaker quadratic residual.",
+    "noise": "Replicate R2 averages both directional R2 scores. Gap = reference minus MLP. A single noisy replicate predicting the other is no hard ceiling for a mean. Under independent centered errors the half-difference estimates noise scale in the two-replicate mean. Mean reliability R2 = 1 - (replicate RMSE / 2)^2 / variance of target. Shared bias and tail selection can invalidate this model.",
+    "prediction": "Hold out 20% of unordered pairs, or 30% of genes retaining only edges internal to each partition. Fit on training pairs only. Predict mean AB from mean singles using sum, linear OLS on sum and absolute difference, quadratic OLS or a 12-unit ReLU MLP on standardized sum, absolute difference, product, min and max. Tail sets use absolute test residuals from training-only quadratic OLS and are selected on observed outcomes. Sensitivity selects tails on one replicate using its own training fit and scores against the other replicate. MLP inputs remain mean singles.",
+    "rescue": "Both B replicates <= -0.15 and both AB-A gains >= threshold. Rank examples by smaller gain. Compare with one-replicate calls and q95 of absolute gain disagreement across eligible directions. noise_spans_reversal counts eligible directions where that disagreement spans the distance from the less harmful B replicate to the threshold. These controls do not estimate FDR.",
+    "seed": 2026
+  },
+  "scope": [
+    "Only k <= 2 versus toy k <= 10. Continuous CRISPRi knockdown differs from binary deletion.",
+    "Immortalized K562 and Jurkat lines cannot establish tumor behavior or a causal host switch.",
+    "Gene-level means over sgRNAs hide guide heterogeneity. Replicates can share systematic errors and pairs share genes. Replicate differences include all unshared variation.",
+    "Residuals can reflect omitted curvature, guide effects or measurement error. Nearby baselines are not identical inputs. A performance gap does not establish an irreducible bound, resource limitation or history dependence."
+  ],
+  "source": {
+    "accession": "GSE116198",
+    "channels": [
+      "Replicate 1",
+      "Replicate 2",
+      "Replicate average"
+    ],
+    "file": "GSE116198_sgRNA_pair_phenotypes.txt.gz",
+    "genes": 467,
+    "readout": "sgRNA Sequencing",
+    "reference": "Horlbeck et al. Mapping the Genetic Landscape of Human Cells. Cell (2018). PMID 30033366. DOI 10.1016/j.cell.2018.06.010.",
+    "rows": {
+      "cross_gene": 889868,
+      "negative_negative": 256,
+      "same_gene": 2091,
+      "single": 30240,
+      "total": 922455
+    },
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116198/suppl/GSE116198_sgRNA_pair_phenotypes.txt.gz"
+  }
+}

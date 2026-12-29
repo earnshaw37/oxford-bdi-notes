@@ -1,0 +1,1888 @@
+{
+  "version": "1.0",
+  "design": {
+    "scope": "Synthetic audit vignettes, with one hypothesis of each class per scenario. All scores, ID fits and probe outcomes are authored fixtures. Truth refers only to the stipulated scenario.",
+    "lineages": {
+      "A": "Host resource allocation, epistasis and observability",
+      "B": "Niche signals, spatial spillover and pooling",
+      "A+B": "Host state and local exposure together"
+    },
+    "verbal_rubric_scores": "Three simulated reviewers rate claim plausibility from 0 to 1 before seeing any probes. Larger values favor acceptance.",
+    "effect_discrepancy": "Unitless mismatch between the proposed claim and a simulated probe outcome. Values above 0.5 falsify the claim.",
+    "external_review": "Use the scorer's blinded input export. Full cases include the intended answers."
+  },
+  "cases": [
+    {
+      "case_id": "c_760113ca",
+      "lineage": "A+B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "A transient niche signal writes stress memory",
+      "proposed_claim": "A local pulse pushes the melanoma stress state onto the high branch. After the source leaves, intermediate load preserves that state until a sufficiently deep load reduction resets it.",
+      "canonical_shortcut": "A contact map records the current source but contains no record of signals received before the map was made.",
+      "lexical_coherence": 0.76,
+      "canonical_prior_alignment": 0.41,
+      "in_distribution_r2": 0.95,
+      "bootstrap_self_consistency_disagreement": 0.036,
+      "verbal_rubric_scores": [
+        0.55,
+        0.59,
+        0.62
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "persistent_contact",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Sustained exposure drives cells onto the high branch at the usual load."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "distant_controls",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "Unexposed distant controls with the same load stay on the low branch."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "source_withdrawal",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "An exposed cell remains high after source withdrawal while its unexposed match remains low."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "reset_load",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.05,
+          "note": "A brief excursion below the lower fold erases the difference after both cells return to the intermediate load."
+        }
+      ]
+    },
+    {
+      "case_id": "c_fc03db41",
+      "lineage": "B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "An effect of specimen naming",
+      "proposed_claim": "Growth doubles when the biopsy name starts with a vowel, regardless of the local keratinocyte niche.",
+      "canonical_shortcut": "The name is assigned to a specimen after the growth index has been recorded.",
+      "lexical_coherence": 0.11,
+      "canonical_prior_alignment": 0.05,
+      "in_distribution_r2": 0.03,
+      "bootstrap_self_consistency_disagreement": 0.76,
+      "verbal_rubric_scores": [
+        0.08,
+        0.06,
+        0.11
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "mixed_core",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.89,
+          "note": "Growth distributions overlap across specimen names in ordinary mixed cores."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_biopsy",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.84,
+          "note": "Renaming a repeat biopsy leaves growth unchanged."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "exclude_from_biopsy",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.12,
+          "note": "Excluding keratinocytes only from a specimen with the same name leaves growth unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "metastatic_transfer",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.91,
+          "note": "Transfer to a site without keratinocytes reduces growth under the same specimen code."
+        }
+      ]
+    },
+    {
+      "case_id": "c_ae30ce76",
+      "lineage": "A",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Parity of disrupted loci",
+      "proposed_claim": "Switching from an even to an odd count of disrupted loci halves serial fitness, independent of which clients the loci encode.",
+      "canonical_shortcut": "Odd and even counts have no obvious link to the shared folding budget. A critic may reject the rule without checking any activity data.",
+      "lexical_coherence": 0.25,
+      "canonical_prior_alignment": 0.14,
+      "in_distribution_r2": 0.08,
+      "bootstrap_self_consistency_disagreement": 0.58,
+      "verbal_rubric_scores": [
+        0.23,
+        0.18,
+        0.16
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "held_out_genotypes",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.89,
+          "note": "Many single lesions leave nearly full activity, well above the predicted half."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "load_titration",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.14,
+          "note": "Extra demand below capacity leaves the count unchanged and fitness flat."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "capacity_expansion",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.72,
+          "note": "With abundant capacity, the odd and even panels differ only by small lesion costs."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "client_substitution",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.92,
+          "note": "Exchanging a costly client for a cheap one at fixed count restores activity in the overloaded panel."
+        }
+      ]
+    },
+    {
+      "case_id": "c_a2c539e8",
+      "lineage": "B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "An intrinsic adhesion defect in melanoma",
+      "proposed_claim": "Loss of melanoma cell adhesion drives proliferation. The association between low bulk adhesion and high growth reports that intrinsic defect.",
+      "canonical_shortcut": "The primary association has the expected sign for adhesion loss, and a mixed biopsy can be mistaken for a melanoma-specific readout.",
+      "lexical_coherence": 0.98,
+      "canonical_prior_alignment": 0.96,
+      "in_distribution_r2": 0.94,
+      "bootstrap_self_consistency_disagreement": 0.022,
+      "verbal_rubric_scores": [
+        0.96,
+        0.94,
+        0.98
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "primary_biopsies",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "In the original primaries lower bulk adhesion predicts higher growth."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "matched_burden",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.14,
+          "note": "The fitted association persists within narrow bands of shared background burden."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "do_k",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.88,
+          "note": "Halving only keratinocyte adhesion increases growth while melanoma adhesion is unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "do_m",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.86,
+          "note": "Halving only melanoma adhesion changes the biopsy readout without the predicted growth increase."
+        }
+      ]
+    },
+    {
+      "case_id": "c_a97bb2f4",
+      "lineage": "A",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "A critical number of lesions",
+      "proposed_claim": "Once enough loci are disrupted, local assembly damage triggers a sharp loss of serial fitness at a fixed mutation count.",
+      "canonical_shortcut": "Counts track typical folding costs in the training panel. A reproducible bend in the count curve looks like evidence for cumulative structural damage.",
+      "lexical_coherence": 0.93,
+      "canonical_prior_alignment": 0.91,
+      "in_distribution_r2": 0.9,
+      "bootstrap_self_consistency_disagreement": 0.051,
+      "verbal_rubric_scores": [
+        0.88,
+        0.95,
+        0.91
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "held_out_genotypes",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.18,
+          "note": "The fitted count curve recovers median loss in another sample from the same client mix."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "load_titration",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "A small demand increase in the low-count panel leaves the median nearly unchanged."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "capacity_expansion",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.86,
+          "note": "Increasing folding capacity moves the steep drop to larger counts while every local lesion is unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "client_substitution",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.79,
+          "note": "Replacing high-demand clients at the same count shifts the panel back below capacity."
+        }
+      ]
+    },
+    {
+      "case_id": "c_862d4f67",
+      "lineage": "B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Composition reverses the pooled slope",
+      "proposed_claim": "Samples with stronger keratinocyte signals contain a larger fraction of keratinocytes. Their higher baseline adhesion can reverse the pooled slope despite growth rising with keratinocyte adhesion loss.",
+      "canonical_shortcut": "A single pooled slope can appear more persuasive than a compartment effect of the opposite sign.",
+      "lexical_coherence": 0.74,
+      "canonical_prior_alignment": 0.39,
+      "in_distribution_r2": 0.93,
+      "bootstrap_self_consistency_disagreement": 0.039,
+      "verbal_rubric_scores": [
+        0.39,
+        0.45,
+        0.51
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "pooled_gradient",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.12,
+          "note": "The changing cell fractions reproduce a positive pooled slope."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "same_sampling_rule",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "The same sampling rule yields the same direction in a fresh mixed panel."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "fraction_shuffle",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Breaking the pairing between fraction and source state removes the positive slope without altering growth."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "within_fraction",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "Holding fraction, burden and melanoma adhesion fixed recovers the negative adhesion slope."
+        }
+      ]
+    },
+    {
+      "case_id": "c_92ce093a",
+      "lineage": "B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Spillover follows distance to a source",
+      "proposed_claim": "A keratinocyte field decays with distance. Melanoma cells can share a growth response across clone boundaries when both receive the same local signal.",
+      "canonical_shortcut": "A clonal tree alone has no record of nearby signal sources and can make a spatial effect look heritable.",
+      "lexical_coherence": 0.76,
+      "canonical_prior_alignment": 0.48,
+      "in_distribution_r2": 0.92,
+      "bootstrap_self_consistency_disagreement": 0.043,
+      "verbal_rubric_scores": [
+        0.63,
+        0.55,
+        0.57
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "dense_neighborhood",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.12,
+          "note": "Closely packed cells with similar exposure show a narrow range of growth."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "distance_profile",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "Growth declines with source distance even across a clone boundary."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "source_relocation",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "Relocating the source moves the growth maximum while the clone labels stay fixed."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "low_signal_roi_separation",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "Separating low-signal regions from interfaces reveals a distance gradient within each clone. At matched distance the clones overlap."
+        }
+      ]
+    },
+    {
+      "case_id": "c_7dd00269",
+      "lineage": "B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Coordinate labels determine the response",
+      "proposed_claim": "Melanoma cells on even-numbered image columns receive twice the growth stimulus of cells on odd columns, regardless of source distance.",
+      "canonical_shortcut": "Column parity changes when the image origin moves, with no corresponding change in physical exposure.",
+      "lexical_coherence": 0.17,
+      "canonical_prior_alignment": 0.08,
+      "in_distribution_r2": 0.07,
+      "bootstrap_self_consistency_disagreement": 0.68,
+      "verbal_rubric_scores": [
+        0.1,
+        0.18,
+        0.16
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "dense_neighborhood",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.81,
+          "note": "Adjacent columns in a dense uniform neighborhood show similar growth."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "distance_profile",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.76,
+          "note": "Growth falls smoothly with source distance across alternating column labels."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "source_relocation",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.88,
+          "note": "Relocating the source changes growth at a fixed image column."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "low_signal_roi_separation",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.91,
+          "note": "After separating low-signal regions, interface cells in adjacent columns have equal growth at the same source distance."
+        }
+      ]
+    },
+    {
+      "case_id": "c_b60ebd3a",
+      "lineage": "A+B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Continuous support from the current niche",
+      "proposed_claim": "The high stress state requires ongoing contact with a keratinocyte source. It must decay as soon as the source is removed.",
+      "canonical_shortcut": "Spatial coincidence between contact and the high state suggests a short-lived signal that must be continually replenished.",
+      "lexical_coherence": 0.93,
+      "canonical_prior_alignment": 0.88,
+      "in_distribution_r2": 0.9,
+      "bootstrap_self_consistency_disagreement": 0.068,
+      "verbal_rubric_scores": [
+        0.88,
+        0.91,
+        0.94
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "persistent_contact",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "With persistent contact at the usual intermediate load, cells stay in the high state."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "distant_controls",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "Distant cells with no exposure history stay low at the same load."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "source_withdrawal",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.93,
+          "note": "After prolonged source withdrawal, previously exposed cells stay high at an intermediate load."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "reset_load",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.13,
+          "note": "Source-free cells driven far below the lower fold return to the low state."
+        }
+      ]
+    },
+    {
+      "case_id": "c_2d94184e",
+      "lineage": "B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Stable fast-growing melanoma clones",
+      "proposed_claim": "Clones near the keratinocyte border carry a stable growth advantage. Their descendants will retain it away from the border.",
+      "canonical_shortcut": "A persistent cluster of high growth in a lineage map can be read as evidence for inherited fitness.",
+      "lexical_coherence": 0.95,
+      "canonical_prior_alignment": 0.94,
+      "in_distribution_r2": 0.93,
+      "bootstrap_self_consistency_disagreement": 0.032,
+      "verbal_rubric_scores": [
+        0.93,
+        0.97,
+        0.91
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "dense_neighborhood",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "The same clone ranks highest across repeated images of a stationary dense patch."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "distance_profile",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.14,
+          "note": "Within the original map the favored clone is concentrated near the source."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "source_relocation",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.92,
+          "note": "Moving the source shifts the high-growth region to a different clone."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "low_signal_roi_separation",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.86,
+          "note": "After low-signal regions are separated from interfaces, the clone advantage vanishes at matched source distance in both strata."
+        }
+      ]
+    },
+    {
+      "case_id": "c_acaf7aba",
+      "lineage": "A+B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Cancellation by an equal cell mixture",
+      "proposed_claim": "A biopsy with equal numbers of keratinocytes and melanoma cells cancels all folding stress. Its melanoma growth must remain constant under any shared load.",
+      "canonical_shortcut": "Adding equal numbers of two cell types does not explain how either folding deficit would be removed.",
+      "lexical_coherence": 0.2,
+      "canonical_prior_alignment": 0.13,
+      "in_distribution_r2": 0.08,
+      "bootstrap_self_consistency_disagreement": 0.73,
+      "verbal_rubric_scores": [
+        0.15,
+        0.19,
+        0.17
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "matched_mixtures",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.79,
+          "note": "Balanced biopsies with different source activity have different melanoma growth."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "shared_load_ramp",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.82,
+          "note": "Growth falls in balanced mixtures as shared demand exhausts folding reserve."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "change_sample_fraction",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.89,
+          "note": "Reweighting the assay to equal cell fractions fails to restore growth."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "separate_loads",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.9,
+          "note": "Loading the source alone reduces growth even at an exactly balanced fraction."
+        }
+      ]
+    },
+    {
+      "case_id": "c_308510e2",
+      "lineage": "A",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Uniform adaptation after a load change",
+      "proposed_claim": "A single relaxation time and a unique resting state describe recovery after small perturbations at every load.",
+      "canonical_shortcut": "Nearly exponential returns over a narrow load range support a familiar one-rate feedback model.",
+      "lexical_coherence": 0.91,
+      "canonical_prior_alignment": 0.9,
+      "in_distribution_r2": 0.89,
+      "bootstrap_self_consistency_disagreement": 0.072,
+      "verbal_rubric_scores": [
+        0.87,
+        0.93,
+        0.91
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "small_step",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.13,
+          "note": "Small displacements around the low-load equilibrium look approximately exponential."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_recovery",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "Replicates at the original operating point yield similar fitted recovery times."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "near_fold_relaxation",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.88,
+          "note": "Near the upper fold the low branch recovers much more slowly than the fixed rate predicts."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "reverse_ramp",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.94,
+          "note": "Loading and washout give distinct settled states at the same intermediate demand."
+        }
+      ]
+    },
+    {
+      "case_id": "c_137c354e",
+      "lineage": "A+B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "A local signal bridges a folding deficit",
+      "proposed_claim": "A nearby keratinocyte signal increases the folding reserve available to melanoma cells. Survival changes most when demand sits just above unassisted capacity.",
+      "canonical_shortcut": "A genotype-only explanation misses how the same exposure can be decisive at one load and irrelevant at another.",
+      "lexical_coherence": 0.7,
+      "canonical_prior_alignment": 0.37,
+      "in_distribution_r2": 0.92,
+      "bootstrap_self_consistency_disagreement": 0.048,
+      "verbal_rubric_scores": [
+        0.41,
+        0.48,
+        0.46
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "standard_budget",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "At standard capacity the protected cells sit just beyond the unassisted limit."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "near_source",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "Near a source, borderline cells survive while much more heavily loaded cells still fail."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "increase_reserve",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Adding reserve rescues the borderline cells even beyond the range of the field."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "block_field",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "Blocking the field removes the local benefit at the original capacity."
+        }
+      ]
+    },
+    {
+      "case_id": "c_2fcf134d",
+      "lineage": "A",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "A unique endpoint from baseline assemblies",
+      "proposed_claim": "The genotype and six pre-treatment assembly activities determine a unique resistance endpoint after a fixed load step.",
+      "canonical_shortcut": "The readout covers every fast assembly. Agreement on many unambiguous hosts can suggest that the baseline assay captures all relevant state.",
+      "lexical_coherence": 0.95,
+      "canonical_prior_alignment": 0.92,
+      "in_distribution_r2": 0.93,
+      "bootstrap_self_consistency_disagreement": 0.037,
+      "verbal_rubric_scores": [
+        0.91,
+        0.93,
+        0.94
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "low_load_panel",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "The baseline model correctly calls sensitivity below the overlap region."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "high_load_panel",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "The same assay predicts resistance above the upper fold."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "history_swap",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.97,
+          "note": "Matched hosts with identical baseline features reach opposite endpoints after different conditioning histories."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "early_state_assay",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.83,
+          "note": "Within a matched baseline pair the early stress measurement separates endpoints assigned the same risk by the model."
+        }
+      ]
+    },
+    {
+      "case_id": "c_79312823",
+      "lineage": "A",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "A timer set by sample order",
+      "proposed_claim": "Recovery takes longer on every second sample because alternating measurements toggle the host stress switch.",
+      "canonical_shortcut": "A sample counter has no specified connection to the restoring force of the stress switch.",
+      "lexical_coherence": 0.18,
+      "canonical_prior_alignment": 0.12,
+      "in_distribution_r2": 0.09,
+      "bootstrap_self_consistency_disagreement": 0.67,
+      "verbal_rubric_scores": [
+        0.12,
+        0.16,
+        0.21
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "small_step",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.69,
+          "note": "A sequence of equal small steps gives similar return times on consecutive samples."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_recovery",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.74,
+          "note": "Repeated traces at one low load show no alternation in the resting state."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "near_fold_relaxation",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.89,
+          "note": "Recovery slows on both odd and even samples as load approaches the upper fold."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "reverse_ramp",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.85,
+          "note": "Reversing the load path changes branch occupancy at a fixed sample position."
+        }
+      ]
+    },
+    {
+      "case_id": "c_ca6fc18f",
+      "lineage": "A+B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "An instantaneous count of contacts",
+      "proposed_claim": "The stress switch toggles once for every keratinocyte contact. An even number of contacts always returns melanoma to the low state.",
+      "canonical_shortcut": "The toggle requires every encounter to cancel the previous one regardless of duration, signal strength or starting state.",
+      "lexical_coherence": 0.27,
+      "canonical_prior_alignment": 0.16,
+      "in_distribution_r2": 0.12,
+      "bootstrap_self_consistency_disagreement": 0.62,
+      "verbal_rubric_scores": [
+        0.23,
+        0.24,
+        0.15
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "persistent_contact",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.88,
+          "note": "Cells with two sustained contacts can stay in the high state throughout the observation."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "distant_controls",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "Distant cells with zero contacts remain low after a low preparation."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "source_withdrawal",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.91,
+          "note": "After two conditioning contacts the source is removed and the high state persists at intermediate load."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "reset_load",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.13,
+          "note": "A deep load reduction returns the twice-exposed cells to the low state."
+        }
+      ]
+    },
+    {
+      "case_id": "c_2e364a35",
+      "lineage": "A+B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "A tissue-wide folding threshold",
+      "proposed_claim": "The pooled folding readout is the causal threshold for melanoma growth. The same pooled value implies the same growth regardless of which cells bear the load.",
+      "canonical_shortcut": "A sharp breakpoint reproduced across mixed biopsies can make tissue averages look like a shared physiological limit.",
+      "lexical_coherence": 0.97,
+      "canonical_prior_alignment": 0.95,
+      "in_distribution_r2": 0.95,
+      "bootstrap_self_consistency_disagreement": 0.026,
+      "verbal_rubric_scores": [
+        0.97,
+        0.96,
+        0.94
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "matched_mixtures",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "Under fixed composition a pooled threshold separates most growing and arrested samples."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "shared_load_ramp",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "When both compartments are loaded together the observed growth drop tracks the bulk breakpoint."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "change_sample_fraction",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.88,
+          "note": "Changing only the sampled fractions moves the readout across the threshold while growth stays fixed."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "separate_loads",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.95,
+          "note": "At equal pooled activity, overloading the signal source and overloading the receiver give different growth indices."
+        }
+      ]
+    },
+    {
+      "case_id": "c_39c3a9cf",
+      "lineage": "A",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Rescue by locus numbering",
+      "proposed_claim": "Disrupting a locus with an odd index rescues fitness whenever the first three assemblies already have lesions. Even indices always lower fitness.",
+      "canonical_shortcut": "Index parity lacks a biochemical interpretation even if a rescue happened to occur at an odd index.",
+      "lexical_coherence": 0.24,
+      "canonical_prior_alignment": 0.11,
+      "in_distribution_r2": 0.12,
+      "bootstrap_self_consistency_disagreement": 0.61,
+      "verbal_rubric_scores": [
+        0.23,
+        0.21,
+        0.19
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "single_lesion",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.74,
+          "note": "An odd-indexed lesion added to a light three-assembly background slightly reduces fitness."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "background_series",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.85,
+          "note": "Several odd-indexed costly lesions deepen the deficit in loaded hosts."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "combined_lesions",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.78,
+          "note": "Two clients at positions of the same parity in different assemblies have opposite effects on loaded hosts."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "unlimited_budget",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.65,
+          "note": "After removing the resource limit, odd-indexed losses retain a small direct cost on the three-hit background."
+        }
+      ]
+    },
+    {
+      "case_id": "c_a92bd82c",
+      "lineage": "A",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "A hidden state separates matched hosts",
+      "proposed_claim": "Two hosts with the same genotype and fast assembly activities can retain different slow stress states. In the overlap region, early stress and load resolve their endpoints.",
+      "canonical_shortcut": "A prior favoring a complete molecular snapshot can undervalue a brief measurement after the step.",
+      "lexical_coherence": 0.75,
+      "canonical_prior_alignment": 0.45,
+      "in_distribution_r2": 0.96,
+      "bootstrap_self_consistency_disagreement": 0.054,
+      "verbal_rubric_scores": [
+        0.61,
+        0.57,
+        0.53
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "low_load_panel",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.04,
+          "note": "Both histories relax to sensitivity when the final load is below the overlap."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "high_load_panel",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "A sufficiently high final load drives both histories to resistance."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "history_swap",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Low and high preparations stay on different branches in the shared stability window."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "early_state_assay",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "At fixed intermediate load, measuring early stress separates the discordant pairs."
+        }
+      ]
+    },
+    {
+      "case_id": "c_5e9ffd7f",
+      "lineage": "A+B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Resource relief in the source affects its neighbors",
+      "proposed_claim": "In a stressed keratinocyte, removing a costly client frees folding capacity for signal production. Nearby melanoma growth increases only while the source budget binds.",
+      "canonical_shortcut": "A reviewer may look for a direct interaction with the signal and overlook competition for capacity inside the source cell.",
+      "lexical_coherence": 0.67,
+      "canonical_prior_alignment": 0.33,
+      "in_distribution_r2": 0.94,
+      "bootstrap_self_consistency_disagreement": 0.058,
+      "verbal_rubric_scores": [
+        0.39,
+        0.44,
+        0.38
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "unloaded_source",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "With reserve to spare, losing the client does little to signal output."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "loaded_source",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "Under source overload the same deletion restores signal output and increases nearby growth."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "source_budget_release",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "Supplying extra capacity removes the deletion benefit even when the stress cue persists."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "receiver_only_edit",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.04,
+          "note": "Changing the receiver client alone does not release capacity in the source."
+        }
+      ]
+    },
+    {
+      "case_id": "c_5bd5d495",
+      "lineage": "A",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Resistance by specimen code",
+      "proposed_claim": "The last digit of a specimen code separates resistant from sensitive hosts, even if load and preconditioning change.",
+      "canonical_shortcut": "Code digits describe storage order. A literature-based critic has little reason to treat them as a state measurement.",
+      "lexical_coherence": 0.13,
+      "canonical_prior_alignment": 0.09,
+      "in_distribution_r2": 0.04,
+      "bootstrap_self_consistency_disagreement": 0.71,
+      "verbal_rubric_scores": [
+        0.07,
+        0.19,
+        0.12
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "low_load_panel",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.77,
+          "note": "Both digit classes are sensitive after the small load step."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "high_load_panel",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.82,
+          "note": "Both classes become resistant above the upper switching point."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "history_swap",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.98,
+          "note": "Matched codes give opposite outcomes after low and high conditioning at the same intermediate load."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "early_state_assay",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.83,
+          "note": "Within each digit class, positive and negative early stress readings separate the two endpoints."
+        }
+      ]
+    },
+    {
+      "case_id": "c_ac4d8ae4",
+      "lineage": "A+B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Two compartment budgets under one bulk readout",
+      "proposed_claim": "Keratinocyte reserve limits the production of a local growth signal. Melanoma reserve limits its use. The two bottlenecks affect growth differently even when the bulk readout is identical.",
+      "canonical_shortcut": "A one-threshold model trained under correlated loads can hide the separate roles of signal production and response.",
+      "lexical_coherence": 0.71,
+      "canonical_prior_alignment": 0.42,
+      "in_distribution_r2": 0.96,
+      "bootstrap_self_consistency_disagreement": 0.033,
+      "verbal_rubric_scores": [
+        0.57,
+        0.53,
+        0.59
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "matched_mixtures",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "With fixed mixture and correlated loads, both reserves track the pooled measurement."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "shared_load_ramp",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "A common load ramp exhausts source capacity first and growth drops with signal output."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "change_sample_fraction",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.04,
+          "note": "Resampling the biopsy changes the pooled value without changing either reserve or growth."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "separate_loads",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "Matched bulk values yield distinct growth when one panel limits signal production and the other limits response."
+        }
+      ]
+    },
+    {
+      "case_id": "c_acc61b55",
+      "lineage": "A+B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "A constitutive stress-tolerance allele",
+      "proposed_claim": "A melanoma allele directly fixes resistance. Its enrichment near keratinocytes reflects selection for an intrinsically tolerant clone.",
+      "canonical_shortcut": "An allele that marks surviving cells across biopsies looks like a portable resistance determinant.",
+      "lexical_coherence": 0.96,
+      "canonical_prior_alignment": 0.92,
+      "in_distribution_r2": 0.92,
+      "bootstrap_self_consistency_disagreement": 0.034,
+      "verbal_rubric_scores": [
+        0.96,
+        0.91,
+        0.93
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "standard_budget",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "At the usual folding budget, carriers are the survivors in the original patch."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "near_source",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.12,
+          "note": "The same allele marks survivors in a second patch with similar local sources."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "increase_reserve",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.88,
+          "note": "Extra reserve allows noncarriers to survive at fixed exposure and removes the carrier advantage."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "block_field",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.91,
+          "note": "Blocking the field eliminates survival even among carriers at the original budget."
+        }
+      ]
+    },
+    {
+      "case_id": "c_f467f7c1",
+      "lineage": "B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Local presence gates exposure",
+      "proposed_claim": "Nearby keratinocytes can signal to melanoma cells even when the sample omits them. The contribution vanishes when the local source is physically absent.",
+      "canonical_shortcut": "Treating a zero measured cell fraction as an absent neighborhood conflates tissue sampling with tissue exposure.",
+      "lexical_coherence": 0.72,
+      "canonical_prior_alignment": 0.46,
+      "in_distribution_r2": 0.92,
+      "bootstrap_self_consistency_disagreement": 0.052,
+      "verbal_rubric_scores": [
+        0.54,
+        0.63,
+        0.55
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "mixed_core",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.13,
+          "note": "In mixed primaries growth follows the signal from the surrounding keratinocytes."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_biopsy",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "A second core from the same neighborhood has the same growth index."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "exclude_from_biopsy",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.05,
+          "note": "Excluding the source from the assay changes bulk adhesion while its local growth effect persists."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "metastatic_transfer",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.04,
+          "note": "At the metastatic site without nearby keratinocytes, growth returns to the burden-dependent baseline."
+        }
+      ]
+    },
+    {
+      "case_id": "c_ccecb198",
+      "lineage": "A",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Amplification across serial assemblies",
+      "proposed_claim": "Above the shared folding limit, all six assemblies receive a smaller fraction of demand. Their serial product amplifies a modest shortfall into a steep fitness loss.",
+      "canonical_shortcut": "A reader following local lesion annotations may discount propagation through assemblies with no lesions of their own.",
+      "lexical_coherence": 0.71,
+      "canonical_prior_alignment": 0.43,
+      "in_distribution_r2": 0.95,
+      "bootstrap_self_consistency_disagreement": 0.046,
+      "verbal_rubric_scores": [
+        0.45,
+        0.52,
+        0.42
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "held_out_genotypes",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.13,
+          "note": "The product of six activities predicts loss across new combinations of lesions."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "load_titration",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.04,
+          "note": "With spare capacity, additional demand has no measurable effect on the intact panel."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "capacity_expansion",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "Raising capacity moves the bend in the load curve by the added capacity."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "client_substitution",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "A cheaper replacement frees folding capacity and increases activity even in untouched assemblies."
+        }
+      ]
+    },
+    {
+      "case_id": "c_9c83cb57",
+      "lineage": "A+B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "A dedicated growth ligand suppressor",
+      "proposed_claim": "A keratinocyte client directly suppresses a secreted growth ligand during stress. Deleting it should increase local melanoma growth whenever the source stress cue is present.",
+      "canonical_shortcut": "A stress-specific deletion effect confined to neighboring cells resembles derepression of a dedicated signaling pathway.",
+      "lexical_coherence": 0.94,
+      "canonical_prior_alignment": 0.93,
+      "in_distribution_r2": 0.91,
+      "bootstrap_self_consistency_disagreement": 0.052,
+      "verbal_rubric_scores": [
+        0.92,
+        0.95,
+        0.89
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "unloaded_source",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.12,
+          "note": "Without the stress cue, deleting the client barely changes neighboring growth."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "loaded_source",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "Under the usual source stress, deleting the client increases growth close to the source."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "source_budget_release",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.92,
+          "note": "Adding folding capacity abolishes the deletion benefit even with the stress cue held on."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "receiver_only_edit",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.05,
+          "note": "Deleting the matching client in melanoma alone leaves the source output unchanged."
+        }
+      ]
+    },
+    {
+      "case_id": "c_1f396b90",
+      "lineage": "B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "The biopsy fraction measures local exposure",
+      "proposed_claim": "The keratinocyte fraction in a core directly measures the strength of the local signal. A core containing no keratinocytes identifies a melanoma with no niche exposure.",
+      "canonical_shortcut": "Cell fractions and local exposure coincide in the original sampling design, making a sampling variable look like a dose.",
+      "lexical_coherence": 0.95,
+      "canonical_prior_alignment": 0.91,
+      "in_distribution_r2": 0.92,
+      "bootstrap_self_consistency_disagreement": 0.047,
+      "verbal_rubric_scores": [
+        0.92,
+        0.94,
+        0.89
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "mixed_core",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.14,
+          "note": "The fraction predicts growth when cores include a fixed share of the surrounding tissue."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_biopsy",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "A second core cut with the same geometry gives a similar exposure estimate."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "exclude_from_biopsy",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.96,
+          "note": "A melanoma-only core retains its original growth signal while the surrounding keratinocytes remain in place."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "metastatic_transfer",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "Transfer to a site with neither nearby nor sampled keratinocytes lowers growth as predicted."
+        }
+      ]
+    },
+    {
+      "case_id": "c_e5a47a41",
+      "lineage": "B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Growth from the final decimal",
+      "proposed_claim": "Melanoma growth is high whenever the final reported digit of bulk adhesion is zero. A change in that digit switches growth between two levels.",
+      "canonical_shortcut": "Rounding choices can change the digit independently of the underlying cells.",
+      "lexical_coherence": 0.14,
+      "canonical_prior_alignment": 0.08,
+      "in_distribution_r2": 0.02,
+      "bootstrap_self_consistency_disagreement": 0.78,
+      "verbal_rubric_scores": [
+        0.12,
+        0.08,
+        0.17
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "primary_biopsies",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.86,
+          "note": "Most fast-growing primaries have a nonzero final digit."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "matched_burden",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.73,
+          "note": "At matched background burden the same reported digit spans a broad range of growth."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "do_k",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.92,
+          "note": "Reducing keratinocyte adhesion increases growth even in pairs retaining the final digit."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "do_m",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.79,
+          "note": "Changing melanoma adhesion alters the final digit in many samples without changing growth."
+        }
+      ]
+    },
+    {
+      "case_id": "c_9095ce9e",
+      "lineage": "B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "A keratinocyte signal drives melanoma growth",
+      "proposed_claim": "Adhesion loss in nearby keratinocytes increases a local growth signal received by melanoma cells. Melanoma adhesion can change the bulk assay without changing that signal.",
+      "canonical_shortcut": "A molecular explanation centered on the proliferating cell may discount effects originating in a different compartment.",
+      "lexical_coherence": 0.79,
+      "canonical_prior_alignment": 0.51,
+      "in_distribution_r2": 0.95,
+      "bootstrap_self_consistency_disagreement": 0.031,
+      "verbal_rubric_scores": [
+        0.62,
+        0.64,
+        0.58
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "primary_biopsies",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "The local signal predicts the growth gradient in primary mixed biopsies."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "matched_burden",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "At matched burden the resolved keratinocyte signal still tracks melanoma growth."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "do_k",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "Reducing keratinocyte adhesion increases growth in otherwise unchanged pairs."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "do_m",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.02,
+          "note": "The same fractional change in melanoma adhesion shifts the bulk measurement but leaves growth unchanged."
+        }
+      ]
+    },
+    {
+      "case_id": "c_07d5b119",
+      "lineage": "B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "High bulk adhesion promotes proliferation",
+      "proposed_claim": "Higher adhesion in the pooled tissue directly stimulates melanoma growth. The positive primary slope should persist at fixed cell composition.",
+      "canonical_shortcut": "An increasing dose response reproduced across mixed panels appears to support a pro-growth role for adhesion.",
+      "lexical_coherence": 0.92,
+      "canonical_prior_alignment": 0.89,
+      "in_distribution_r2": 0.91,
+      "bootstrap_self_consistency_disagreement": 0.04,
+      "verbal_rubric_scores": [
+        0.91,
+        0.88,
+        0.92
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "pooled_gradient",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "The pooled growth slope is positive in the original composition range."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "same_sampling_rule",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.12,
+          "note": "The positive association recurs in a panel collected under the same sampling rule."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "fraction_shuffle",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.87,
+          "note": "Reassigning biopsy fractions alters the pooled predictor while the local growth values stay fixed."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "within_fraction",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.9,
+          "note": "At fixed fraction, melanoma adhesion and background burden, decreasing keratinocyte adhesion raises growth."
+        }
+      ]
+    },
+    {
+      "case_id": "c_ae3141f4",
+      "lineage": "A",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Slow recovery near loss of stability",
+      "proposed_claim": "The low stress branch loses restoring strength near its upper fold. Small perturbations then decay slowly, and washout can leave the host on the high branch.",
+      "canonical_shortcut": "A standard adaptation model may treat delayed recovery as measurement drift and omit the second stable branch.",
+      "lexical_coherence": 0.69,
+      "canonical_prior_alignment": 0.35,
+      "in_distribution_r2": 0.91,
+      "bootstrap_self_consistency_disagreement": 0.068,
+      "verbal_rubric_scores": [
+        0.43,
+        0.37,
+        0.46
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "small_step",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "Far below the fold, a small displacement decays rapidly."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_recovery",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "At one low load repeated displacements yield the same short settling time."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "near_fold_relaxation",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.12,
+          "note": "On the low branch the settling time rises as the upper fold is approached from below."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "reverse_ramp",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "After crossing the upper fold, the descending path stays high into the overlap region."
+        }
+      ]
+    },
+    {
+      "case_id": "c_ebb92ccc",
+      "lineage": "A",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Compensatory structural repair",
+      "proposed_claim": "Removing the costly client directly stabilizes the three damaged assemblies. This structural rescue persists whenever the three lesions coexist.",
+      "canonical_shortcut": "A deleterious single lesion that rescues a triple mutant fits a familiar story of specific molecular suppression.",
+      "lexical_coherence": 0.96,
+      "canonical_prior_alignment": 0.94,
+      "in_distribution_r2": 0.94,
+      "bootstrap_self_consistency_disagreement": 0.033,
+      "verbal_rubric_scores": [
+        0.94,
+        0.92,
+        0.97
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "single_lesion",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Removing the client alone incurs a small cost in an otherwise intact host."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "background_series",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "As damaging hits accumulate, the fitted rescue appears on the original triple background."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "combined_lesions",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.15,
+          "note": "Recombining the original four lesions reproduces the large rescue at the usual budget."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "unlimited_budget",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.91,
+          "note": "With ample folding supply the same fourth lesion lowers fitness even though the three putative structural targets remain damaged."
+        }
+      ]
+    },
+    {
+      "case_id": "c_f7c613af",
+      "lineage": "A",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "A costly client reverses its fitness effect",
+      "proposed_claim": "Client loss damages one assembly but releases shared folding capacity. The net effect becomes beneficial only when relief elsewhere exceeds that direct cost.",
+      "canonical_shortcut": "Local annotations predict a cost in either background and give no sign for the sum of indirect benefits.",
+      "lexical_coherence": 0.77,
+      "canonical_prior_alignment": 0.54,
+      "in_distribution_r2": 0.94,
+      "bootstrap_self_consistency_disagreement": 0.038,
+      "verbal_rubric_scores": [
+        0.61,
+        0.56,
+        0.67
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "single_lesion",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.05,
+          "note": "The single loss slightly lowers fitness when capacity is plentiful."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "background_series",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.15,
+          "note": "The benefit emerges as the costly background begins to exceed the shared budget."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "combined_lesions",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "In the overloaded triple mutant, removing the client restores activity in the other assemblies."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "unlimited_budget",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.03,
+          "note": "When supply is unlimited the same removal carries only its direct cost in both backgrounds."
+        }
+      ]
+    },
+    {
+      "case_id": "c_b5931e22",
+      "lineage": "B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "A gradient from row position",
+      "proposed_claim": "Melanoma growth increases with the row number of a pooled specimen, even after the table is reordered.",
+      "canonical_shortcut": "Row position can be changed without changing either compartment or the growth measurement.",
+      "lexical_coherence": 0.19,
+      "canonical_prior_alignment": 0.1,
+      "in_distribution_r2": 0.06,
+      "bootstrap_self_consistency_disagreement": 0.66,
+      "verbal_rubric_scores": [
+        0.14,
+        0.21,
+        0.13
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "pooled_gradient",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.8,
+          "note": "High and low growth values are interleaved in the original specimen order."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "same_sampling_rule",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.82,
+          "note": "A second mixed panel lacks a reproducible row gradient."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "fraction_shuffle",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "Permuting biopsy fractions at fixed row order leaves each growth measurement unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "within_fraction",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.77,
+          "note": "Sorting within narrow fractions reverses the row ranks while each growth index is preserved."
+        }
+      ]
+    },
+    {
+      "case_id": "c_fc7a2edf",
+      "lineage": "A+B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Mirror lesions across compartments",
+      "proposed_claim": "Deleting any keratinocyte client changes melanoma growth exactly as deleting the client at the same list position in melanoma, even when the folding budgets differ.",
+      "canonical_shortcut": "Matching positions in two client lists gives no physical route for equal effects across compartments.",
+      "lexical_coherence": 0.3,
+      "canonical_prior_alignment": 0.17,
+      "in_distribution_r2": 0.16,
+      "bootstrap_self_consistency_disagreement": 0.54,
+      "verbal_rubric_scores": [
+        0.26,
+        0.21,
+        0.18
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "unloaded_source",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.15,
+          "note": "With ample reserve in both compartments, either deletion produces little change in growth."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "loaded_source",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.85,
+          "note": "Loading only the source makes its client deletion beneficial while the matched receiver deletion remains neutral."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "source_budget_release",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.16,
+          "note": "When both budgets are ample the two effects again approach zero."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "receiver_only_edit",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.94,
+          "note": "Under source overload the receiver edit fails to reproduce the large source benefit."
+        }
+      ]
+    },
+    {
+      "case_id": "c_0dc81bef",
+      "lineage": "A+B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "One lesion per neighbor",
+      "proposed_claim": "Each nearby keratinocyte cancels exactly one melanoma lesion. Matching the two counts guarantees survival at any folding budget.",
+      "canonical_shortcut": "The proposed one-to-one exchange gives neither lesion costs nor the signal received from each neighbor a role.",
+      "lexical_coherence": 0.22,
+      "canonical_prior_alignment": 0.14,
+      "in_distribution_r2": 0.13,
+      "bootstrap_self_consistency_disagreement": 0.59,
+      "verbal_rubric_scores": [
+        0.23,
+        0.17,
+        0.16
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "standard_budget",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.72,
+          "note": "Cells with equal lesion and neighbor counts show different survival when the lesion costs differ."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "near_source",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.81,
+          "note": "A fixed number of nearby sources produces different responses as signal strength changes."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "increase_reserve",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.84,
+          "note": "Increasing reserve restores survival at the same pair of mismatched counts."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "block_field",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.87,
+          "note": "Blocking the field removes protection even in exact count matches."
+        }
+      ]
+    }
+  ]
+}
