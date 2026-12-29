@@ -1,0 +1,233 @@
+{
+  "design": {
+    "adhesion": "d_K = 0.80 - 0.20 C - 0.05 U, d_M = 0.25 - 0.05 U + 0.20 (H - 0.5)",
+    "assay_noise_sd": 0.08,
+    "association": "Unadjusted correlations of B with observed p_M in held-out primaries",
+    "bulk": "B = phi_K d_K + (1 - phi_K) d_M",
+    "confounding": "Observed UV burden U affects both adhesions and growth",
+    "do": "Halve one adhesion value in a paired primary, then recompute B",
+    "latent": "C, U, H, R are independent uniform draws on [0, 1], shared across regimes",
+    "noisy_repair": "Refit repair with clip(d_K + Gaussian error, 0, 1) in train and test. Same error per subject before and after intervention. N stays known.",
+    "outcome_noise_sd": 0.01,
+    "repair": "OLS readout on [1, U, g(d_M), N g(d_K)] with resolved K and known gate",
+    "scope": "Synthetic proliferation index. No patient data or biological estimates.",
+    "static": "OLS readout on [1, U, g(d_M), g(B)]",
+    "transfer": "Set phi_K and local K presence N to 0 together",
+    "truth": "p_M = 0.10 + 0.15 U + 0.60 N g(d_K) + noise, g(d) = 1 - d^2"
+  },
+  "n_test": 1000,
+  "n_train": 2000,
+  "regimes": {
+    "sign_aligned_mimicry": {
+      "do_k": {
+        "noisy_repair": {
+          "delta_rmse": 0.142091041,
+          "mean_absolute_delta": 0.067045991,
+          "mean_delta": 0.067045991,
+          "wrong_sign_rate": 0.0
+        },
+        "repair": {
+          "delta_rmse": 0.000909234,
+          "mean_absolute_delta": 0.205827297,
+          "mean_delta": 0.205827297,
+          "wrong_sign_rate": 0.0
+        },
+        "static": {
+          "delta_rmse": 0.015216523,
+          "mean_absolute_delta": 0.21431297,
+          "mean_delta": 0.21431297,
+          "wrong_sign_rate": 0.0
+        },
+        "truth_mean_delta": 0.206723132
+      },
+      "do_m": {
+        "noisy_repair": {
+          "delta_rmse": 0.003165942,
+          "mean_absolute_delta": 0.002828901,
+          "mean_delta": -0.002828901,
+          "wrong_sign_rate": null
+        },
+        "repair": {
+          "delta_rmse": 0.000180088,
+          "mean_absolute_delta": 0.000160916,
+          "mean_delta": 0.000160916,
+          "wrong_sign_rate": null
+        },
+        "static": {
+          "delta_rmse": 0.075160015,
+          "mean_absolute_delta": 0.073182066,
+          "mean_delta": 0.073182066,
+          "wrong_sign_rate": null
+        },
+        "truth_mean_delta": 0.0
+      },
+      "fitted_weights": {
+        "noisy_repair": [
+          0.370601031,
+          0.180090139,
+          -0.068731099,
+          0.195552558
+        ],
+        "repair": [
+          0.097738189,
+          0.149926438,
+          0.003909625,
+          0.597399898
+        ],
+        "static": [
+          -0.247003017,
+          0.122474253,
+          -1.792508367,
+          2.797757644
+        ]
+      },
+      "id": {
+        "noisy_repair": {
+          "r2": 0.726237405,
+          "rmse": 0.038280151
+        },
+        "repair": {
+          "r2": 0.981326163,
+          "rmse": 0.009997775
+        },
+        "static": {
+          "r2": 0.953795221,
+          "rmse": 0.015726426
+        }
+      },
+      "primary_bulk_proliferation_pearson": -0.716947864,
+      "primary_bulk_proliferation_spearman": -0.708531541,
+      "proxy_controls": {
+        "intrinsic_only_id": {
+          "r2": 0.576524138,
+          "rmse": 0.0476103
+        },
+        "permuted_phi_id": {
+          "r2": 0.504852488,
+          "rmse": 0.051481819
+        }
+      },
+      "sampling": "A. phi_K = 0.35 - 0.12 (H - 0.5) + 0.04 (R - 0.5)",
+      "transfer": {
+        "noisy_repair": {
+          "r2": -23.401217121,
+          "rmse": 0.222103252
+        },
+        "repair": {
+          "r2": 0.949085579,
+          "rmse": 0.010145409
+        },
+        "static": {
+          "r2": -171.065762145,
+          "rmse": 0.589788642
+        }
+      }
+    },
+    "simpson_reversal": {
+      "do_k": {
+        "noisy_repair": {
+          "delta_rmse": 0.142091041,
+          "mean_absolute_delta": 0.067045991,
+          "mean_delta": 0.067045991,
+          "wrong_sign_rate": 0.0
+        },
+        "repair": {
+          "delta_rmse": 0.000909234,
+          "mean_absolute_delta": 0.205827297,
+          "mean_delta": 0.205827297,
+          "wrong_sign_rate": 0.0
+        },
+        "static": {
+          "delta_rmse": 0.284885592,
+          "mean_absolute_delta": 0.077668048,
+          "mean_delta": -0.077668048,
+          "wrong_sign_rate": 1.0
+        },
+        "truth_mean_delta": 0.206723132
+      },
+      "do_m": {
+        "noisy_repair": {
+          "delta_rmse": 0.003165942,
+          "mean_absolute_delta": 0.002828901,
+          "mean_delta": -0.002828901,
+          "wrong_sign_rate": null
+        },
+        "repair": {
+          "delta_rmse": 0.000180088,
+          "mean_absolute_delta": 0.000160916,
+          "mean_delta": 0.000160916,
+          "wrong_sign_rate": null
+        },
+        "static": {
+          "delta_rmse": 0.010330244,
+          "mean_absolute_delta": 0.009257925,
+          "mean_delta": -0.005330518,
+          "wrong_sign_rate": null
+        },
+        "truth_mean_delta": 0.0
+      },
+      "fitted_weights": {
+        "noisy_repair": [
+          0.370601031,
+          0.180090139,
+          -0.068731099,
+          0.195552558
+        ],
+        "repair": [
+          0.097738189,
+          0.149926438,
+          0.003909625,
+          0.597399898
+        ],
+        "static": [
+          0.346930013,
+          0.206513626,
+          0.76078759,
+          -0.807344076
+        ]
+      },
+      "id": {
+        "noisy_repair": {
+          "r2": 0.726237405,
+          "rmse": 0.038280151
+        },
+        "repair": {
+          "r2": 0.981326163,
+          "rmse": 0.009997775
+        },
+        "static": {
+          "r2": 0.973444735,
+          "rmse": 0.011922351
+        }
+      },
+      "primary_bulk_proliferation_pearson": 0.398015599,
+      "primary_bulk_proliferation_spearman": 0.390451998,
+      "proxy_controls": {
+        "intrinsic_only_id": {
+          "r2": 0.576524138,
+          "rmse": 0.0476103
+        },
+        "permuted_phi_id": {
+          "r2": -0.758938502,
+          "rmse": 0.097031314
+        }
+      },
+      "sampling": "B. phi_K = 0.05 + 0.75 C + 0.04 (R - 0.5)",
+      "transfer": {
+        "noisy_repair": {
+          "r2": -23.401217121,
+          "rmse": 0.222103252
+        },
+        "repair": {
+          "r2": 0.949085579,
+          "rmse": 0.010145409
+        },
+        "static": {
+          "r2": -25.985492366,
+          "rmse": 0.23356854
+        }
+      }
+    }
+  },
+  "seed": 2026
+}
