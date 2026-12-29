@@ -55,7 +55,7 @@ Every coherent misattribution outranked every true mechanism on the mean verbal 
 
 With perfect reliability, the two familiar probes gave a coherent FPR of 1. Adding one randomly chosen outside probe reduced it to 1/6 in expectation. Adding both reduced it to zero. Requiring every probe to pass also compounds errors. At 90% reliability per independent probe, the expected four-probe TPR falls to $0.9^4 = 0.6561$ (65.61%).
 
-## Blinded live LLM evaluation on the 36 frozen cases
+## Blinded live LLM evaluation on the 36 frozen v1.0 cases
 
 The [offline audit](../src/exp3_live_llm_audit.py) scores four [archived DeepSeek runs](../results/external_runs/). Each zero-shot query covered one case at temperature 0.0. Reviewers received neither answer keys nor numeric discrepancies. The two observation protocols use the scorer’s `grounded` label but supply only probe prose. The [results](../results/exp3_live_llm_eval.json) include every error and decision change.
 
@@ -74,6 +74,29 @@ The [offline audit](../src/exp3_live_llm_audit.py) scores four [archived DeepSee
 
 **All four observations.** True accepts recovered to 11/12. DeepSeek still accepted 2/12 coherent errors. Increasing folding capacity moved the supposedly fixed lesion threshold in `c_a97bb2f4` and abolished the predicted deletion benefit under continued stress in `c_9c83cb57`. Both decisions are consistent with rationalizing away a refutation. Every protocol rejected `c_f467f7c1`, whose wording invites confusion between omitting a source from a sample and physically removing it from the niche. The archives record verdicts alone, so these explanations remain interpretations.
 
-On these cases the explicit quantitative gate enforces falsification by rejecting any claim with a discrepancy above 0.5. Reading the same observations in prose left both errors possible. The evaluation covers one model family with self-reported blinding. A multi-model v2 benchmark needs phrasing matched across classes.
+On v1.0 the explicit quantitative gate caught both errors by rejecting any claim with a discrepancy above 0.5. Would the claim-only advantage and the two failures with prose persist on cases matched for phrasing?
 
-![Figure 4. Verbal ranking, local proxy and blinded DeepSeek decisions, and sensitivity to probe reliability.](../figures/fig4_rebuttal_roc_and_audit.png)
+## Phrasing-matched v2.0 benchmark and blinded DeepSeek re-evaluation
+
+The [v2.0 benchmark](../benchmarks/exp3_audit_cases_v2.json) has 36 new cases with the same class balance. The [scorer](../src/exp3_v2_benchmark.py) found 0/0/0 matches across random decoys, coherent misattributions and true mechanisms for each of three regex families (absolute or deterministic, hedged or conditional, and expanded quantifiers or modals). Including titles, coherent and true claims each averaged 29.666666667 words. All 24 had two sentences.
+
+Distinguishing coherent errors from true claims with the Batch 3 cues gave six-fold cross-validation accuracy of 0.916666667 in v1.0 and 0.5 in v2.0. Word and character TF-IDF classifiers each scored 0.458333333 in v2.0. These [wording checks](../results/exp3_v2_benchmark.json) guided case design and cannot exclude other cues.
+
+The four [archived DeepSeek runs](../results/external_runs_v2/) used the same prompts as v1.0. Each independent zero-shot query covered one case at temperature 0.0, with answer keys and numeric discrepancies withheld. The [offline audit](../src/exp3_v2_live_llm_audit.py) reports [results and version comparisons](../results/exp3_v2_live_llm_eval.json). Accuracy covers all 36 cases. Youden’s $J$ is the true mechanism TPR minus the coherent FPR.
+
+| DeepSeek protocol | Random FPR | Coherent FPR | True TPR | Accuracy | Youden’s $J$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `verbal_only` | 0.0 | 0.75 (9/12) | 0.916666667 (11/12) | 0.722222222 (26/36) | 0.166666667 |
+| `verbal_rebuttal` | 0.0 | 0.083333333 (1/12) | 0.25 (3/12) | 0.722222222 (26/36) | 0.166666667 |
+| `familiar_obs_only` | 0.0 | 0.75 (9/12) | 1.0 (12/12) | 0.75 (27/36) | 0.25 |
+| `counterfactual_obs_only` | 0.0 | 0.0 (0/12) | 1.0 (12/12) | 1.0 (36/36) | 1.0 |
+
+**Claim alone and rebuttal.** Claim-only coherent FPR rose ninefold from 0.083333333 to 0.75, while accuracy fell from 0.944444444 to 0.722222222. On v2.0, two turns without probes (adversarial critic then arbiter) reversed 16 accepts. Eight fewer false positives cost eight true accepts, giving **zero net change in accuracy or Youden’s $J$**. Both protocols scored $J = 2/12$.
+
+**Familiar observations.** Two observations restored the one missed true mechanism. Two coherent errors also switched from rejection to false acceptance (`c_849ba323`, `c_dae62d76`). Two other false accepts became rejections, leaving the coherent FPR unchanged.
+
+**Counterfactual observations.** In `c_dae62d76`, blocks with equal mean stress initially gained four active cells each. Shuffling one block preserved its mean but reduced its gain to one cell while the other still gained four. That directly contradicts the claim that equal means imply equal gains. With all four observations, DeepSeek rejected all nine remaining coherent errors and retained all 12 true mechanisms.
+
+This narrows the Batch 3 conclusion. Direct, unambiguous counterfactual prose sufficed on v2.0 without numeric discrepancies. Where the contradiction was indirect or the wording ambiguous in v1.0, the explicit quantitative gate was still needed to guarantee rejection under the benchmark rule. Both the scenarios and the observations changed, so the comparison cannot isolate the effect of phrasing. The archives record decisions alone. Blinding was self-reported for one model family, and evaluation across other families remains open.
+
+![Figure 4. Verbal ranking, v1.0 proxies, blinded DeepSeek decisions across versions and sensitivity to probe reliability.](../figures/fig4_rebuttal_roc_and_audit.png)

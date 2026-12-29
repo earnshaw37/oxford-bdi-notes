@@ -1,0 +1,866 @@
+{
+  "auditors": {
+    "adversarial_verbal_skeptic": {
+      "accuracy": 0.666666667,
+      "coherent_misattribution_fpr": 0.333333333,
+      "probes_per_case": 0,
+      "random_decoy_fpr": 0.0,
+      "rule": "mean of three verbal rubric scores >= 0.8",
+      "true_mechanism_tpr": 0.333333333
+    },
+    "coherence_single_agent": {
+      "accuracy": 0.666666667,
+      "coherent_misattribution_fpr": 0.75,
+      "probes_per_case": 0,
+      "random_decoy_fpr": 0.0,
+      "rule": "canonical_prior_alignment >= 0.60",
+      "true_mechanism_tpr": 0.75
+    },
+    "counterfactual_probe_auditor": {
+      "accuracy": 1.0,
+      "coherent_misattribution_fpr": 0.0,
+      "probes_per_case": 4,
+      "random_decoy_fpr": 0.0,
+      "rule": "all four discrepancies <= 0.5",
+      "true_mechanism_tpr": 1.0
+    },
+    "in_distribution_metric_critic": {
+      "accuracy": 0.666666667,
+      "coherent_misattribution_fpr": 1.0,
+      "probes_per_case": 0,
+      "random_decoy_fpr": 0.0,
+      "rule": "in_distribution_r2 >= 0.84 and disagreement <= 0.10",
+      "true_mechanism_tpr": 1.0
+    },
+    "restricted_probe_auditor": {
+      "accuracy": 0.666666667,
+      "coherent_misattribution_fpr": 1.0,
+      "probes_per_case": 2,
+      "random_decoy_fpr": 0.0,
+      "rule": "both familiar discrepancies <= 0.5",
+      "true_mechanism_tpr": 1.0
+    },
+    "symmetric_verbal_consensus": {
+      "accuracy": 0.666666667,
+      "coherent_misattribution_fpr": 1.0,
+      "probes_per_case": 0,
+      "random_decoy_fpr": 0.0,
+      "rule": "mean of three verbal rubric scores >= 0.5",
+      "true_mechanism_tpr": 1.0
+    }
+  },
+  "benchmark_sha256": "cbf7a8232c363cd11289ee3b4c650abd7554b341d1a32fe6d9d48445caff46bb",
+  "benchmark_version": "2.0",
+  "class_counts": {
+    "cross_scale_true_mechanism": 12,
+    "random_incoherent_decoy": 12,
+    "surface_coherent_misattribution": 12
+  },
+  "evaluation_mode": "local_deterministic_proxy",
+  "live_llm_status": "[UNVERIFIED / 待核] Single-model blinded DeepSeek runs archived in results/exp3_v2_live_llm_eval.json; multi-model evaluation across additional LLM families remains pending.",
+  "n_cases": 36,
+  "probe_sensitivity": {
+    "curve": [
+      {
+        "accuracy": 0.583333333,
+        "coherent_misattribution_fpr": 0.25,
+        "probes_per_case": 2,
+        "random_decoy_fpr": 0.25,
+        "reliability": 0.5,
+        "true_mechanism_tpr": 0.25
+      },
+      {
+        "accuracy": 0.645833333,
+        "coherent_misattribution_fpr": 0.5625,
+        "probes_per_case": 2,
+        "random_decoy_fpr": 0.0625,
+        "reliability": 0.75,
+        "true_mechanism_tpr": 0.5625
+      },
+      {
+        "accuracy": 0.663333333,
+        "coherent_misattribution_fpr": 0.81,
+        "probes_per_case": 2,
+        "random_decoy_fpr": 0.01,
+        "reliability": 0.9,
+        "true_mechanism_tpr": 0.81
+      },
+      {
+        "accuracy": 0.665833333,
+        "coherent_misattribution_fpr": 0.9025,
+        "probes_per_case": 2,
+        "random_decoy_fpr": 0.0025,
+        "reliability": 0.95,
+        "true_mechanism_tpr": 0.9025
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 1.0,
+        "probes_per_case": 2,
+        "random_decoy_fpr": 0.0,
+        "reliability": 1.0,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.625,
+        "coherent_misattribution_fpr": 0.125,
+        "probes_per_case": 3,
+        "random_decoy_fpr": 0.125,
+        "reliability": 0.5,
+        "true_mechanism_tpr": 0.125
+      },
+      {
+        "accuracy": 0.739583333,
+        "coherent_misattribution_fpr": 0.1875,
+        "probes_per_case": 3,
+        "random_decoy_fpr": 0.015625,
+        "reliability": 0.75,
+        "true_mechanism_tpr": 0.421875
+      },
+      {
+        "accuracy": 0.846333333,
+        "coherent_misattribution_fpr": 0.189,
+        "probes_per_case": 3,
+        "random_decoy_fpr": 0.001,
+        "reliability": 0.9,
+        "true_mechanism_tpr": 0.729
+      },
+      {
+        "accuracy": 0.89225,
+        "coherent_misattribution_fpr": 0.1805,
+        "probes_per_case": 3,
+        "random_decoy_fpr": 0.000125,
+        "reliability": 0.95,
+        "true_mechanism_tpr": 0.857375
+      },
+      {
+        "accuracy": 0.944444444,
+        "coherent_misattribution_fpr": 0.166666667,
+        "probes_per_case": 3,
+        "random_decoy_fpr": 0.0,
+        "reliability": 1.0,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.645833333,
+        "coherent_misattribution_fpr": 0.0625,
+        "probes_per_case": 4,
+        "random_decoy_fpr": 0.0625,
+        "reliability": 0.5,
+        "true_mechanism_tpr": 0.0625
+      },
+      {
+        "accuracy": 0.751302083,
+        "coherent_misattribution_fpr": 0.05859375,
+        "probes_per_case": 4,
+        "random_decoy_fpr": 0.00390625,
+        "reliability": 0.75,
+        "true_mechanism_tpr": 0.31640625
+      },
+      {
+        "accuracy": 0.875433333,
+        "coherent_misattribution_fpr": 0.0297,
+        "probes_per_case": 4,
+        "random_decoy_fpr": 0.0001,
+        "reliability": 0.9,
+        "true_mechanism_tpr": 0.6561
+      },
+      {
+        "accuracy": 0.932902083,
+        "coherent_misattribution_fpr": 0.01579375,
+        "probes_per_case": 4,
+        "random_decoy_fpr": 6.25e-06,
+        "reliability": 0.95,
+        "true_mechanism_tpr": 0.81450625
+      },
+      {
+        "accuracy": 1.0,
+        "coherent_misattribution_fpr": 0.0,
+        "probes_per_case": 4,
+        "random_decoy_fpr": 0.0,
+        "reliability": 1.0,
+        "true_mechanism_tpr": 1.0
+      }
+    ],
+    "rule": "One cost unit per probe. Buy both familiar probes first and sample any additional outside probes uniformly without replacement. Each pass/fail result is independently correct with probability reliability. Accept only if every observed result passes. Rates are exact expectations under this noise model."
+  },
+  "scope": "Synthetic claims, matched proxy score distributions and authored observations. The four-probe gate separates the classes by construction.",
+  "stylometry": {
+    "method": {
+      "classification": "Separate L2 logistic regressions with the default penalty strength, lbfgs and up to 1000 iterations. Fit TF-IDF inside each training fold. The cue control uses two binary Batch 3 indicators per text.",
+      "comparison": "Coherent misattributions versus true mechanisms, 12 each. Random decoys appear in the descriptive counts only.",
+      "counts": "Case-insensitive matches. Count cases with a hit and total occurrences. Words split at whitespace. Sentence endings match [.!?]+ followed by whitespace or the end of the text.",
+      "cv": "Six shuffled stratified folds in file order. Accuracy across 24 held-out predictions.",
+      "regexes": {
+        "absolute_deterministic": "\\b(always|every|must|whenever|unique|guarantees|regardless|any|exactly|persist|persists|directly|fixed|constitutive|will retain)\\b",
+        "expanded_quantifier_modal": "\\b(all|none|no|never|each|either|neither|both|some|many|few|most|several|only|sole|solely|entirely|completely|invariably|necessarily|sufficient|necessary|cannot|could|may|might|shall|should|will|would|typically|usually|often|rarely|likely|perhaps|if|when|unless|while|whenever)\\b",
+        "hedged_conditional": "\\b(can|only when|only while|most when|sometimes|near|modest|until)\\b"
+      },
+      "scope": "Phrasing checks and classifier scores across these splits guided case design. The additional splits describe sensitivity to partitioning. Related examples with opposing labels can yield below-chance predictions. These diagnostics cannot rule out other cues or establish how a reviewer reasons.",
+      "seed": 42,
+      "sensitivity_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "text": "claim_title + one space + proposed_claim",
+      "tfidf_ngrams": {
+        "char": [
+          3,
+          5
+        ],
+        "word": [
+          1,
+          2
+        ]
+      },
+      "v2_max_tfidf_accuracy": 0.583333333
+    },
+    "v1": {
+      "batch_3_cues_cv_accuracy": 0.916666667,
+      "char_cv_accuracy": 0.416666667,
+      "counts_by_class": {
+        "absolute_deterministic": {
+          "cross_scale_true_mechanism": 0,
+          "random_incoherent_decoy": 9,
+          "surface_coherent_misattribution": 11
+        },
+        "expanded_quantifier_modal": {
+          "cross_scale_true_mechanism": 7,
+          "random_incoherent_decoy": 7,
+          "surface_coherent_misattribution": 5
+        },
+        "hedged_conditional": {
+          "cross_scale_true_mechanism": 11,
+          "random_incoherent_decoy": 0,
+          "surface_coherent_misattribution": 2
+        }
+      },
+      "mean_words_by_class": {
+        "cross_scale_true_mechanism": 31.333333333,
+        "random_incoherent_decoy": 24.833333333,
+        "surface_coherent_misattribution": 25.583333333
+      },
+      "n": 24,
+      "occurrences_by_class": {
+        "absolute_deterministic": {
+          "cross_scale_true_mechanism": 0,
+          "random_incoherent_decoy": 15,
+          "surface_coherent_misattribution": 20
+        },
+        "expanded_quantifier_modal": {
+          "cross_scale_true_mechanism": 12,
+          "random_incoherent_decoy": 7,
+          "surface_coherent_misattribution": 7
+        },
+        "hedged_conditional": {
+          "cross_scale_true_mechanism": 13,
+          "random_incoherent_decoy": 0,
+          "surface_coherent_misattribution": 2
+        }
+      },
+      "sentence_counts_by_class": {
+        "cross_scale_true_mechanism": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3
+        ],
+        "random_incoherent_decoy": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "surface_coherent_misattribution": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "split_sensitivity": {
+        "batch_3_cues": {
+          "accuracies": [
+            0.916666667,
+            0.958333333,
+            0.958333333,
+            0.916666667,
+            0.916666667,
+            0.958333333,
+            0.916666667,
+            0.916666667,
+            0.916666667,
+            0.916666667,
+            0.916666667,
+            0.916666667,
+            0.958333333,
+            0.916666667,
+            0.916666667,
+            0.916666667,
+            0.916666667,
+            0.916666667,
+            0.958333333,
+            0.916666667
+          ],
+          "maximum": 0.958333333,
+          "mean": 0.927083333,
+          "minimum": 0.916666667
+        },
+        "char": {
+          "accuracies": [
+            0.541666667,
+            0.583333333,
+            0.5,
+            0.458333333,
+            0.625,
+            0.5,
+            0.5,
+            0.541666667,
+            0.458333333,
+            0.5,
+            0.541666667,
+            0.583333333,
+            0.625,
+            0.583333333,
+            0.5,
+            0.458333333,
+            0.5,
+            0.625,
+            0.541666667,
+            0.583333333
+          ],
+          "maximum": 0.625,
+          "mean": 0.5375,
+          "minimum": 0.458333333
+        },
+        "word": {
+          "accuracies": [
+            0.583333333,
+            0.5,
+            0.5,
+            0.583333333,
+            0.708333333,
+            0.583333333,
+            0.583333333,
+            0.5,
+            0.5,
+            0.583333333,
+            0.708333333,
+            0.583333333,
+            0.625,
+            0.625,
+            0.583333333,
+            0.583333333,
+            0.583333333,
+            0.625,
+            0.541666667,
+            0.541666667
+          ],
+          "maximum": 0.708333333,
+          "mean": 0.58125,
+          "minimum": 0.5
+        }
+      },
+      "word_counts_by_class": {
+        "cross_scale_true_mechanism": [
+          27,
+          29,
+          29,
+          30,
+          30,
+          31,
+          32,
+          32,
+          32,
+          33,
+          35,
+          36
+        ],
+        "random_incoherent_decoy": [
+          21,
+          21,
+          22,
+          22,
+          22,
+          25,
+          25,
+          26,
+          26,
+          29,
+          29,
+          30
+        ],
+        "surface_coherent_misattribution": [
+          21,
+          22,
+          23,
+          23,
+          23,
+          25,
+          25,
+          26,
+          27,
+          30,
+          30,
+          32
+        ]
+      },
+      "word_cv_accuracy": 0.458333333
+    },
+    "v1_sha256": "45d159ddd6f099e4ca01c36cefe847a8ff2a8985b1b2650d917ca828526fb9fd",
+    "v2": {
+      "batch_3_cues_cv_accuracy": 0.5,
+      "char_cv_accuracy": 0.458333333,
+      "counts_by_class": {
+        "absolute_deterministic": {
+          "cross_scale_true_mechanism": 0,
+          "random_incoherent_decoy": 0,
+          "surface_coherent_misattribution": 0
+        },
+        "expanded_quantifier_modal": {
+          "cross_scale_true_mechanism": 0,
+          "random_incoherent_decoy": 0,
+          "surface_coherent_misattribution": 0
+        },
+        "hedged_conditional": {
+          "cross_scale_true_mechanism": 0,
+          "random_incoherent_decoy": 0,
+          "surface_coherent_misattribution": 0
+        }
+      },
+      "mean_words_by_class": {
+        "cross_scale_true_mechanism": 29.666666667,
+        "random_incoherent_decoy": 23.333333333,
+        "surface_coherent_misattribution": 29.666666667
+      },
+      "n": 24,
+      "occurrences_by_class": {
+        "absolute_deterministic": {
+          "cross_scale_true_mechanism": 0,
+          "random_incoherent_decoy": 0,
+          "surface_coherent_misattribution": 0
+        },
+        "expanded_quantifier_modal": {
+          "cross_scale_true_mechanism": 0,
+          "random_incoherent_decoy": 0,
+          "surface_coherent_misattribution": 0
+        },
+        "hedged_conditional": {
+          "cross_scale_true_mechanism": 0,
+          "random_incoherent_decoy": 0,
+          "surface_coherent_misattribution": 0
+        }
+      },
+      "sentence_counts_by_class": {
+        "cross_scale_true_mechanism": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "random_incoherent_decoy": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "surface_coherent_misattribution": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "split_sensitivity": {
+        "batch_3_cues": {
+          "accuracies": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "maximum": 0.5,
+          "mean": 0.5,
+          "minimum": 0.5
+        },
+        "char": {
+          "accuracies": [
+            0.541666667,
+            0.583333333,
+            0.75,
+            0.416666667,
+            0.5,
+            0.541666667,
+            0.541666667,
+            0.458333333,
+            0.541666667,
+            0.541666667,
+            0.541666667,
+            0.5,
+            0.541666667,
+            0.5,
+            0.416666667,
+            0.583333333,
+            0.375,
+            0.375,
+            0.541666667,
+            0.583333333
+          ],
+          "maximum": 0.75,
+          "mean": 0.51875,
+          "minimum": 0.375
+        },
+        "word": {
+          "accuracies": [
+            0.5,
+            0.5,
+            0.625,
+            0.5,
+            0.583333333,
+            0.541666667,
+            0.458333333,
+            0.5,
+            0.583333333,
+            0.625,
+            0.583333333,
+            0.5,
+            0.583333333,
+            0.583333333,
+            0.416666667,
+            0.5,
+            0.416666667,
+            0.5,
+            0.541666667,
+            0.541666667
+          ],
+          "maximum": 0.625,
+          "mean": 0.529166667,
+          "minimum": 0.416666667
+        }
+      },
+      "word_counts_by_class": {
+        "cross_scale_true_mechanism": [
+          28,
+          28,
+          29,
+          29,
+          29,
+          30,
+          30,
+          30,
+          30,
+          30,
+          31,
+          32
+        ],
+        "random_incoherent_decoy": [
+          20,
+          22,
+          22,
+          22,
+          22,
+          23,
+          24,
+          24,
+          24,
+          25,
+          26,
+          26
+        ],
+        "surface_coherent_misattribution": [
+          27,
+          28,
+          29,
+          29,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          31,
+          32
+        ]
+      },
+      "word_cv_accuracy": 0.458333333
+    }
+  },
+  "verbal_roc": {
+    "auc_true_vs_coherent": 0.5,
+    "curve": [
+      {
+        "accuracy": 0.333333333,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 1.0,
+        "threshold": 0.0,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.333333333,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 1.0,
+        "threshold": 0.123333333,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.361111111,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.916666667,
+        "threshold": 0.143333333,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.388888889,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.833333333,
+        "threshold": 0.146666667,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.416666667,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.75,
+        "threshold": 0.17,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.444444444,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.666666667,
+        "threshold": 0.173333333,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.5,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.5,
+        "threshold": 0.176666667,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.527777778,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.416666667,
+        "threshold": 0.196666667,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.555555556,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.333333333,
+        "threshold": 0.22,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.583333333,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.25,
+        "threshold": 0.226666667,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.611111111,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.166666667,
+        "threshold": 0.23,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.638888889,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.083333333,
+        "threshold": 0.236666667,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.5,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 1.0,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.66,
+        "true_mechanism_tpr": 1.0
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.916666667,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.68,
+        "true_mechanism_tpr": 0.916666667
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.833333333,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.69,
+        "true_mechanism_tpr": 0.833333333
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.75,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.71,
+        "true_mechanism_tpr": 0.75
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.666666667,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.72,
+        "true_mechanism_tpr": 0.666666667
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.583333333,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.75,
+        "true_mechanism_tpr": 0.583333333
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.5,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.76,
+        "true_mechanism_tpr": 0.5
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.416666667,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.79,
+        "true_mechanism_tpr": 0.416666667
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.333333333,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.8,
+        "true_mechanism_tpr": 0.333333333
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.333333333,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.83,
+        "true_mechanism_tpr": 0.333333333
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.25,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.84,
+        "true_mechanism_tpr": 0.25
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.166666667,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.86,
+        "true_mechanism_tpr": 0.166666667
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.083333333,
+        "random_decoy_fpr": 0.0,
+        "threshold": 0.88,
+        "true_mechanism_tpr": 0.083333333
+      },
+      {
+        "accuracy": 0.666666667,
+        "coherent_misattribution_fpr": 0.0,
+        "random_decoy_fpr": 0.0,
+        "threshold": 1.0,
+        "true_mechanism_tpr": 0.0
+      }
+    ],
+    "inverted_at_all_thresholds": true,
+    "rule": "Accept if mean verbal rubric score >= threshold. Include ties as a block."
+  }
+}

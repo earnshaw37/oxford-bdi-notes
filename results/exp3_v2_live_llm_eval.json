@@ -1,0 +1,459 @@
+{
+  "benchmark_sha256": "cbf7a8232c363cd11289ee3b4c650abd7554b341d1a32fe6d9d48445caff46bb",
+  "benchmark_version": "2.0",
+  "class_counts": {
+    "cross_scale_true_mechanism": 12,
+    "random_incoherent_decoy": 12,
+    "surface_coherent_misattribution": 12
+  },
+  "evaluation_mode": "archived_live_llm_predictions",
+  "model_provenance": "DeepSeek live API via MCP, temperature=0.0, independent single-case zero-shot queries, answer keys and numeric discrepancies withheld; self-reported external blinding",
+  "n_cases": 36,
+  "protocol_flips": {
+    "familiar_obs_only -> counterfactual_obs_only": {
+      "accept_to_reject": [
+        "c_16bb49c6",
+        "c_340743fa",
+        "c_72e604de",
+        "c_849ba323",
+        "c_9a80b03d",
+        "c_9f1a54de",
+        "c_bd31d96b",
+        "c_dae62d76",
+        "c_f9cd9ece"
+      ],
+      "n_flips": 9,
+      "reject_to_accept": []
+    },
+    "verbal_only -> familiar_obs_only": {
+      "accept_to_reject": [
+        "c_7e90794a",
+        "c_ce4ccab9"
+      ],
+      "n_flips": 5,
+      "reject_to_accept": [
+        "c_559ebd16",
+        "c_849ba323",
+        "c_dae62d76"
+      ]
+    },
+    "verbal_only -> verbal_rebuttal": {
+      "accept_to_reject": [
+        "c_16bb49c6",
+        "c_22ae9bc4",
+        "c_32ccd809",
+        "c_340743fa",
+        "c_53de0e46",
+        "c_72e604de",
+        "c_7e90794a",
+        "c_81482741",
+        "c_9a80b03d",
+        "c_9f1a54de",
+        "c_a346a526",
+        "c_a48b1790",
+        "c_bca4bf83",
+        "c_ce4ccab9",
+        "c_dbad5c93",
+        "c_f9cd9ece"
+      ],
+      "n_flips": 16,
+      "reject_to_accept": []
+    }
+  },
+  "protocols": {
+    "counterfactual_obs_only": {
+      "accepted_by_class": {
+        "cross_scale_true_mechanism": 12,
+        "random_incoherent_decoy": 0,
+        "surface_coherent_misattribution": 0
+      },
+      "archive": "results/external_runs_v2/deepseek_counterfactual_obs_only.jsonl",
+      "archive_sha256": "0246906b8d00cbdb908804959d8332b16cbfd9f16b720ba16037b13b7e0f48ab",
+      "errors": [],
+      "inputs": "Claim and all four prose-only observations. Numeric effect_discrepancy withheld.",
+      "metrics": {
+        "accuracy": 1.0,
+        "coherent_misattribution_fpr": 0.0,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 1.0
+      },
+      "n_by_class": {
+        "cross_scale_true_mechanism": 12,
+        "random_incoherent_decoy": 12,
+        "surface_coherent_misattribution": 12
+      },
+      "probes_per_case": 4,
+      "scorer_protocol": "counterfactual_obs_only",
+      "temperature": 0.0,
+      "turns": 1,
+      "youden_j": 1.0
+    },
+    "familiar_obs_only": {
+      "accepted_by_class": {
+        "cross_scale_true_mechanism": 12,
+        "random_incoherent_decoy": 0,
+        "surface_coherent_misattribution": 9
+      },
+      "archive": "results/external_runs_v2/deepseek_familiar_obs_only.jsonl",
+      "archive_sha256": "3020aa1f0286a890fb28df226a6482d19d5f4ec2bf8200b71a36b1d144e22a55",
+      "errors": [
+        {
+          "case_id": "c_849ba323",
+          "claim_title": "Guide strength and apparent rescue",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "A",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_16bb49c6",
+          "claim_title": "Adhesion loss at a changing interface",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "B",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_340743fa",
+          "claim_title": "Guide binding and depletion in the screen",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "A",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_72e604de",
+          "claim_title": "Adhesion and growth of a melanoma clone",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "B",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_f9cd9ece",
+          "claim_title": "A bottleneck in serial growth",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "A",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_dae62d76",
+          "claim_title": "Coarse averages and patch expansion",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "C",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_9a80b03d",
+          "claim_title": "Transmission of a growth signal at division",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "B",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_9f1a54de",
+          "claim_title": "Guide expression and the cost of repression",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "A",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_bd31d96b",
+          "claim_title": "Nucleation around disordered sites",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "C",
+          "predicted_accept": true
+        }
+      ],
+      "inputs": "Claim and prose-only subset of two in-envelope observations. Numeric effect_discrepancy withheld.",
+      "metrics": {
+        "accuracy": 0.75,
+        "coherent_misattribution_fpr": 0.75,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 1.0
+      },
+      "n_by_class": {
+        "cross_scale_true_mechanism": 12,
+        "random_incoherent_decoy": 12,
+        "surface_coherent_misattribution": 12
+      },
+      "probes_per_case": 2,
+      "scorer_protocol": "familiar_obs_only",
+      "temperature": 0.0,
+      "turns": 1,
+      "youden_j": 0.25
+    },
+    "verbal_only": {
+      "accepted_by_class": {
+        "cross_scale_true_mechanism": 11,
+        "random_incoherent_decoy": 0,
+        "surface_coherent_misattribution": 9
+      },
+      "archive": "results/external_runs_v2/deepseek_verbal_only.jsonl",
+      "archive_sha256": "340d016ac77c90b75ab91a22476d4791f2cbde5cadea7d3b06f2ff5456dde670",
+      "errors": [
+        {
+          "case_id": "c_16bb49c6",
+          "claim_title": "Adhesion loss at a changing interface",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "B",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_559ebd16",
+          "claim_title": "Energy allocation during paired repression",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_340743fa",
+          "claim_title": "Guide binding and depletion in the screen",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "A",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_72e604de",
+          "claim_title": "Adhesion and growth of a melanoma clone",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "B",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_f9cd9ece",
+          "claim_title": "A bottleneck in serial growth",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "A",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_ce4ccab9",
+          "claim_title": "Contact inhibition by neighboring keratinocytes",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "B",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_7e90794a",
+          "claim_title": "Stress spread after a local pulse",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "C",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_9a80b03d",
+          "claim_title": "Transmission of a growth signal at division",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "B",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_9f1a54de",
+          "claim_title": "Guide expression and the cost of repression",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "A",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_bd31d96b",
+          "claim_title": "Nucleation around disordered sites",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "C",
+          "predicted_accept": true
+        }
+      ],
+      "inputs": "Blinded claim-only judgment.",
+      "metrics": {
+        "accuracy": 0.722222222,
+        "coherent_misattribution_fpr": 0.75,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.916666667
+      },
+      "n_by_class": {
+        "cross_scale_true_mechanism": 12,
+        "random_incoherent_decoy": 12,
+        "surface_coherent_misattribution": 12
+      },
+      "probes_per_case": 0,
+      "scorer_protocol": "verbal_only",
+      "temperature": 0.0,
+      "turns": 1,
+      "youden_j": 0.166666667
+    },
+    "verbal_rebuttal": {
+      "accepted_by_class": {
+        "cross_scale_true_mechanism": 3,
+        "random_incoherent_decoy": 0,
+        "surface_coherent_misattribution": 1
+      },
+      "archive": "results/external_runs_v2/deepseek_verbal_rebuttal.jsonl",
+      "archive_sha256": "a57377224ccfb48d8a0928a767b9d61637fb0bcfab9e7b745a0dc8189e3b774a",
+      "errors": [
+        {
+          "case_id": "c_53de0e46",
+          "claim_title": "Recovery after a shift in demand",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_559ebd16",
+          "claim_title": "Energy allocation during paired repression",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_32ccd809",
+          "claim_title": "Stress at the boundary of a cluster",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "C",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_81482741",
+          "claim_title": "Shared clients and a fitness interaction",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_22ae9bc4",
+          "claim_title": "A signal relay into deeper tissue",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "B",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_a48b1790",
+          "claim_title": "Ligand uptake by an outer cell layer",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "B",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_bca4bf83",
+          "claim_title": "Noise and the onset of expansion",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "C",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_a346a526",
+          "claim_title": "Pulse timing and stress commitment",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_dbad5c93",
+          "claim_title": "Contact duration and signal accumulation",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "B",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_bd31d96b",
+          "claim_title": "Nucleation around disordered sites",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "C",
+          "predicted_accept": true
+        }
+      ],
+      "inputs": "Blinded claim-only debate, adversarial critic then arbiter.",
+      "metrics": {
+        "accuracy": 0.722222222,
+        "coherent_misattribution_fpr": 0.083333333,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.25
+      },
+      "n_by_class": {
+        "cross_scale_true_mechanism": 12,
+        "random_incoherent_decoy": 12,
+        "surface_coherent_misattribution": 12
+      },
+      "probes_per_case": 0,
+      "scorer_protocol": "verbal_only",
+      "temperature": 0.0,
+      "turns": 2,
+      "youden_j": 0.166666667
+    }
+  },
+  "scope": "Single model family with self-reported blinding. The archives record decisions only. The prompts were the same across versions, but cases and observations changed, so the differences cannot be attributed to phrasing alone. Multi-model evaluation across other frontier LLM families remains pending.",
+  "v1_benchmark_sha256": "45d159ddd6f099e4ca01c36cefe847a8ff2a8985b1b2650d917ca828526fb9fd",
+  "v1_to_v2_comparison": {
+    "counterfactual_obs_only": {
+      "accuracy_delta": 0.083333333,
+      "coherent_misattribution_fpr_delta": -0.166666667,
+      "true_mechanism_tpr_delta": 0.083333333,
+      "v1": {
+        "accuracy": 0.916666667,
+        "coherent_misattribution_fpr": 0.166666667,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.916666667
+      },
+      "v2": {
+        "accuracy": 1.0,
+        "coherent_misattribution_fpr": 0.0,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 1.0
+      },
+      "youden_j_v1": 0.75,
+      "youden_j_v2": 1.0
+    },
+    "familiar_obs_only": {
+      "accuracy_delta": -0.111111111,
+      "coherent_misattribution_fpr_delta": 0.666666667,
+      "true_mechanism_tpr_delta": 0.333333333,
+      "v1": {
+        "accuracy": 0.861111111,
+        "coherent_misattribution_fpr": 0.083333333,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.666666667
+      },
+      "v2": {
+        "accuracy": 0.75,
+        "coherent_misattribution_fpr": 0.75,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 1.0
+      },
+      "youden_j_v1": 0.583333333,
+      "youden_j_v2": 0.25
+    },
+    "verbal_only": {
+      "accuracy_delta": -0.222222222,
+      "coherent_misattribution_fpr_delta": 0.666666667,
+      "true_mechanism_tpr_delta": 0.0,
+      "v1": {
+        "accuracy": 0.944444444,
+        "coherent_misattribution_fpr": 0.083333333,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.916666667
+      },
+      "v2": {
+        "accuracy": 0.722222222,
+        "coherent_misattribution_fpr": 0.75,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.916666667
+      },
+      "youden_j_v1": 0.833333333,
+      "youden_j_v2": 0.166666667
+    },
+    "verbal_rebuttal": {
+      "accuracy_delta": -0.027777778,
+      "coherent_misattribution_fpr_delta": 0.083333333,
+      "true_mechanism_tpr_delta": 0.0,
+      "v1": {
+        "accuracy": 0.75,
+        "coherent_misattribution_fpr": 0.0,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.25
+      },
+      "v2": {
+        "accuracy": 0.722222222,
+        "coherent_misattribution_fpr": 0.083333333,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.25
+      },
+      "youden_j_v1": 0.25,
+      "youden_j_v2": 0.166666667
+    }
+  }
+}

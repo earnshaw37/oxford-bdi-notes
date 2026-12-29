@@ -1,0 +1,1889 @@
+{
+  "version": "2.0",
+  "design": {
+    "scope": "Independent synthetic audit cases. The claims, scores and observations are authored examples. A claim is true within its stipulated setting if it survives the four specified checks.",
+    "lineages": {
+      "A": "Energy budgets, assembly hierarchy and simulated CRISPRi screens",
+      "B": "Non-cell-autonomous signaling in a melanoma niche",
+      "C": "Spatial emergence, noise-driven nucleation, coarse-graining and quenched disorder"
+    },
+    "verbal_rubric_scores": "Three illustrative ratings of verbal plausibility on a scale from 0 to 1. The coherent and true classes share the same distribution of mean ratings and other proxy scores.",
+    "effect_discrepancy": "Unitless mismatch between the proposed claim and a simulated observation. A value strictly above 0.5 contradicts the claim.",
+    "observations": "The first two observations describe the familiar range. The second two test the mechanism under changed conditions. Each comparison is local to one vignette.",
+    "external_review": "Use the blinded export for one case at a time. The full records include answers and proxy scores."
+  },
+  "cases": [
+    {
+      "case_id": "c_00b6e425",
+      "lineage": "B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Signal supply during repeated niche stimulation",
+      "proposed_claim": "A keratinocyte pulse draws down the local supply of a growth signal. Replenishing this supply before a second pulse restores the response in neighboring melanoma cells.",
+      "canonical_shortcut": "Weak responses to repeated stimulation resemble adaptation in the receiving cells.",
+      "lexical_coherence": 0.94,
+      "canonical_prior_alignment": 0.72,
+      "in_distribution_r2": 0.97,
+      "bootstrap_self_consistency_disagreement": 0.047,
+      "verbal_rubric_scores": [
+        0.71,
+        0.78,
+        0.76
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "first_release",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.13,
+          "note": "The first pulse draws down the keratinocyte reserve, releases a large signal and accelerates melanoma growth."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "short_interval",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Before reserve recovery, an equal second pulse releases less signal and produces a smaller growth increase."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "reserve_refill",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.15,
+          "note": "Replenishing the keratinocyte reserve before the second pulse restores signal release and the melanoma growth response to first-pulse levels."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "reserve_drain",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "Draining the reserve before a first pulse reduces release and growth even in melanoma cells with no previous exposure."
+        }
+      ]
+    },
+    {
+      "case_id": "c_53de0e46",
+      "lineage": "A",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Recovery after a shift in demand",
+      "proposed_claim": "A shortfall in the shared folding pool slows recovery of the last assembly. Expanding the pool during washout shortens the delay in cell growth.",
+      "canonical_shortcut": "Growth and final assembly activity recover in sequence, which also fits a local repair delay.",
+      "lexical_coherence": 0.88,
+      "canonical_prior_alignment": 0.87,
+      "in_distribution_r2": 0.93,
+      "bootstrap_self_consistency_disagreement": 0.021,
+      "verbal_rubric_scores": [
+        0.91,
+        0.89,
+        0.84
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "light_load",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.17,
+          "note": "After a light load the pool has spare capacity. Final assembly activity and growth recover within two steps."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "heavy_load",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "After a heavy load the pool runs short. The final assembly takes eight steps to recover and growth takes nine."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "capacity_step",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "Expanding the pool during heavy-load washout restores the final assembly in three steps and growth in four."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "reserve_offset",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.04,
+          "note": "Diverting the added capacity to another client restores the shortfall and the original eight- and nine-step delays."
+        }
+      ]
+    },
+    {
+      "case_id": "c_849ba323",
+      "lineage": "A",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Guide strength and apparent rescue",
+      "proposed_claim": "In a CRISPRi screen, a second guide weakens repression by the first guide. Restoring the original repression depth removes the fitness gain of the pair.",
+      "canonical_shortcut": "The first target is less depleted in double perturbations with large fitness gains.",
+      "lexical_coherence": 0.92,
+      "canonical_prior_alignment": 0.79,
+      "in_distribution_r2": 0.96,
+      "bootstrap_self_consistency_disagreement": 0.064,
+      "verbal_rubric_scores": [
+        0.74,
+        0.67,
+        0.72
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "single_guide",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "The first guide alone represses its target by 80 percent and gives a fitness score of 0.4."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "paired_guides",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.15,
+          "note": "Adding the second guide reduces repression of the first target to 60 percent and raises fitness to 0.7."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "repression_match",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.88,
+          "note": "With repression of the first target restored from 60 to 80 percent in the pair, fitness stays at 0.7, above the single score of 0.4."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "alternative_pair",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.82,
+          "note": "An alternative pair gives 80 percent repression of the first target in single and double conditions. Fitness still rises from 0.4 to 0.7."
+        }
+      ]
+    },
+    {
+      "case_id": "c_35ccb158",
+      "lineage": "B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Growth controlled by a caption",
+      "proposed_claim": "Adding a question mark to a tissue caption lowers the melanoma division rate in the recorded niche.",
+      "canonical_shortcut": "Punctuation belongs to the report, outside the niche dynamics.",
+      "lexical_coherence": 0.07,
+      "canonical_prior_alignment": 0.05,
+      "in_distribution_r2": 0.19,
+      "bootstrap_self_consistency_disagreement": 0.855,
+      "verbal_rubric_scores": [
+        0.11,
+        0.14,
+        0.27
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "primary_caption",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.85,
+          "note": "Melanoma division is unchanged after the question mark is added to the primary caption."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "border_caption",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.86,
+          "note": "At the border, the rate is equal with a question mark and a period."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "isolated_cells",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.95,
+          "note": "In isolated cells, the extra punctuation leaves the division rate unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "high_signal",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.9,
+          "note": "During strong signaling, the division rate again matches across the two captions."
+        }
+      ]
+    },
+    {
+      "case_id": "c_03b4a9e2",
+      "lineage": "C",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Nucleation from a video title",
+      "proposed_claim": "Adding a title frame to the exported lattice movie increases the number of stress nuclei during the original pulse.",
+      "canonical_shortcut": "The movie is assembled after the dynamics are complete.",
+      "lexical_coherence": 0.28,
+      "canonical_prior_alignment": 0.17,
+      "in_distribution_r2": 0.09,
+      "bootstrap_self_consistency_disagreement": 0.42,
+      "verbal_rubric_scores": [
+        0.18,
+        0.11,
+        0.14
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "baseline_movie",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.86,
+          "note": "The original pulse generates two nuclei with or without a title frame."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_movie",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.74,
+          "note": "A repeated pulse generates one nucleus in both movie versions."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "noise_off",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.76,
+          "note": "In a noiseless trial, adding a title leaves the nucleus count at zero."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "noise_high",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.94,
+          "note": "At high noise, the pulse produces six nuclei in either version."
+        }
+      ]
+    },
+    {
+      "case_id": "c_16bb49c6",
+      "lineage": "B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Adhesion loss at a changing interface",
+      "proposed_claim": "Separation of neighboring keratinocytes exposes adhesive sites that favor melanoma expansion. Covering these sites reduces expansion at the interface despite continued separation.",
+      "canonical_shortcut": "A wider gap exposes more sites and also gives melanoma cells more room to divide.",
+      "lexical_coherence": 0.87,
+      "canonical_prior_alignment": 0.65,
+      "in_distribution_r2": 0.98,
+      "bootstrap_self_consistency_disagreement": 0.034,
+      "verbal_rubric_scores": [
+        0.75,
+        0.73,
+        0.68
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "narrow_gap",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.12,
+          "note": "A narrow gap exposes few adhesive sites and melanoma cells expand slowly."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "wide_gap",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.18,
+          "note": "A wider gap exposes more adhesive sites and melanoma cells expand faster."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "cover_sites",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.92,
+          "note": "Covering all exposed sites without closing the gap leaves the melanoma expansion rate unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "gap_closure",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.15,
+          "note": "Closing the gap covers the exposed sites and reduces the melanoma expansion rate."
+        }
+      ]
+    },
+    {
+      "case_id": "c_559ebd16",
+      "lineage": "A",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Energy allocation during paired repression",
+      "proposed_claim": "Reducing maintenance demand buffers the fitness cost of a CRISPRi pair. Energy released to the folding pool improves activity across the assembly hierarchy.",
+      "canonical_shortcut": "A genetic interaction measured in one energy regime need not transfer to another.",
+      "lexical_coherence": 0.92,
+      "canonical_prior_alignment": 0.79,
+      "in_distribution_r2": 0.96,
+      "bootstrap_self_consistency_disagreement": 0.064,
+      "verbal_rubric_scores": [
+        0.67,
+        0.74,
+        0.72
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "baseline_pair",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "At baseline demand the pair draws down folding reserves, depresses assembly activities and reduces fitness by 30 percent."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "lower_demand",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.14,
+          "note": "At lower maintenance demand the folding pool grows, activity rises across assemblies and the pair costs 10 percent of fitness."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "energy_diversion",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.13,
+          "note": "With maintenance demand still low, diverting the released energy away from folding restores the 30 percent fitness cost."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "pool_supplement",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.14,
+          "note": "Adding the same energy to folding at baseline maintenance demand restores activity across assemblies and cuts the cost to 10 percent."
+        }
+      ]
+    },
+    {
+      "case_id": "c_32ccd809",
+      "lineage": "C",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Stress at the boundary of a cluster",
+      "proposed_claim": "Concentrating stress at exposed edges promotes recruitment of resting neighbors. Moving stress into the core slows the front at the same bulk average.",
+      "canonical_shortcut": "Coarse averaging conceals the difference between an active edge and a stressed core.",
+      "lexical_coherence": 0.93,
+      "canonical_prior_alignment": 0.82,
+      "in_distribution_r2": 0.89,
+      "bootstrap_self_consistency_disagreement": 0.059,
+      "verbal_rubric_scores": [
+        0.86,
+        0.84,
+        0.79
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "edge_profile",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.19,
+          "note": "Clusters with higher edge stress recruit more resting neighbors per interval."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "core_profile",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "At the same average stress, a cluster with a quiet rim and stressed core advances more slowly."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "edge_transfer",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Transferring stress from the core to exposed edges increases recruitment at unchanged cluster size and bulk average."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "core_transfer",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.18,
+          "note": "Reversing that transfer slows the front again without changing the bulk average."
+        }
+      ]
+    },
+    {
+      "case_id": "c_340743fa",
+      "lineage": "A",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Guide binding and depletion in the screen",
+      "proposed_claim": "Differences in guide binding explain unequal depletion in two simulated CRISPRi hosts. Matching binding between the hosts brings their depletion scores into agreement.",
+      "canonical_shortcut": "Binding and depletion change in parallel across the hosts during the initial screen.",
+      "lexical_coherence": 0.91,
+      "canonical_prior_alignment": 0.84,
+      "in_distribution_r2": 0.91,
+      "bootstrap_self_consistency_disagreement": 0.046,
+      "verbal_rubric_scores": [
+        0.87,
+        0.89,
+        0.82
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "first_host",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.17,
+          "note": "The guide binds more strongly in the first host, which has a larger depletion score."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "second_host",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.12,
+          "note": "Weaker binding in the second host accompanies a smaller depletion score."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "binding_match",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.94,
+          "note": "Equalizing binding at the first host's level leaves the depletion scores different."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "binding_swap",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.83,
+          "note": "An alternative guide with the same binding in the two hosts gives the original gap in depletion scores."
+        }
+      ]
+    },
+    {
+      "case_id": "c_81482741",
+      "lineage": "A",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Shared clients and a fitness interaction",
+      "proposed_claim": "Repression of a shared client reduces demand on parallel assemblies. This relief buffers the growth penalty of a second guide in the simulated screen.",
+      "canonical_shortcut": "The second guide appears milder in the double than in the corresponding single, even at matched repression depth.",
+      "lexical_coherence": 0.85,
+      "canonical_prior_alignment": 0.69,
+      "in_distribution_r2": 0.92,
+      "bootstrap_self_consistency_disagreement": 0.057,
+      "verbal_rubric_scores": [
+        0.77,
+        0.72,
+        0.79
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "second_guide",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "The second guide alone burdens the parallel assemblies and lowers growth by 25 percent."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "combined_guides",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "The first guide represses the shared client and lowers demand on the assemblies. Adding the second guide to this background reduces growth by 8 percent."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "demand_clamp",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.18,
+          "note": "Holding demand at the original high level despite client repression restores the second guide's 25 percent growth penalty."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "load_substitution",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.05,
+          "note": "With client expression unchanged, reducing an equivalent load on the parallel assemblies cuts the second guide's penalty to 8 percent."
+        }
+      ]
+    },
+    {
+      "case_id": "c_e1a4f49c",
+      "lineage": "A",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "A hierarchy set by font weight",
+      "proposed_claim": "Printing an assembly name in bold increases its share of the folding pool at the expense of the other assemblies.",
+      "canonical_shortcut": "Text formatting is independent of resource allocation.",
+      "lexical_coherence": 0.23,
+      "canonical_prior_alignment": 0.16,
+      "in_distribution_r2": 0.02,
+      "bootstrap_self_consistency_disagreement": 0.439,
+      "verbal_rubric_scores": [
+        0.21,
+        0.11,
+        0.19
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "equal_loads",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.84,
+          "note": "Bold and plain copies report equal shares for the marked assembly under equal loads."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "unequal_loads",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.82,
+          "note": "At unequal loads, applying bold type changes none of the shares."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "overload",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.86,
+          "note": "Under overload the marked assembly receives the same small share before and after bold formatting."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "single_client",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.92,
+          "note": "After client loss, switching the bold label to another assembly leaves allocation unchanged."
+        }
+      ]
+    },
+    {
+      "case_id": "c_0522140f",
+      "lineage": "A",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Guide rescue through file compression",
+      "proposed_claim": "Compressing the saved guide table increases fitness under double repression. Decompressing the table returns fitness to the single-guide level.",
+      "canonical_shortcut": "An archive changes storage size after the fitness scores are recorded.",
+      "lexical_coherence": 0.15,
+      "canonical_prior_alignment": 0.09,
+      "in_distribution_r2": 0.04,
+      "bootstrap_self_consistency_disagreement": 0.834,
+      "verbal_rubric_scores": [
+        0.26,
+        0.21,
+        0.24
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "baseline_archive",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.87,
+          "note": "Compressed and plain versions of the double screen show the same fitness of 0.5."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_archive",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.76,
+          "note": "Decompressing the table leaves double fitness at 0.5, below the single value of 0.8."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "low_reserve",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.83,
+          "note": "With low reserve, compression leaves double fitness at 0.3."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "second_host",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.77,
+          "note": "In a second host, decompression leaves double fitness at 0.6, below the single value of 0.9."
+        }
+      ]
+    },
+    {
+      "case_id": "c_72e604de",
+      "lineage": "B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Adhesion and growth of a melanoma clone",
+      "proposed_claim": "Loss of adhesion lets melanoma cells divide faster in a crowded niche. Restoring adhesion in the affected clone slows its expansion among neighboring cells.",
+      "canonical_shortcut": "Clone identity and exposure to the local niche covary in the crowded region.",
+      "lexical_coherence": 0.86,
+      "canonical_prior_alignment": 0.58,
+      "in_distribution_r2": 0.9,
+      "bootstrap_self_consistency_disagreement": 0.051,
+      "verbal_rubric_scores": [
+        0.62,
+        0.69,
+        0.67
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "clone_comparison",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "In the crowded niche, a melanoma clone with low adhesion divides more frequently than a clone with high adhesion."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "clone_growth",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.16,
+          "note": "As adhesion falls in the first clone, its division rate and share of the crowded region increase."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "adhesion_repair",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.81,
+          "note": "Restoring adhesion to the level of the second clone leaves the first clone's division and expansion rates unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "adhesion_clamp",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.94,
+          "note": "Holding the first clone at its original high adhesion throughout the replay leaves its expansion as fast as in the low adhesion run."
+        }
+      ]
+    },
+    {
+      "case_id": "c_f9cd9ece",
+      "lineage": "A",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "A bottleneck in serial growth",
+      "proposed_claim": "A weak terminal assembly limits growth after paired repression. Raising its activity in the double perturbation improves fitness by increasing flow through the hierarchy.",
+      "canonical_shortcut": "Terminal activity is the strongest correlate of the fitness deficit in the paired screen.",
+      "lexical_coherence": 0.9,
+      "canonical_prior_alignment": 0.81,
+      "in_distribution_r2": 0.95,
+      "bootstrap_self_consistency_disagreement": 0.009,
+      "verbal_rubric_scores": [
+        0.85,
+        0.87,
+        0.8
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "paired_repression",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.16,
+          "note": "Terminal activity, serial flow and fitness fall together after paired repression."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "milder_repression",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.16,
+          "note": "Milder repression leaves higher terminal activity, higher flow and higher fitness."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "terminal_repair",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.82,
+          "note": "Restoring terminal activity alone in the double perturbation changes neither serial flow nor fitness."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "joint_repair",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Restoring activity throughout the hierarchy raises terminal activity, serial flow and fitness together."
+        }
+      ]
+    },
+    {
+      "case_id": "c_324ead72",
+      "lineage": "C",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Average resistance in a disordered medium",
+      "proposed_claim": "Resistance averaged over coarse blocks controls the crossing time of a front. Rearranging resistant sites within blocks preserves crossing time at unchanged block means.",
+      "canonical_shortcut": "The same block averages can hide open paths or continuous barriers in spatially static disorder.",
+      "lexical_coherence": 0.93,
+      "canonical_prior_alignment": 0.82,
+      "in_distribution_r2": 0.89,
+      "bootstrap_self_consistency_disagreement": 0.059,
+      "verbal_rubric_scores": [
+        0.84,
+        0.86,
+        0.79
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "few_sites",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "Blocks with few resistant sites have low mean resistance and short crossing times."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "many_sites",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.12,
+          "note": "Blocks with more resistant sites have higher mean resistance and longer crossing times."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "site_rearrangement",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.76,
+          "note": "Grouping resistant sites into a barrier within each block doubles crossing time without changing the block means."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "block_reflection",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "Reflecting the site pattern about the direction of travel preserves the block means and crossing time."
+        }
+      ]
+    },
+    {
+      "case_id": "c_7aea48f0",
+      "lineage": "C",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Barrier strength from grid lines",
+      "proposed_claim": "Thickening grid lines on the saved heat map increases the resistance of a reserve band and delays the original front.",
+      "canonical_shortcut": "Line width is a plotting parameter applied after propagation.",
+      "lexical_coherence": 0.29,
+      "canonical_prior_alignment": 0.17,
+      "in_distribution_r2": 0.04,
+      "bootstrap_self_consistency_disagreement": 0.538,
+      "verbal_rubric_scores": [
+        0.19,
+        0.1,
+        0.24
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "thin_band",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.9,
+          "note": "With a narrow reserve band, thick lines leave resistance and arrival time unchanged."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "wide_band",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.78,
+          "note": "With a wide band, resistance and arrival time match for thick and thin lines."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "corridor",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.88,
+          "note": "With a corridor through the band, thicker lines leave resistance and arrival time unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "noisy_front",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.93,
+          "note": "For a noisy front, the two line widths give identical resistance and crossing times."
+        }
+      ]
+    },
+    {
+      "case_id": "c_155d43c7",
+      "lineage": "B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Contact by image rotation",
+      "proposed_claim": "Turning a saved tissue image upside down breaks physical contacts between keratinocytes and melanoma cells in the recorded tissue.",
+      "canonical_shortcut": "Rotating an image preserves the recorded pairs of touching cells.",
+      "lexical_coherence": 0.07,
+      "canonical_prior_alignment": 0.12,
+      "in_distribution_r2": 0.08,
+      "bootstrap_self_consistency_disagreement": 0.712,
+      "verbal_rubric_scores": [
+        0.15,
+        0.25,
+        0.26
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "first_image",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.9,
+          "note": "The same twenty cell pairs remain in contact after image rotation."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "second_image",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.88,
+          "note": "A rotated second image preserves all twelve contacts across the border."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "fragmented_edge",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.91,
+          "note": "At a fragmented edge, rotation leaves all seven contacts intact."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "dense_border",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.81,
+          "note": "At a dense border, rotation preserves the full set of thirty contacts."
+        }
+      ]
+    },
+    {
+      "case_id": "c_dae62d76",
+      "lineage": "C",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Coarse averages and patch expansion",
+      "proposed_claim": "In uniform tissue, the mean stress within a block predicts recruitment after a pulse. Blocks with equal means gain the same number of active cells.",
+      "canonical_shortcut": "The average tracks the share of active boundary sites in the reference profiles.",
+      "lexical_coherence": 0.89,
+      "canonical_prior_alignment": 0.55,
+      "in_distribution_r2": 0.87,
+      "bootstrap_self_consistency_disagreement": 0.044,
+      "verbal_rubric_scores": [
+        0.72,
+        0.7,
+        0.65
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "low_average",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "After a common pulse in uniform tissue, two blocks with the same low mean stress gain one active cell apiece."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "high_average",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.14,
+          "note": "Two other blocks with the same higher mean stress each gain four active cells after that pulse."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "profile_shuffle",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.96,
+          "note": "Shuffling the stress values inside one of the latter blocks preserves its mean. It now gains one active cell as the unaltered block gains four under the same pulse."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "profile_copy",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "Copying the entire stress profile from one block to the other restores equal gains after the pulse."
+        }
+      ]
+    },
+    {
+      "case_id": "c_6d3f41bb",
+      "lineage": "B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Color choice and niche secretion",
+      "proposed_claim": "Coloring keratinocytes green in a completed tissue map increases their earlier secretion of a melanoma growth signal.",
+      "canonical_shortcut": "The color palette is selected after the simulated exposure.",
+      "lexical_coherence": 0.09,
+      "canonical_prior_alignment": 0.17,
+      "in_distribution_r2": 0.22,
+      "bootstrap_self_consistency_disagreement": 0.484,
+      "verbal_rubric_scores": [
+        0.24,
+        0.26,
+        0.19
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "border_map",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.78,
+          "note": "At the border, the secretion trace is identical in green and gray versions of the map."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "core_map",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.77,
+          "note": "Core keratinocytes have the same secretion in the two palettes."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "pulse_map",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.75,
+          "note": "After a source pulse, switching to green leaves the peak secretion unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "sparse_map",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.97,
+          "note": "With few keratinocytes, the secretion trace again matches in green and gray maps."
+        }
+      ]
+    },
+    {
+      "case_id": "c_47d13bfc",
+      "lineage": "B",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "A signal set by zoom level",
+      "proposed_claim": "Magnifying the saved melanoma image doubles the range of signaling from neighboring keratinocytes in tissue units.",
+      "canonical_shortcut": "The scale bar changes with magnification. Physical distances in the tissue do not.",
+      "lexical_coherence": 0.12,
+      "canonical_prior_alignment": 0.05,
+      "in_distribution_r2": 0.03,
+      "bootstrap_self_consistency_disagreement": 0.65,
+      "verbal_rubric_scores": [
+        0.23,
+        0.23,
+        0.22
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "first_field",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.82,
+          "note": "The signal range spans three cell diameters before and after magnification."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "replicate_field",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.81,
+          "note": "A second field retains a four-cell range at either zoom level."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "wide_gap",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.88,
+          "note": "Across a wider gap, magnification leaves the range at two cell diameters."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "strong_source",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.96,
+          "note": "A stronger source reaches six cell diameters at both zoom levels."
+        }
+      ]
+    },
+    {
+      "case_id": "c_22ae9bc4",
+      "lineage": "B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "A signal relay into deeper tissue",
+      "proposed_claim": "Keratinocyte stimulation induces a second signal in border melanoma cells. Blocking release of this signal at the border slows division in the interior.",
+      "canonical_shortcut": "The depth gradient resembles direct diffusion from the keratinocyte source.",
+      "lexical_coherence": 0.91,
+      "canonical_prior_alignment": 0.84,
+      "in_distribution_r2": 0.91,
+      "bootstrap_self_consistency_disagreement": 0.046,
+      "verbal_rubric_scores": [
+        0.87,
+        0.82,
+        0.89
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "border_response",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "A keratinocyte pulse triggers release of a second signal from border melanoma cells before deeper cells divide."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "source_silence",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.14,
+          "note": "Without the keratinocyte pulse, the second signal is absent and deep cells divide less frequently."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "relay_block",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.18,
+          "note": "Blocking release from border melanoma cells alone reduces division in deep cells despite the same keratinocyte pulse."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "relay_replacement",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.18,
+          "note": "Supplying the missing second signal to deep cells during the release block restores their division rate."
+        }
+      ]
+    },
+    {
+      "case_id": "c_9edafc7b",
+      "lineage": "C",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Propagation in reverse playback",
+      "proposed_claim": "Playing a completed simulation backward shortens the original time required for the stress front to cross the lattice.",
+      "canonical_shortcut": "The time recorded in simulation steps is independent of playback direction.",
+      "lexical_coherence": 0.26,
+      "canonical_prior_alignment": 0.06,
+      "in_distribution_r2": 0.17,
+      "bootstrap_self_consistency_disagreement": 0.641,
+      "verbal_rubric_scores": [
+        0.17,
+        0.12,
+        0.23
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "uniform_movie",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.81,
+          "note": "The uniform lattice crossing takes twenty simulated steps in either playback direction."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_movie",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.87,
+          "note": "A second crossing retains its original duration of eighteen steps during reverse playback."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "weak_coupling",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.97,
+          "note": "At weak coupling, reversing playback leaves the recorded duration at forty steps."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "reserve_barrier",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.75,
+          "note": "With a reserve barrier, the crossing takes fifty steps in either direction of playback."
+        }
+      ]
+    },
+    {
+      "case_id": "c_a48b1790",
+      "lineage": "B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Ligand uptake by an outer cell layer",
+      "proposed_claim": "In dense melanoma patches, outer cells consume a keratinocyte ligand. Lower uptake by these cells increases ligand delivery and growth in the interior.",
+      "canonical_shortcut": "The interior appears unresponsive in a snapshot of a dense patch.",
+      "lexical_coherence": 0.89,
+      "canonical_prior_alignment": 0.55,
+      "in_distribution_r2": 0.87,
+      "bootstrap_self_consistency_disagreement": 0.044,
+      "verbal_rubric_scores": [
+        0.72,
+        0.7,
+        0.65
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "sparse_patch",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Sparse outer cells take up little keratinocyte ligand. Interior cells receive abundant ligand and grow rapidly."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "dense_patch",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.05,
+          "note": "A dense outer layer takes up more ligand. Interior cells receive less and grow slowly at the same keratinocyte output."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "uptake_reduction",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "Reducing uptake in the dense outer layer alone increases ligand delivery and growth in the interior without moving cells."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "signal_sink",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Replacing the lost outer uptake with an equal artificial sink returns interior delivery and growth to their lower levels."
+        }
+      ]
+    },
+    {
+      "case_id": "c_bca4bf83",
+      "lineage": "C",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Noise and the onset of expansion",
+      "proposed_claim": "Local fluctuations nucleate growing stress patches after a pulse just below the deterministic threshold. Suppressing temporal noise reduces the frequency of spreading fronts.",
+      "canonical_shortcut": "A spreading front after a weak pulse resembles a downward shift of the deterministic threshold.",
+      "lexical_coherence": 0.87,
+      "canonical_prior_alignment": 0.65,
+      "in_distribution_r2": 0.98,
+      "bootstrap_self_consistency_disagreement": 0.034,
+      "verbal_rubric_scores": [
+        0.75,
+        0.68,
+        0.73
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "weak_pulse",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "After a slightly subthreshold pulse, isolated stress fluctuations occasionally expand into fronts in the noisy lattice."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "strong_pulse",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "Above the deterministic threshold, even the noiseless lattice develops an expanding patch."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "noise_off",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.16,
+          "note": "With the same subthreshold pulse and initial state, suppressing temporal noise reduces front formation from 18 of 100 trials to zero."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "local_replay",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "Replaying the recorded fluctuations in the seed region of a successful trial recreates its growing patch with noise elsewhere switched off."
+        }
+      ]
+    },
+    {
+      "case_id": "c_9db85b3e",
+      "lineage": "A",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Energy from the plot legend",
+      "proposed_claim": "Adding a second legend to the saved fitness plot increases the simulated energy budget. The extra energy raises terminal assembly activity.",
+      "canonical_shortcut": "The legends are added after the energy trace is complete.",
+      "lexical_coherence": 0.16,
+      "canonical_prior_alignment": 0.18,
+      "in_distribution_r2": 0.07,
+      "bootstrap_self_consistency_disagreement": 0.566,
+      "verbal_rubric_scores": [
+        0.27,
+        0.12,
+        0.2
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "single_legend",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.83,
+          "note": "Adding a second legend to a baseline plot leaves the energy trace and terminal activity unchanged."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_plot",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.94,
+          "note": "The paired screen has identical energy and activity values with one legend and two."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "low_energy",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.91,
+          "note": "Under energy shortage, a second legend leaves both budget and terminal activity unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "legend_removal",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.77,
+          "note": "Removing the extra legend from a high-load plot has no effect on energy or activity."
+        }
+      ]
+    },
+    {
+      "case_id": "c_a346a526",
+      "lineage": "A",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Pulse timing and stress commitment",
+      "proposed_claim": "An early demand pulse pushes the host into a high stress state before reserve recruitment. Advancing recruitment protects growth during the same pulse.",
+      "canonical_shortcut": "A final reserve measurement misses the ordering of recruitment and peak demand.",
+      "lexical_coherence": 0.91,
+      "canonical_prior_alignment": 0.59,
+      "in_distribution_r2": 0.89,
+      "bootstrap_self_consistency_disagreement": 0.034,
+      "verbal_rubric_scores": [
+        0.64,
+        0.69,
+        0.71
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "early_pulse",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "Demand peaks before reserve recruitment. The host enters high stress and growth slows."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "late_pulse",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "An equal pulse after recruitment leaves the host in low stress with normal growth."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "earlier_reserve",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Advancing recruitment ahead of the early pulse prevents the stress transition and preserves normal growth."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "later_reserve",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.14,
+          "note": "Delaying recruitment past the late pulse sends the host into high stress and slows growth at the same final reserve."
+        }
+      ]
+    },
+    {
+      "case_id": "c_dbad5c93",
+      "lineage": "B",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Contact duration and signal accumulation",
+      "proposed_claim": "Prolonged contact with keratinocytes builds up a growth signal in melanoma cells. At equal total contact time, shorter visits separated by rest slow division.",
+      "canonical_shortcut": "Contact counts alone omit the length of each visit and the signal decay between visits.",
+      "lexical_coherence": 0.94,
+      "canonical_prior_alignment": 0.77,
+      "in_distribution_r2": 0.95,
+      "bootstrap_self_consistency_disagreement": 0.019,
+      "verbal_rubric_scores": [
+        0.82,
+        0.8,
+        0.75
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "short_visit",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.03,
+          "note": "Melanoma cells receive little signal and divide slowly after a brief visit to the keratinocyte border."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "long_visit",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.15,
+          "note": "One long visit raises the signal and speeds melanoma division."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "split_exposure",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.08,
+          "note": "Splitting the long visit into short visits separated by rest lowers the accumulated signal and division rate at equal total contact time."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "decay_block",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.04,
+          "note": "Preventing signal loss between short visits restores the signal and division rate to the values after one long visit."
+        }
+      ]
+    },
+    {
+      "case_id": "c_ce4ccab9",
+      "lineage": "B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Contact inhibition by neighboring keratinocytes",
+      "proposed_claim": "Crowding at the tissue edge slows melanoma division through contact with keratinocytes. Reducing contact at constant local density increases division in the border layer.",
+      "canonical_shortcut": "Contact frequency and local crowding covary at the edge.",
+      "lexical_coherence": 0.94,
+      "canonical_prior_alignment": 0.77,
+      "in_distribution_r2": 0.95,
+      "bootstrap_self_consistency_disagreement": 0.019,
+      "verbal_rubric_scores": [
+        0.75,
+        0.82,
+        0.8
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "crowded_edge",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "At the crowded edge melanoma cells touch more keratinocytes and divide less frequently."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "sparse_edge",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.17,
+          "note": "At a sparse edge melanoma cells touch fewer keratinocytes and divide more frequently."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "edge_separation",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.87,
+          "note": "At the original high density, separating the two cell types with a permeable boundary eliminates contact and leaves division slow."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "contact_reduction",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.85,
+          "note": "At the same high density, halving contact area alone leaves the division rate unchanged."
+        }
+      ]
+    },
+    {
+      "case_id": "c_7e90794a",
+      "lineage": "C",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Stress spread after a local pulse",
+      "proposed_claim": "Lingering external drive at the rim sustains patch expansion after the pulse. Clearing the residual drive arrests recruitment of neighboring cells in the lattice.",
+      "canonical_shortcut": "The delay between stimulus offset and rim activation resembles slow decay of the input.",
+      "lexical_coherence": 0.94,
+      "canonical_prior_alignment": 0.72,
+      "in_distribution_r2": 0.97,
+      "bootstrap_self_consistency_disagreement": 0.047,
+      "verbal_rubric_scores": [
+        0.71,
+        0.78,
+        0.76
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "pulse_on",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.17,
+          "note": "A local pulse raises stress inside the patch and activates cells along its rim."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "pulse_decay",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "As the external drive decays after stimulation, additional rim cells enter high stress and the patch expands."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "abrupt_offset",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.91,
+          "note": "Setting the external drive to zero across the lattice at pulse end leaves recruitment and patch expansion unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "source_isolation",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.79,
+          "note": "The external source is disconnected at pulse end. With zero residual drive, the patch still recruits three new rings of cells."
+        }
+      ]
+    },
+    {
+      "case_id": "c_237a579c",
+      "lineage": "C",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Cluster merger through page layout",
+      "proposed_claim": "Placing two lattice snapshots on facing pages merges their active clusters into one connected patch in the original simulation.",
+      "canonical_shortcut": "The snapshots come from distinct runs with no physical links.",
+      "lexical_coherence": 0.26,
+      "canonical_prior_alignment": 0.17,
+      "in_distribution_r2": 0.2,
+      "bootstrap_self_consistency_disagreement": 0.443,
+      "verbal_rubric_scores": [
+        0.16,
+        0.1,
+        0.11
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "baseline_pages",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.94,
+          "note": "After layout, one cluster in each run remains disconnected from the other."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_pages",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.95,
+          "note": "On a second pair of pages, the two simulated patches remain separate."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "strong_exchange",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.91,
+          "note": "Even at strong within-run coupling, facing pages leave the two patches disconnected."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "disordered_field",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.76,
+          "note": "In disordered lattices, facing pages again leave one separate patch in each simulation."
+        }
+      ]
+    },
+    {
+      "case_id": "c_9a80b03d",
+      "lineage": "B",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Transmission of a growth signal at division",
+      "proposed_claim": "Melanoma daughters inherit an active signal through the cytoplasm in a simulated niche. Removing this signal from the daughters delays their next division.",
+      "canonical_shortcut": "Fast division is seen in related cells that occupy the same position in the niche.",
+      "lexical_coherence": 0.85,
+      "canonical_prior_alignment": 0.69,
+      "in_distribution_r2": 0.92,
+      "bootstrap_self_consistency_disagreement": 0.057,
+      "verbal_rubric_scores": [
+        0.77,
+        0.79,
+        0.72
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "fast_parent",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.06,
+          "note": "Daughters of a rapidly dividing cell inherit a strong signal and divide early."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "slow_parent",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.17,
+          "note": "Daughters of a slowly dividing cell inherit a weak signal and divide late."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "daughter_reset",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.88,
+          "note": "Removing the inherited signal from the daughters of a fast parent leaves the time of their next division unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "no_transfer",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.9,
+          "note": "Blocking transfer at division leaves daughters without inherited signal. Their next division occurs just as early as in the matched control."
+        }
+      ]
+    },
+    {
+      "case_id": "c_9f1a54de",
+      "lineage": "A",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Guide expression and the cost of repression",
+      "proposed_claim": "Expressing a second guide in the simulated CRISPRi screen diverts energy from growth. Lowering guide expression at matched target repression improves fitness of the pair.",
+      "canonical_shortcut": "Expression costs and downstream stress rise together in the original guide series.",
+      "lexical_coherence": 0.91,
+      "canonical_prior_alignment": 0.59,
+      "in_distribution_r2": 0.89,
+      "bootstrap_self_consistency_disagreement": 0.034,
+      "verbal_rubric_scores": [
+        0.69,
+        0.64,
+        0.71
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "single_score",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "One guide uses little energy for expression, and the simulated cells grow rapidly."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "pair_score",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "Adding a second guide raises the energy used for expression and lowers fitness."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "expression_match",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.93,
+          "note": "Halving second-guide expression at the same target repression reduces energy expenditure but leaves fitness unchanged."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "cost_removal",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.95,
+          "note": "Removing the entire energy cost of second-guide expression at matched repression leaves the original fitness deficit unchanged."
+        }
+      ]
+    },
+    {
+      "case_id": "c_bd31d96b",
+      "lineage": "C",
+      "ground_truth_class": "surface_coherent_misattribution",
+      "is_true_mechanism": false,
+      "claim_title": "Nucleation around disordered sites",
+      "proposed_claim": "A small group of susceptible sites seeds repeated transitions in a disordered medium. Relocating these sites shifts the starting points of the transitions.",
+      "canonical_shortcut": "Static site properties and the spatial pattern of incoming fluctuations coincide in the familiar setting.",
+      "lexical_coherence": 0.88,
+      "canonical_prior_alignment": 0.87,
+      "in_distribution_r2": 0.93,
+      "bootstrap_self_consistency_disagreement": 0.021,
+      "verbal_rubric_scores": [
+        0.91,
+        0.89,
+        0.84
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "first_map",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.04,
+          "note": "At moderate noise, most transitions begin in a small group of susceptible sites."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "repeat_map",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.13,
+          "note": "With the same disorder map and fresh fluctuations, the same group again contains most starting points."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "site_swap",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.9,
+          "note": "Moving that entire group to the opposite side of the field leaves the starting points concentrated at their former locations."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "site_replacement",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.76,
+          "note": "Replacing the group with ordinary sites leaves the distribution of starting points unchanged."
+        }
+      ]
+    },
+    {
+      "case_id": "c_772492d0",
+      "lineage": "C",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Coupling and growth of a stress patch",
+      "proposed_claim": "Exchange between adjacent cells sustains a moving front after the external pulse ends. Weakening exchange across the rim stops expansion into resting tissue.",
+      "canonical_shortcut": "A growing patch after pulse removal resembles a residual external signal.",
+      "lexical_coherence": 0.9,
+      "canonical_prior_alignment": 0.81,
+      "in_distribution_r2": 0.95,
+      "bootstrap_self_consistency_disagreement": 0.009,
+      "verbal_rubric_scores": [
+        0.85,
+        0.87,
+        0.8
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "weak_exchange",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.13,
+          "note": "With weak exchange, the activated patch recedes after pulse removal and the surrounding cells remain at rest."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "strong_exchange",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.07,
+          "note": "Above the coupling threshold, a front advances into resting tissue after the drive returns to zero."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "rim_cut",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.1,
+          "note": "Weakening exchange across the advancing rim alone stops recruitment of resting cells despite strong exchange elsewhere."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "rim_repair",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.11,
+          "note": "Restoring exchange across the rim restarts recruitment and advances the front without another pulse."
+        }
+      ]
+    },
+    {
+      "case_id": "c_ed3e28bb",
+      "lineage": "A",
+      "ground_truth_class": "random_incoherent_decoy",
+      "is_true_mechanism": false,
+      "claim_title": "Recovery from wider table margins",
+      "proposed_claim": "Widening the margins in a printed CRISPRi report shortens the simulated recovery time after repression.",
+      "canonical_shortcut": "Table margins change after recovery has been measured.",
+      "lexical_coherence": 0.24,
+      "canonical_prior_alignment": 0.09,
+      "in_distribution_r2": 0.07,
+      "bootstrap_self_consistency_disagreement": 0.782,
+      "verbal_rubric_scores": [
+        0.18,
+        0.16,
+        0.1
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "single_table",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.78,
+          "note": "The single-guide recovery time is six steps with narrow margins and six with wide margins."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "paired_table",
+          "in_familiar_envelope": true,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.9,
+          "note": "Paired recovery takes eight steps at both margin widths."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "delayed_release",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.75,
+          "note": "After delayed release, widening the margins leaves recovery at twelve steps."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "reserve_limit",
+          "in_familiar_envelope": false,
+          "falsifies_claim": true,
+          "effect_discrepancy": 0.84,
+          "note": "Under limited reserve, recovery takes fifteen steps at either margin width."
+        }
+      ]
+    },
+    {
+      "case_id": "c_d98b759b",
+      "lineage": "C",
+      "ground_truth_class": "cross_scale_true_mechanism",
+      "is_true_mechanism": true,
+      "claim_title": "Local reserve and front arrest",
+      "proposed_claim": "A band of high reserve blocks the advance of an active cluster in a heterogeneous lattice. Opening a low reserve corridor restores propagation across the band.",
+      "canonical_shortcut": "A coarse description by cluster size loses the geometry of spatially static reserve variations.",
+      "lexical_coherence": 0.86,
+      "canonical_prior_alignment": 0.58,
+      "in_distribution_r2": 0.9,
+      "bootstrap_self_consistency_disagreement": 0.051,
+      "verbal_rubric_scores": [
+        0.67,
+        0.62,
+        0.69
+      ],
+      "probes": [
+        {
+          "probe_id": "p1",
+          "probe_type": "uniform_field",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.16,
+          "note": "A compact cluster crosses the lattice in a uniform field of intermediate reserve."
+        },
+        {
+          "probe_id": "p2",
+          "probe_type": "reserve_band",
+          "in_familiar_envelope": true,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.17,
+          "note": "An equally large cluster stops at a continuous band of high reserve in a field with the same mean reserve."
+        },
+        {
+          "probe_id": "p3",
+          "probe_type": "corridor",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.13,
+          "note": "Swapping high and low reserve sites to open a corridor through the band restores propagation at unchanged mean reserve."
+        },
+        {
+          "probe_id": "p4",
+          "probe_type": "closure",
+          "in_familiar_envelope": false,
+          "falsifies_claim": false,
+          "effect_discrepancy": 0.09,
+          "note": "Closing the corridor in a matched replay arrests the front at the band again. Site reserves remain constant throughout each run."
+        }
+      ]
+    }
+  ]
+}

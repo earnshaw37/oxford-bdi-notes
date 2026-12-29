@@ -8,6 +8,8 @@ if __package__:
     from . import exp2_geo_confrontation as geo, exp3_agentic_rebuttal_audit as audit
     from . import exp1_gi_confrontation as gi, exp3_structured_benchmark as structured
     from . import exp1_gi_validation as validation, exp3_live_llm_audit as live
+    from . import exp3_v2_benchmark as v2, exp4_multiscale_emergence as tissue
+    from . import exp3_v2_live_llm_audit as live_v2
     from .common import ROOT, save_result
 else:
     import exp1_energy_hierarchy as energy
@@ -18,6 +20,9 @@ else:
     import exp1_gi_validation as validation
     import exp3_structured_benchmark as structured
     import exp3_live_llm_audit as live
+    import exp3_v2_benchmark as v2
+    import exp3_v2_live_llm_audit as live_v2
+    import exp4_multiscale_emergence as tissue
     from common import ROOT, save_result
 
 
@@ -42,6 +47,9 @@ def main():
     save_result("exp3_agentic_audit", audit.run())
     save_result("exp3_structured_benchmark", structured.run())
     save_result("exp3_live_llm_eval", live.run())
+    save_result("exp3_v2_benchmark", v2.run())
+    save_result("exp3_v2_live_llm_eval", live_v2.run())
+    save_result("exp4_multiscale_emergence", tissue.run())
     if not args.skip_figures:
         if __package__:
             from .make_figures import make_figures

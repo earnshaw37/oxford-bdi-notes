@@ -1,0 +1,2937 @@
+{
+  "design": {
+    "basal_drive": 0.2,
+    "capacity": 0.71,
+    "decay_length": 1.6,
+    "demand": 0.77,
+    "dt": 0.2,
+    "dynamics": "Euler-Maruyama with no-flux boundaries. Independent additive Gaussian cell noise during the pulse only. High means x > 0. Interface score is mean edge stress plus largest four-connected high fraction times lattice width. Dimensionless synthetic tissue.",
+    "fold_drive": 0.384900179,
+    "follow_up": 320,
+    "gain": 4.0,
+    "high_root": 1.088033915,
+    "low_root": -0.878885066,
+    "midpoint": 0.78,
+    "pulse_duration": 8,
+    "reference_coupling": 0.36,
+    "seed": 2026,
+    "size": 20
+  },
+  "early_warning": {
+    "amplitude": 0.032,
+    "auc": {
+      "bulk": 0.776038121,
+      "interface": 0.902716752,
+      "single_cell": 0.504841717
+    },
+    "control_auc": {
+      "cluster_only": 0.802989046,
+      "edge_only": 0.882480352,
+      "marginal_high_fraction": 0.802710564,
+      "shuffled_interface": 0.765703323
+    },
+    "max_early_high_fraction": 0.02,
+    "method": "Higher stress predicts runaway. No fitted weights. Permute positions within each tissue for the shuffle control. Percentile interval for interface minus bulk AUC from 1000 paired tissue bootstrap draws.",
+    "paired_gap_interval_95": [
+      0.074527779,
+      0.174250917
+    ],
+    "runaway_count": 143,
+    "seed": 2028,
+    "sigma_micro": 0.15,
+    "time": 6,
+    "trials": 256
+  },
+  "effective_information": {
+    "actions": [
+      "niche_repair",
+      "interior_stress_reduction",
+      "resource_reserve_boost",
+      "no_intervention"
+    ],
+    "amplitude": 0.032,
+    "bits": {
+      "bulk": 1.184222307,
+      "interface": 1.462999471,
+      "single_cell": 0.02862527
+    },
+    "channels": {
+      "bulk": {
+        "bits": 1.184222307,
+        "counts": [
+          [
+            6,
+            73,
+            113,
+            0
+          ],
+          [
+            28,
+            85,
+            79,
+            0
+          ],
+          [
+            158,
+            34,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            192
+          ]
+        ],
+        "cuts": [
+          -0.875609267,
+          -0.867174539,
+          -0.850278702
+        ]
+      },
+      "interface": {
+        "bits": 1.462999471,
+        "counts": [
+          [
+            192,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            106,
+            85
+          ],
+          [
+            0,
+            190,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            84,
+            107
+          ]
+        ],
+        "cuts": [
+          -0.741671055,
+          -0.579525768,
+          -0.434270291
+        ]
+      },
+      "single_cell": {
+        "bits": 0.02862527,
+        "counts": [
+          [
+            15722,
+            19808,
+            22854,
+            18416
+          ],
+          [
+            24825,
+            20005,
+            15966,
+            16004
+          ],
+          [
+            23795,
+            20374,
+            17272,
+            15359
+          ],
+          [
+            12458,
+            16613,
+            20708,
+            27021
+          ]
+        ],
+        "cuts": [
+          -0.931841029,
+          -0.874616298,
+          -0.811640534
+        ]
+      }
+    },
+    "dose_sensitivity": [
+      {
+        "bits": {
+          "bulk": 1.194049479,
+          "interface": 1.128047298,
+          "single_cell": 0.009967094
+        },
+        "boost": 0.006885566,
+        "dose": 1,
+        "eight_bin_bits": {
+          "bulk": 1.286680395,
+          "interface": 1.184527331,
+          "single_cell": 0.016087831
+        },
+        "reduction": 0.003825314
+      },
+      {
+        "bits": {
+          "bulk": 1.184222307,
+          "interface": 1.462999471,
+          "single_cell": 0.02862527
+        },
+        "boost": 0.013771132,
+        "dose": 2,
+        "eight_bin_bits": {
+          "bulk": 1.243041924,
+          "interface": 1.468450794,
+          "single_cell": 0.036540452
+        },
+        "reduction": 0.007650629
+      },
+      {
+        "bits": {
+          "bulk": 1.694902158,
+          "interface": 1.508841696,
+          "single_cell": 0.062110389
+        },
+        "boost": 0.020656698,
+        "dose": 3,
+        "eight_bin_bits": {
+          "bulk": 1.750342307,
+          "interface": 1.510327191,
+          "single_cell": 0.072523285
+        },
+        "reduction": 0.011475943
+      },
+      {
+        "bits": {
+          "bulk": 1.831354967,
+          "interface": 1.514221665,
+          "single_cell": 0.105859273
+        },
+        "boost": 0.027542264,
+        "dose": 4,
+        "eight_bin_bits": {
+          "bulk": 1.864108889,
+          "interface": 1.519328851,
+          "single_cell": 0.120038756
+        },
+        "reduction": 0.015301258
+      }
+    ],
+    "method": "Uniform actions from pulse onset. Remove edge, reduce demand beyond the first two columns, raise capacity throughout, or leave unchanged. Dose is total drive removed by either distributed action relative to repair. Shared draws. Pooled quartiles per readout, with eight-bin sensitivity. Rows are actions, columns ordered output bins. Single-cell counts integrate over all sites. This compares observation channels under the same interventions, without claiming gain over the full field.",
+    "reference_dose": 2,
+    "seed": 2030,
+    "sigma_micro": 0.15,
+    "time": 6,
+    "trials_per_action": 192
+  },
+  "noise_nucleation": {
+    "curve": [
+      {
+        "far": 0.0,
+        "far_events": 0,
+        "far_interval_95": [
+          0.0,
+          0.029137996
+        ],
+        "far_mean_withdrawal_fraction": 0.0,
+        "near": 0.0,
+        "near_events": 0,
+        "near_interval_95": [
+          0.0,
+          0.029137996
+        ],
+        "near_mean_withdrawal_fraction": 0.0,
+        "sigma_micro": 0.0
+      },
+      {
+        "far": 0.0,
+        "far_events": 0,
+        "far_interval_95": [
+          0.0,
+          0.029137996
+        ],
+        "far_mean_withdrawal_fraction": 0.0,
+        "near": 0.0,
+        "near_events": 0,
+        "near_interval_95": [
+          0.0,
+          0.029137996
+        ],
+        "near_mean_withdrawal_fraction": 0.0,
+        "sigma_micro": 0.05
+      },
+      {
+        "far": 0.0,
+        "far_events": 0,
+        "far_interval_95": [
+          0.0,
+          0.029137996
+        ],
+        "far_mean_withdrawal_fraction": 0.0,
+        "near": 0.03125,
+        "near_events": 4,
+        "near_interval_95": [
+          0.012218068,
+          0.077598804
+        ],
+        "near_mean_withdrawal_fraction": 0.000820312,
+        "sigma_micro": 0.1
+      },
+      {
+        "far": 0.0,
+        "far_events": 0,
+        "far_interval_95": [
+          0.0,
+          0.029137996
+        ],
+        "far_mean_withdrawal_fraction": 0.0,
+        "near": 0.1796875,
+        "near_events": 23,
+        "near_interval_95": [
+          0.122823728,
+          0.2552178
+        ],
+        "near_mean_withdrawal_fraction": 0.003769531,
+        "sigma_micro": 0.125
+      },
+      {
+        "far": 0.0,
+        "far_events": 0,
+        "far_interval_95": [
+          0.0,
+          0.029137996
+        ],
+        "far_mean_withdrawal_fraction": 0.0,
+        "near": 0.46875,
+        "near_events": 60,
+        "near_interval_95": [
+          0.38447328,
+          0.554847844
+        ],
+        "near_mean_withdrawal_fraction": 0.00984375,
+        "sigma_micro": 0.15
+      },
+      {
+        "far": 0.0,
+        "far_events": 0,
+        "far_interval_95": [
+          0.0,
+          0.029137996
+        ],
+        "far_mean_withdrawal_fraction": 0.0,
+        "near": 0.7265625,
+        "near_events": 93,
+        "near_interval_95": [
+          0.643590706,
+          0.796331139
+        ],
+        "near_mean_withdrawal_fraction": 0.018515625,
+        "sigma_micro": 0.175
+      },
+      {
+        "far": 0.0,
+        "far_events": 0,
+        "far_interval_95": [
+          0.0,
+          0.029137996
+        ],
+        "far_mean_withdrawal_fraction": 0.0,
+        "near": 0.8828125,
+        "near_events": 113,
+        "near_interval_95": [
+          0.815632404,
+          0.927683818
+        ],
+        "near_mean_withdrawal_fraction": 0.028554687,
+        "sigma_micro": 0.2
+      },
+      {
+        "far": 0.0,
+        "far_events": 0,
+        "far_interval_95": [
+          0.0,
+          0.029137996
+        ],
+        "far_mean_withdrawal_fraction": 0.0,
+        "near": 0.953125,
+        "near_events": 122,
+        "near_interval_95": [
+          0.90150124,
+          0.978342451
+        ],
+        "near_mean_withdrawal_fraction": 0.039160156,
+        "sigma_micro": 0.225
+      },
+      {
+        "far": 0.0,
+        "far_events": 0,
+        "far_interval_95": [
+          0.0,
+          0.029137996
+        ],
+        "far_mean_withdrawal_fraction": 0.0,
+        "near": 0.984375,
+        "near_events": 126,
+        "near_interval_95": [
+          0.944817926,
+          0.99570464
+        ],
+        "near_mean_withdrawal_fraction": 0.04984375,
+        "sigma_micro": 0.25
+      }
+    ],
+    "far_amplitude": 0.008,
+    "half_probability_bracket": [
+      0.15,
+      0.175
+    ],
+    "method": "Common Gaussian draws across amplitudes and noise levels. The first sampled crossing of one half brackets a finite-trial threshold. Pointwise 95% Wilson intervals. Stop when all cells are within 0.001 of the same stable root after withdrawal.",
+    "near_amplitude": 0.032,
+    "seed": 2027,
+    "trials": 128
+  },
+  "phase_diagram": {
+    "controls": {
+      "amplitude": 0.048,
+      "isolated": {
+        "basal_drive": 0.2,
+        "coupling": 0.0,
+        "final_high_fraction": 0.05,
+        "withdrawal_high_fraction": 0.05
+      },
+      "reference": {
+        "basal_drive": 0.2,
+        "coupling": 0.36,
+        "final_high_fraction": 1.0,
+        "withdrawal_high_fraction": 0.1
+      },
+      "unconstrained": {
+        "basal_drive": -0.04,
+        "coupling": 0.36,
+        "final_high_fraction": 0.0,
+        "withdrawal_high_fraction": 0.0
+      }
+    },
+    "couplings": [
+      0.03,
+      0.06,
+      0.09,
+      0.12,
+      0.15,
+      0.18,
+      0.21,
+      0.24,
+      0.27,
+      0.3,
+      0.33,
+      0.36,
+      0.39
+    ],
+    "grid": [
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.72948255,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.685191137,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.62014682,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.496257439,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.06505191,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.923457483,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": -0.111366407,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.06505191,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.891554362,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.02521424,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.06505191,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.813309482,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.1700386,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.06505191,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.787980409,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.178730398,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.06505191,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.759749176,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.186784061,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.06505191,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.723687236,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.194948434,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.08776996,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.335252078,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.20351656,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.08776996,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.177367287,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.213099016,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.08776996,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.987961996,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.224400566,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.08776996,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.897331183,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.235204031,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.08776996,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.880026812,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.242885619,
+          "withdrawal_high_fraction": 0.1
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.732923706,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.691223331,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.632443118,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.529594457,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.256469634,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.042517976,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.021700079,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 0.744124612,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.042517976,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.80837834,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.151301722,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.042517976,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.768563214,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.16380555,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.042517976,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.723618076,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.173672427,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.08701262,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.307562737,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.184489206,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.08701262,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.14193823,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.197460925,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.08701262,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.974407097,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.213120362,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.08701262,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.901755022,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.226700939,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.08701262,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.883008245,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.235190647,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.08701262,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.871713715,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.242057373,
+          "withdrawal_high_fraction": 0.1
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.735970106,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.696390247,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.642411944,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.554125797,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.348749249,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.020797765,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.247087295,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 0.406431048,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.020797765,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.815380299,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.125093128,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.020797765,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.754824634,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.150128485,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.085823582,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.346722124,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.163321297,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.085823582,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.181612891,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.17905303,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.085823582,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.008629615,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.198500659,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.085823582,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.9175009,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.216370216,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.085823582,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.890401707,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.226884609,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.085823582,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.875301376,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.234223076,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.085823582,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.861432196,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.240959546,
+          "withdrawal_high_fraction": 0.1
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.738698821,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.700889761,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.650699111,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.572934615,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.410657165,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.000656665,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.532291837,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 0.13159763,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.000656665,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.845985121,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.070914417,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.084294124,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.451313256,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.136936532,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.084294124,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.285776847,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.155145082,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.084294124,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.096577653,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.177326498,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.084294124,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.95782005,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.201378286,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.084294124,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.907787199,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.217136171,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.084294124,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.88616394,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.225894515,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.084294124,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.868212498,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.232968315,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.08787288,
+          "final_high_fraction": 0.15,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.258392143,
+          "invasion_depth": 3,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.239715809,
+          "withdrawal_high_fraction": 0.1
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.7411673,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.704862841,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.657733616,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.587851793,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.454380805,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 0.985510962,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.877151652,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": -0.06005497,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 0.985510962,
+          "final_high_fraction": 0.05,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.936943649,
+          "invasion_depth": 1,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 0.947148336,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.082698037,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.467712598,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.122912077,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.082698037,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.266115659,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.148004388,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.082698037,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.067310116,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.176860853,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.082698037,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.957508867,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.202758394,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.082698037,
+          "final_high_fraction": 0.1,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.918822545,
+          "invasion_depth": 2,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.216404696,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.08775254,
+          "final_high_fraction": 0.15,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.311632845,
+          "invasion_depth": 3,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.224529066,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.08775254,
+          "final_high_fraction": 0.15,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.277820999,
+          "invasion_depth": 3,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.231583888,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.08775254,
+          "final_high_fraction": 0.15,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 1.241504809,
+          "invasion_depth": 3,
+          "passage_times": null,
+          "phase": "pinned",
+          "withdrawal_edge_x": 1.238409483,
+          "withdrawal_high_fraction": 0.1
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.743419246,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.708412411,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.663809949,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.600018051,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.486678651,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.189680849,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.071530758,
+          "hysteresis_retention": 18.093686432,
+          "invasion_depth": 20,
+          "passage_times": [
+            51.0,
+            190.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 0.733420448,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.071428571,
+          "hysteresis_retention": 13.568382032,
+          "invasion_depth": 20,
+          "passage_times": [
+            43.2,
+            183.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.105676289,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.071428571,
+          "hysteresis_retention": 11.440189978,
+          "invasion_depth": 20,
+          "passage_times": [
+            41.0,
+            181.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.140738587,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.071428571,
+          "hysteresis_retention": 9.604603428,
+          "invasion_depth": 20,
+          "passage_times": [
+            38.8,
+            178.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.175928895,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.071428571,
+          "hysteresis_retention": 8.748548882,
+          "invasion_depth": 20,
+          "passage_times": [
+            35.6,
+            175.6
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.202552199,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.071530758,
+          "hysteresis_retention": 8.404957043,
+          "invasion_depth": 20,
+          "passage_times": [
+            32.4,
+            172.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.215047544,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.071428571,
+          "hysteresis_retention": 8.142302996,
+          "invasion_depth": 20,
+          "passage_times": [
+            30.2,
+            170.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.223002202,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.071428571,
+          "hysteresis_retention": 7.875458537,
+          "invasion_depth": 20,
+          "passage_times": [
+            29.0,
+            169.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.230151419,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.071428571,
+          "hysteresis_retention": 7.584088186,
+          "invasion_depth": 20,
+          "passage_times": [
+            28.0,
+            168.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.237121033,
+          "withdrawal_high_fraction": 0.1
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.745488524,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.7116153,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.6691362,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.610174146,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.511459982,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.278985843,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.105263158,
+          "hysteresis_retention": 20.63920549,
+          "invasion_depth": 20,
+          "passage_times": [
+            35.6,
+            130.6
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 0.479913477,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.105263158,
+          "hysteresis_retention": 13.632306967,
+          "invasion_depth": 20,
+          "passage_times": [
+            29.6,
+            124.6
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.080078254,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.105263158,
+          "hysteresis_retention": 11.244521935,
+          "invasion_depth": 20,
+          "passage_times": [
+            27.4,
+            122.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.132431975,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.105263158,
+          "hysteresis_retention": 9.405131812,
+          "invasion_depth": 20,
+          "passage_times": [
+            25.4,
+            120.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.173834482,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.105263158,
+          "hysteresis_retention": 8.613247905,
+          "invasion_depth": 20,
+          "passage_times": [
+            23.2,
+            118.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.201308683,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.105263158,
+          "hysteresis_retention": 8.248199475,
+          "invasion_depth": 20,
+          "passage_times": [
+            21.2,
+            116.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.213387179,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.105263158,
+          "hysteresis_retention": 7.93847737,
+          "invasion_depth": 20,
+          "passage_times": [
+            20.0,
+            115.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.221401856,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.105485232,
+          "hysteresis_retention": 7.61682964,
+          "invasion_depth": 20,
+          "passage_times": [
+            19.2,
+            114.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.228733747,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.105263158,
+          "hysteresis_retention": 7.270814984,
+          "invasion_depth": 20,
+          "passage_times": [
+            18.4,
+            113.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.235920661,
+          "withdrawal_high_fraction": 0.15
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.747401821,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.714530021,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.673863229,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.618818681,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.531089601,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.34261749,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.131233596,
+          "hysteresis_retention": 23.690628356,
+          "invasion_depth": 20,
+          "passage_times": [
+            29.6,
+            105.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 0.250592081,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.131578947,
+          "hysteresis_retention": 13.909289992,
+          "invasion_depth": 20,
+          "passage_times": [
+            24.0,
+            100.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.034880475,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.131578947,
+          "hysteresis_retention": 11.176761967,
+          "invasion_depth": 20,
+          "passage_times": [
+            21.8,
+            97.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.12236419,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.131578947,
+          "hysteresis_retention": 9.288932105,
+          "invasion_depth": 20,
+          "passage_times": [
+            19.8,
+            95.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.170393513,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.131578947,
+          "hysteresis_retention": 8.4986679,
+          "invasion_depth": 20,
+          "passage_times": [
+            18.0,
+            94.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.199383224,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.131578947,
+          "hysteresis_retention": 8.095313327,
+          "invasion_depth": 20,
+          "passage_times": [
+            16.6,
+            92.6
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.211549942,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.131578947,
+          "hysteresis_retention": 7.735547317,
+          "invasion_depth": 20,
+          "passage_times": [
+            15.6,
+            91.6
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.219777882,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.131578947,
+          "hysteresis_retention": 7.363638962,
+          "invasion_depth": 20,
+          "passage_times": [
+            14.8,
+            90.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.227376884,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.131233596,
+          "hysteresis_retention": 6.980725653,
+          "invasion_depth": 20,
+          "passage_times": [
+            14.0,
+            90.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.234853509,
+          "withdrawal_high_fraction": 0.15
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.749180484,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.717201948,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.678102943,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.626297952,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.547059317,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.389605721,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.153846154,
+          "hysteresis_retention": 26.845771858,
+          "invasion_depth": 20,
+          "passage_times": [
+            27.2,
+            92.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 0.070333987,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.153846154,
+          "hysteresis_retention": 14.492724221,
+          "invasion_depth": 20,
+          "passage_times": [
+            21.0,
+            86.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 0.951553354,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.153374233,
+          "hysteresis_retention": 11.21294092,
+          "invasion_depth": 20,
+          "passage_times": [
+            18.4,
+            83.6
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.109788857,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.153374233,
+          "hysteresis_retention": 9.228624289,
+          "invasion_depth": 20,
+          "passage_times": [
+            16.6,
+            81.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.165546523,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.153374233,
+          "hysteresis_retention": 8.400406959,
+          "invasion_depth": 20,
+          "passage_times": [
+            15.0,
+            80.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.196943145,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.153846154,
+          "hysteresis_retention": 7.950614295,
+          "invasion_depth": 20,
+          "passage_times": [
+            13.8,
+            78.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.209590245,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.153374233,
+          "hysteresis_retention": 7.542295112,
+          "invasion_depth": 20,
+          "passage_times": [
+            12.8,
+            78.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.218158869,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.153846154,
+          "hysteresis_retention": 7.130586571,
+          "invasion_depth": 20,
+          "passage_times": [
+            12.2,
+            77.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.22610577,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.153374233,
+          "hysteresis_retention": 6.733365171,
+          "invasion_depth": 20,
+          "passage_times": [
+            11.4,
+            76.6
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.233929825,
+          "withdrawal_high_fraction": 0.15
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.750841829,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.719666848,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.681940075,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.632859198,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.560346435,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.425475459,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.063976112,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.173010381,
+          "hysteresis_retention": 15.502653263,
+          "invasion_depth": 20,
+          "passage_times": [
+            19.0,
+            76.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 0.81608252,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.173010381,
+          "hysteresis_retention": 11.340344854,
+          "invasion_depth": 20,
+          "passage_times": [
+            16.4,
+            74.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.093567801,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.173010381,
+          "hysteresis_retention": 9.212541866,
+          "invasion_depth": 20,
+          "passage_times": [
+            14.6,
+            72.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.159206774,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.173010381,
+          "hysteresis_retention": 8.318228308,
+          "invasion_depth": 20,
+          "passage_times": [
+            13.0,
+            70.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.194045725,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.173010381,
+          "hysteresis_retention": 7.818061264,
+          "invasion_depth": 20,
+          "passage_times": [
+            12.0,
+            69.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.20752888,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.173010381,
+          "hysteresis_retention": 7.365601176,
+          "invasion_depth": 20,
+          "passage_times": [
+            11.0,
+            68.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.216556356,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.173010381,
+          "hysteresis_retention": 6.926892775,
+          "invasion_depth": 20,
+          "passage_times": [
+            10.4,
+            68.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.224923271,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.173010381,
+          "hysteresis_retention": 6.534090192,
+          "invasion_depth": 20,
+          "passage_times": [
+            9.6,
+            67.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.233127313,
+          "withdrawal_high_fraction": 0.15
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.752400072,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.721953338,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.685439979,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.638683307,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.571613033,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.453674154,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.163243195,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.190839695,
+          "hysteresis_retention": 16.988887139,
+          "invasion_depth": 20,
+          "passage_times": [
+            18.0,
+            70.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 0.638801731,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.190839695,
+          "hysteresis_retention": 11.556622979,
+          "invasion_depth": 20,
+          "passage_times": [
+            15.0,
+            67.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.071550396,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.190839695,
+          "hysteresis_retention": 9.236456939,
+          "invasion_depth": 20,
+          "passage_times": [
+            13.2,
+            65.6
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.15121759,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.190114068,
+          "hysteresis_retention": 8.252980123,
+          "invasion_depth": 20,
+          "passage_times": [
+            11.6,
+            64.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.190681926,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.190839695,
+          "hysteresis_retention": 7.700499506,
+          "invasion_depth": 20,
+          "passage_times": [
+            10.6,
+            63.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.205366616,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.190839695,
+          "hysteresis_retention": 7.20950614,
+          "invasion_depth": 20,
+          "passage_times": [
+            9.8,
+            62.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.214967756,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.190839695,
+          "hysteresis_retention": 6.755306975,
+          "invasion_depth": 20,
+          "passage_times": [
+            9.0,
+            61.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.223814169,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.190839695,
+          "hysteresis_retention": 6.377318622,
+          "invasion_depth": 20,
+          "passage_times": [
+            8.4,
+            60.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.232404296,
+          "withdrawal_high_fraction": 0.15
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.753867019,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.724084619,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.688653907,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.643905531,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.581321164,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.476414598,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.237529099,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.20746888,
+          "hysteresis_retention": 18.872336986,
+          "invasion_depth": 20,
+          "passage_times": [
+            17.4,
+            65.6
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 0.450272745,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.20661157,
+          "hysteresis_retention": 11.871504256,
+          "invasion_depth": 20,
+          "passage_times": [
+            14.0,
+            62.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.039623827,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.20661157,
+          "hysteresis_retention": 9.299807453,
+          "invasion_depth": 20,
+          "passage_times": [
+            12.0,
+            60.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.141338967,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.20661157,
+          "hysteresis_retention": 8.205635945,
+          "invasion_depth": 20,
+          "passage_times": [
+            10.6,
+            59.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.186795773,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.20661157,
+          "hysteresis_retention": 7.599511897,
+          "invasion_depth": 20,
+          "passage_times": [
+            9.6,
+            58.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.203090264,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.20661157,
+          "hysteresis_retention": 7.075308613,
+          "invasion_depth": 20,
+          "passage_times": [
+            8.8,
+            57.2
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.213379939,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.20661157,
+          "hysteresis_retention": 6.613735086,
+          "invasion_depth": 20,
+          "passage_times": [
+            8.0,
+            56.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.222752335,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.20661157,
+          "hysteresis_retention": 6.253217884,
+          "invasion_depth": 20,
+          "passage_times": [
+            7.4,
+            55.8
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.231715495,
+          "withdrawal_high_fraction": 0.15
+        }
+      ],
+      [
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.755252575,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.726079733,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.69162266,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.648628988,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.589801897,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.495160168,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": -0.878885066,
+          "final_high_fraction": 0.0,
+          "front_velocity": 0.0,
+          "hysteresis_retention": 0.0,
+          "invasion_depth": 0,
+          "passage_times": null,
+          "phase": "recovery",
+          "withdrawal_edge_x": -0.294264536,
+          "withdrawal_high_fraction": 0.0
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.221238938,
+          "hysteresis_retention": 20.992689357,
+          "invasion_depth": 20,
+          "passage_times": [
+            17.2,
+            62.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 0.277378825,
+          "withdrawal_high_fraction": 0.05
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.221238938,
+          "hysteresis_retention": 12.310775371,
+          "invasion_depth": 20,
+          "passage_times": [
+            13.2,
+            58.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 0.990932444,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.222222222,
+          "hysteresis_retention": 9.404006244,
+          "invasion_depth": 20,
+          "passage_times": [
+            11.4,
+            56.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.129226719,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.221238938,
+          "hysteresis_retention": 8.177063226,
+          "invasion_depth": 20,
+          "passage_times": [
+            9.8,
+            55.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.182291353,
+          "withdrawal_high_fraction": 0.1
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.221238938,
+          "hysteresis_retention": 7.515608767,
+          "invasion_depth": 20,
+          "passage_times": [
+            8.8,
+            54.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.200675988,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.222222222,
+          "hysteresis_retention": 6.962306284,
+          "invasion_depth": 20,
+          "passage_times": [
+            8.0,
+            53.0
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.211773041,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.221238938,
+          "hysteresis_retention": 6.497717817,
+          "invasion_depth": 20,
+          "passage_times": [
+            7.2,
+            52.4
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.221708007,
+          "withdrawal_high_fraction": 0.15
+        },
+        {
+          "final_edge_x": 1.088033915,
+          "final_high_fraction": 1.0,
+          "front_velocity": 0.222222222,
+          "hysteresis_retention": 6.152484658,
+          "invasion_depth": 20,
+          "passage_times": [
+            6.6,
+            51.6
+          ],
+          "phase": "runaway",
+          "withdrawal_edge_x": 1.231022951,
+          "withdrawal_high_fraction": 0.15
+        }
+      ]
+    ],
+    "half_step_depth_changes": 0,
+    "loads": [
+      0.018,
+      0.021,
+      0.024,
+      0.027,
+      0.03,
+      0.033,
+      0.036,
+      0.039,
+      0.042,
+      0.045,
+      0.048,
+      0.051,
+      0.054,
+      0.057,
+      0.06
+    ],
+    "max_late_change": 3.10862447e-15,
+    "method": "Rows increase in coupling and columns in pulse amplitude. Depth counts contiguous high columns. Velocity uses first passage of columns 5 and 15 after withdrawal, zero without traversal. Retention is residual mean elevation above the initial state divided by elevation at withdrawal. Values above one indicate amplification. Compare the last 40 time units.",
+    "phase_counts": {
+      "pinned": 51,
+      "recovery": 76,
+      "runaway": 68
+    },
+    "pinned_check": {
+      "amplitude": 0.048,
+      "coupling": 0.12,
+      "final_fractions": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "furthest_high_column": 2,
+      "mean_profile": [
+        1.084294124,
+        1.00515828,
+        -0.654006548,
+        -0.860905696,
+        -0.877488006,
+        -0.878776748,
+        -0.878876669,
+        -0.878884415,
+        -0.878885016,
+        -0.878885062,
+        -0.878885066,
+        -0.878885066,
+        -0.878885066,
+        -0.878885066,
+        -0.878885066,
+        -0.878885066,
+        -0.878885066,
+        -0.878885066,
+        -0.878885066,
+        -0.878885066
+      ],
+      "seed": 2026,
+      "sigma_micro": 0.04,
+      "trials": 32
+    }
+  },
+  "quenched_disorder": {
+    "amplitude": 0.05,
+    "background_capacity": 0.71,
+    "blocked_final_fraction": 0.3,
+    "boost_effects": [
+      -0.2,
+      -0.9
+    ],
+    "boosted_fractions": [
+      0.1,
+      0.1
+    ],
+    "identical_restart_fractions": [
+      0.3,
+      1.0
+    ],
+    "initial_high_fraction": 0.1,
+    "max_late_change": 0.0,
+    "method": "Order is spanning band, then bypassable patch. Fixed throughout the pulse and follow-up. After withdrawal, compare ordinary capacity with a sustained uniform boost. In a separate restart, give both geometries the identical withdrawal field from the spanning band.",
+    "open_final_fraction": 1.0,
+    "patch_capacity": 0.77,
+    "patch_cells": 40,
+    "sustained_boost": 0.05,
+    "withdrawal_cluster_fractions": [
+      0.1,
+      0.1
+    ],
+    "withdrawal_high_fractions": [
+      0.1,
+      0.1
+    ],
+    "withdrawal_means": [
+      -0.641687992,
+      -0.641226892
+    ]
+  }
+}

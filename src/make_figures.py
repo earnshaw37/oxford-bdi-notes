@@ -1,5 +1,6 @@
-"""Render the four public figures from saved JSON, without running experiments."""
+"""Render the public figures from saved JSON, without running experiments."""
 
+from io import BytesIO
 import json
 from pathlib import Path
 
@@ -8,9 +9,10 @@ import matplotlib
 matplotlib.use("Agg")
 
 from matplotlib.backends.backend_agg import FigureCanvasAgg
-from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+from matplotlib.colors import LinearSegmentedColormap, ListedColormap, TwoSlopeNorm
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 import numpy as np
 from PIL.PngImagePlugin import PngInfo
 from scipy.special import ndtr, ndtri
@@ -41,7 +43,7 @@ def rule(panel, y, left=.035, right=.965):
 
 
 def panels(left, right):
-    """Use the same physical margins, type and row spacing in all four plates."""
+    """Use the same physical margins, type and row spacing in all plates."""
     fig = Figure(figsize=(14, 7), dpi=200)
     FigureCanvasAgg(fig)
     a, b = fig.subfigures(1, 2, wspace=0)
@@ -67,13 +69,13 @@ def row(panel, y, name, xs, values, *, header=False, left=.035, colors=None, siz
         label(panel, x, y, value, align="center", color=color, size=size, bold=header)
 
 
-def matrix(panel, rect, values, names, columns, *, rates=False):
+def matrix(panel, rect, values, names, columns, *, rates=False, previous=None):
     """Shade negative R² and false positives orange. Cap negative R² shading at −1."""
     ax = panel.add_axes(rect)
     cmap = LinearSegmentedColormap.from_list("score", ["#F2BE93", "#F6F8FA", "#80BEDD"])
     shades = np.array(values)
     if rates:
-        shades[:, :2] *= -1
+        shades[:, 0] *= -1  # Coherent FPR is the only false-positive column.
     ax.imshow(shades, cmap=cmap, norm=TwoSlopeNorm(0, -1, 1), aspect="auto",
               interpolation="nearest")
     ax.set_xticks(range(len(columns)), columns, fontweight="bold", fontsize=9.5 if rates else 10)
@@ -85,11 +87,13 @@ def matrix(panel, rect, values, names, columns, *, rates=False):
         if i:
             ax.axhline(i - .5, color="white", lw=4 if i == 2 and not rates else 1)
         for j, value in enumerate(line):
-            if rates:
+            if previous is not None:
+                text = f"{previous[i][j]:.0%} → {value:.0%}"
+            elif rates:
                 text = f"{value:.0%}" if value in (0, 1) else f"{value:.1%}"
             else:
                 text = number(value, signed=True)
-            ax.text(j, i, text, ha="center", va="center", fontsize=11,
+            ax.text(j, i, text, ha="center", va="center", fontsize=10 if previous is not None else 11,
                     weight="bold" if rates or i == 2 else "normal")
     for j in range(1, len(columns)):
         ax.axvline(j - .5, color="white", lw=4 if j == 2 and not rates else 1)
@@ -386,7 +390,7 @@ def debate_panel(panel, debate):
     ax.grid(axis="y")
 
 
-def benchmark_panel(panel, data, live):
+def benchmark_panel(panel, data, live, live_v2):
     auditors = {
         "coherence_single_agent": "Single-agent coherence",
         "symmetric_verbal_consensus": "Verbal consensus",
@@ -401,18 +405,30 @@ def benchmark_panel(panel, data, live):
         "familiar_obs_only": "Familiar observations",
         "counterfactual_obs_only": "Counterfactual observations",
     }
-    metrics = ["random_decoy_fpr", "coherent_misattribution_fpr", "true_mechanism_tpr", "accuracy"]
-    columns = ["Random FPR", "Coherent FPR", "True TPR", "Accuracy"]
-    label(panel, .035, .806, "Local deterministic proxies", bold=True, size=10)
-    values = [[data["auditors"][k][m] for m in metrics] for k in auditors]
-    matrix(panel, [.345, .555, .62, .228], values, list(auditors.values()), columns, rates=True)
-    rule(panel, .535)
-    label(panel, .035, .5, "Live DeepSeek protocols", bold=True, size=10)
-    values = [[live["protocols"][k]["metrics"][m] for m in metrics] for k in protocols]
-    matrix(panel, [.345, .325, .62, .152], values, list(protocols.values()), columns, rates=True)
+    metrics = ["coherent_misattribution_fpr", "true_mechanism_tpr", "accuracy"]
+    columns = ["Coherent FPR", "True TPR", "Accuracy"]
+
+    def rates(record):
+        if record["random_decoy_fpr"] != 0:
+            raise ValueError("The shared footnote requires zero random decoy FPR in every row.")
+        return [record[m] for m in metrics]
+
+    label(panel, .035, .810, f"Local deterministic proxies (v{data['benchmark_version']})",
+          bold=True, size=9.5)
+    values = [rates(data["auditors"][k]) for k in auditors]
+    matrix(panel, [.455, .577, .510, .210], values, list(auditors.values()), columns, rates=True)
+    rule(panel, .56)
+    versions = f"v{live['benchmark_version']} → v{live_v2['benchmark_version']}"
+    label(panel, .035, .527, f"Live DeepSeek protocols ({versions})", bold=True, size=9.5)
+    v1, v2 = [[rates(run["protocols"][k]["metrics"]) for k in protocols]
+              for run in (live, live_v2)]
+    matrix(panel, [.455, .352, .510, .152], v2, list(protocols.values()), columns,
+           rates=True, previous=v1)
+    label(panel, .035, .327, "Random decoy FPR was 0% across all protocols in both versions. "
+          f"Lower table colors show v{live_v2['benchmark_version']}.", size=9.5, color=MUTED)
     rule(panel, .303)
     curve = data["probe_sensitivity"]["curve"]
-    for x, metric, title in zip((.095, .58), metrics[1:3], ("Coherent FPR", "True mechanism TPR")):
+    for x, metric, title in zip((.095, .58), metrics[:2], ("Coherent FPR", "True mechanism TPR")):
         ax = panel.add_axes([x, .134, .365, .108])
         for budget, color, marker in [(2, BLUE, "o"), (3, ORANGE, "s"), (4, TEAL, "^")]:
             rows = [r for r in curve if r["probes_per_case"] == budget]
@@ -425,15 +441,102 @@ def benchmark_panel(panel, data, live):
     panel.legend(*ax.get_legend_handles_labels(), ncol=3, loc="center", bbox_to_anchor=(.51, .034))
 
 
-def rebuttal_and_audit(audit, benchmark, live):
+def rebuttal_and_audit(audit, benchmark, live, live_v2):
     debate = audit["debate"]
     rounds = debate["adversarial_skepticism"]["T"]
     fig, a, b = panels(
         ("Gaussian debate and the ROC curve", f"{rounds} rounds   ·   Verbal skepticism and independent counterfactual evidence"),
-        ("Frozen structured audit", f"{benchmark['n_cases']} authored cases   ·   "
+        ("Frozen structured audit", f"{benchmark['n_cases']} authored cases per version   ·   "
          f"{benchmark['class_counts']['cross_scale_true_mechanism']} per class   ·   Blinding was self-reported"))
     debate_panel(a, debate)
-    benchmark_panel(b, benchmark, live)
+    benchmark_panel(b, benchmark, live, live_v2)
+    return fig
+
+
+def propagation_panel(panel, phase, noise):
+    colors = {"recovery": "#ACD8E8", "pinned": "#3D5874", "runaway": "#E78441"}
+    codes = {key: i for i, key in enumerate(colors)}
+    values = [[codes[cell["phase"]] for cell in line] for line in phase["grid"]]
+    ax = panel.add_axes([.137, .548, .52, .271])
+    # Cell centres are the sampled pulse and coupling values, in increasing order.
+    ax.pcolormesh(phase["loads"], phase["couplings"], values, shading="nearest",
+                  cmap=ListedColormap(list(colors.values())), vmin=-.5, vmax=2.5,
+                  edgecolors="white", linewidth=.45)
+    for axis, samples, count in [(ax.xaxis, phase["loads"], 8), (ax.yaxis, phase["couplings"], 5)]:
+        indices = np.linspace(0, len(samples) - 1, min(count, len(samples))).round().astype(int)
+        axis.set_ticks([samples[i] for i in indices])
+    ax.tick_params(axis="x", pad=7)
+    ax.spines[:].set_visible(False)
+    ax.set(xlabel="Edge pulse", ylabel="Coupling")
+    handles = [Patch(facecolor=color, label=name.title()) for name, color in colors.items()]
+    ax.legend(handles=handles, loc="center left", bbox_to_anchor=(1.04, .5),
+              labelspacing=1, handlelength=1.6, handleheight=1.2)
+    rule(panel, .445)
+    label(panel, .035, .396, "Noise-induced nucleation", size=12.5, bold=True)
+    label(panel, .965, .396, f"{noise['trials']:,} trials per condition", align="right", color=MUTED)
+    ax = panel.add_axes([.137, .1, .52, .237])
+    curve = noise["curve"]
+    sigmas = [r["sigma_micro"] for r in curve]
+    for key, color in (("near", BLUE), ("far", ORANGE)):
+        bounds = np.array([r[key + "_interval_95"] for r in curve])
+        ax.fill_between(sigmas, *bounds.T, color=color, alpha=.13, linewidth=0)
+    ax.plot(sigmas, [r["near"] for r in curve], "-o", color=BLUE, label="Near threshold",
+            ms=8, mfc="white", mew=1.8)
+    ax.plot(sigmas, [r["far"] for r in curve], "--D", color=ORANGE, label="Far below threshold", ms=4.5)
+    ax.set(xlabel="Microscopic noise, σ", ylabel="Runaway probability",
+           ylim=(-.065, 1.065), yticks=[0, .25, .5, .75, 1])
+    ax.grid(axis="y")
+    ax.legend(loc="center left", bbox_to_anchor=(1.03, .5), labelspacing=1)
+    label(panel, .699, .121, "95% Wilson bands", size=10, color=MUTED)
+
+
+def scale_panel(panel, auc, bits, disorder):
+    scales = {"single_cell": "Single cell", "bulk": "Bulk mean", "interface": "Spatial interface"}
+    label(panel, .035, .795, "Readout", bold=True)
+    for i, name in enumerate(scales.values()):
+        label(panel, .035, .687 - .097*i, name)
+    for x, metric, title, color, limit in [
+            (.281, auc, "ROC AUC", BLUE, 1),
+            (.64, bits, "Effective information (bits)", TEAL, max(1, np.ceil(max(bits.values()))))]:
+        label(panel, x + .146, .795, title, bold=True, align="center", color=color)
+        ax = panel.add_axes([x, .4445, .196, .291])
+        ax.set(xlim=(0, limit), xticks=[0, limit/2, limit], ylim=(2.5, -.5), yticks=[])
+        ax.grid(axis="x")
+        if metric is auc:
+            ax.axvline(.5, color=MUTED, ls="--", lw=1.2, zorder=3)
+        values = [metric[k] for k in scales]
+        ax.barh(range(3), values, height=.38, color=color)
+        for i, value in enumerate(values):
+            label(panel, x + .265, .687 - .097*i, number(value), align="center")
+    rule(panel, .736)
+    rule(panel, .366)
+
+    label(panel, .035, .313, "Quenched disorder and front propagation", size=12.5, bold=True)
+    cols = [.726, .9]
+    row(panel, .251, "High-stress fraction", cols, ["○  Initial", "◆  Final"],
+        header=True, colors=[BLUE, ORANGE])
+    ax = panel.add_axes([.25, .094, .37, .128])
+    ax.set(xlim=(-.06, 1.06), xticks=[0, .25, .5, .75, 1], yticks=[], ylim=(1.5, -.5))
+    ax.spines["left"].set_visible(False)
+    ax.grid(axis="x")
+    initial = disorder["initial_high_fraction"]
+    for i, (key, name) in enumerate([("blocked", "Blocked front"), ("open", "Open path")]):
+        final = disorder[f"{key}_final_fraction"]
+        ax.plot([initial, final], [i, i], color="#9BB0BF", lw=3)
+        ax.plot(initial, i, "o", ms=11, color=BLUE, mfc="white", mew=2)
+        ax.plot(final, i, "D", ms=6, color=ORANGE)
+        row(panel, .19 - .064*i, name, cols, [number(initial), number(final)], colors=[BLUE, ORANGE])
+    label(panel, .035, .032, "Same pulse and initial high fraction. Only the layout of reserve patches changes.",
+          size=10.5, color=MUTED)
+
+
+def multiscale_emergence(data):
+    fig, a, b = panels(
+        ("Stress propagation on a lattice", "Synthetic phase diagram   ·   Outcome after an edge pulse"),
+        ("Coarse-graining and its limits", "Early warning of runaway   ·   The dashed line marks chance (AUC = 0.5)"))
+    propagation_panel(a, data["phase_diagram"], data["noise_nucleation"])
+    scale_panel(b, data["early_warning"]["auc"], data["effective_information"]["bits"],
+                data["quenched_disorder"])
     return fig
 
 
@@ -443,8 +546,11 @@ FIGURES = {
     "fig2_niche_and_deconvolution.png": (niche_and_deconvolution, "exp2_niche_toy"),
     "fig3_geo_spatial_stratification.png": (geo_spatial, "exp2_geo_confrontation"),
     "fig4_rebuttal_roc_and_audit.png": (rebuttal_and_audit, "exp3_agentic_audit",
-                                         "exp3_structured_benchmark", "exp3_live_llm_eval"),
+                                         "exp3_structured_benchmark", "exp3_live_llm_eval",
+                                         "exp3_v2_live_llm_eval"),
+    "fig5_multiscale_emergence.png": (multiscale_emergence, "exp4_multiscale_emergence"),
 }
+FROZEN_FIGURES = FIGURES.keys() - {"fig4_rebuttal_roc_and_audit.png"}
 
 
 def make_figures(results_dir=ROOT / "results", output_dir=ROOT / "figures"):
@@ -458,8 +564,18 @@ def make_figures(results_dir=ROOT / "results", output_dir=ROOT / "figures"):
                     for key in inputs]
             fig = draw(*data)
             # Without pnginfo, Matplotlib adds a Software tag even for metadata={}.
-            fig.savefig(output_dir / name, dpi=200, metadata={}, pil_kwargs={"pnginfo": PngInfo()})
+            buffer = BytesIO()
+            fig.savefig(buffer, format="png", dpi=200, metadata={}, pil_kwargs={"pnginfo": PngInfo()})
             fig.clear()
+            path = output_dir / name
+            png = buffer.getvalue()
+            previous = path.read_bytes() if path.exists() else None
+            if previous != png:
+                if (name in FROZEN_FIGURES and previous is not None
+                        and path.resolve() == (ROOT / "figures" / name).resolve()):
+                    raise RuntimeError(f"Refusing to overwrite frozen {name}. "
+                                       "Use a separate output_dir to inspect the new rendering.")
+                path.write_bytes(png)
             print(name)
 
 
