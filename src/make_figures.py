@@ -68,28 +68,31 @@ def row(panel, y, name, xs, values, *, header=False, left=.035, colors=None, siz
 
 
 def matrix(panel, rect, values, names, columns, *, rates=False):
-    """Print the numbers as well as their colors. Cap negative R² shading at −1."""
+    """Shade negative R² and false positives orange. Cap negative R² shading at −1."""
     ax = panel.add_axes(rect)
     cmap = LinearSegmentedColormap.from_list("score", ["#F2BE93", "#F6F8FA", "#80BEDD"])
-    ax.imshow(values, cmap=cmap, norm=TwoSlopeNorm(0, -1, 1), aspect="auto",
+    shades = np.array(values)
+    if rates:
+        shades[:, :2] *= -1
+    ax.imshow(shades, cmap=cmap, norm=TwoSlopeNorm(0, -1, 1), aspect="auto",
               interpolation="nearest")
-    ax.set_xticks(range(len(columns)), columns, fontweight="bold")
+    ax.set_xticks(range(len(columns)), columns, fontweight="bold", fontsize=9.5 if rates else 10)
     ax.xaxis.tick_top()
-    ax.set_yticks(range(len(names)), names, fontsize=11)
+    ax.set_yticks(range(len(names)), names, fontsize=10.5 if rates else 11)
     ax.tick_params(pad=7)
     ax.spines[:].set_visible(False)
     for i, line in enumerate(values):
         if i:
-            ax.axhline(i - .5, color="white", lw=3 if i == 4 and not rates else 1)
+            ax.axhline(i - .5, color="white", lw=4 if i == 2 and not rates else 1)
         for j, value in enumerate(line):
             if rates:
                 text = f"{value:.0%}" if value in (0, 1) else f"{value:.1%}"
             else:
-                text = number(value)
+                text = number(value, signed=True)
             ax.text(j, i, text, ha="center", va="center", fontsize=11,
-                    weight="bold" if rates or i in (2, 3) else "normal")
+                    weight="bold" if rates or i == 2 else "normal")
     for j in range(1, len(columns)):
-        ax.axvline(j - .5, color="white", lw=4 if j == 3 else 1)
+        ax.axvline(j - .5, color="white", lw=4 if j == 2 and not rates else 1)
 
 
 def energy_panel(panel, data):
@@ -129,44 +132,63 @@ def energy_panel(panel, data):
           size=10.5, color=MUTED)
 
 
-def gi_panel(panel, lines):
-    hosts = ["K562", "Jurkat"]
-    scores = [lines[h]["prediction"]["gene_disjoint"] for h in hosts]
-    rows = [s[k] for s in scores for k in ("all", "top_5pct", "top_1pct")]
-    keys = ["additive", "linear", "quadratic", "mlp"]
-    values = [[r["models"][k]["r2"] for r in rows] for k in keys]
-    values += [[r[k] for r in rows] for k in ("mean_reliability_r2", "replicate_r2")]
-    for x, host in zip((.444, .791), hosts):
-        label(panel, x, .809, host, align="center", bold=True, size=12.5)
-    matrix(panel, [.27, .415, .695, .322], values,
-           ["Additive", "Linear", "Quadratic", "MLP", "Mean reliability", "Single replicate"],
-           ["All", "Top 5%", "Top 1%"] * 2)
-    label(panel, .035, .37, "Reliability assumes independent errors in the two-replicate mean.",
+def gi_panel(panel, lines, validation):
+    hosts = ("K562", "Jurkat")
+    halves = validation["cell_lines"]
+    values = [[], [], []]
+    label(panel, .035, .811, "Top 1% by residual", bold=True, size=12)
+    label(panel, .035, .764, "Select → score", color=MUTED, bold=True, size=10.5)
+    for x, host in zip((.515, .815), hosts):
+        label(panel, x, .811, host, align="center", bold=True, size=12)
+        tails = lines[host]["prediction"]["pair_disjoint"]["replicate_selected_tails"]
+        for i, key in enumerate(("rep1_select_rep2_score", "rep2_select_rep1_score")):
+            tail = tails[key]["top_1pct"]
+            values[i].extend([tail["selecting_replicate"]["r2"], tail["mlp"]["r2"]])
+        tail = halves[host]["prediction"]["pair_disjoint"]["S1_to_S2"]["top_1pct"]
+        values[2].extend([tail["source_double"]["r2"], tail["mlp"]["r2"]])
+    matrix(panel, [.365, .584, .6, .156], values,
+           ["Shared guides  ·  R1 → R2", "Shared guides  ·  R2 → R1", "Disjoint guides  ·  S1 → S2"],
+           ["Source R²", "MLP R²"] * 2)
+    label(panel, .035, .546, "Source R² uses the observed double knockdown. MLP R² uses single knockdowns.",
           color=MUTED, size=10.5)
-    rule(panel, .329)
-    label(panel, .354, .282, "Top 1% · cross-replicate MLP R²", bold=True, align="center", size=12)
-    label(panel, .783, .282, "Directed sign-flip rescues", bold=True, align="center", size=12)
-    cols = [.255, .453, .696, .87]
-    thresholds = sorted(lines[hosts[0]]["rescue"]["thresholds"])
-    row(panel, .222, "Cell line", cols, ["R1 → R2", "R2 → R1", *(f"≥ +{t}" for t in thresholds)],
+    rule(panel, .51)
+
+    label(panel, .035, .466, "Directed rescues", bold=True, size=12)
+    label(panel, .435, .466, "Full screen", align="center", bold=True, size=11.5)
+    label(panel, .78, .466, "S1 → S2   ·   strict / testable", align="center", bold=True, size=11.5)
+    cols = [.355, .515, .695, .865]
+    thresholds = ("0.05", "0.10")
+    row(panel, .419, "Minimum gain", cols, [f"+{t}" for t in thresholds] * 2,
         header=True, size=10.5)
-    rule(panel, .194)
-    for y, host, score in zip((.153, .097), hosts, scores):
-        tails = score["replicate_selected_tails"]
-        rescue = lines[host]["rescue"]["thresholds"]
-        row(panel, y, host, cols,
-            [number(tails[k]["top_1pct"]["mlp"]["r2"], signed=True) for k in sorted(tails)] +
-            [rescue[t]["directed"] for t in thresholds])
-    label(panel, .035, .036, "R1 → R2 selects on the first replicate and scores on the second. Rescues require both.",
-          color=MUTED, size=10)
+    rule(panel, .391)
+    for y, host in zip((.356, .308), hosts):
+        full = lines[host]["rescue"]["thresholds"]
+        calls = [halves[host]["rescue"][t]["S1_to_S2"] for t in thresholds]
+        row(panel, y, host, cols, [full[t]["directed"] for t in thresholds] +
+            [f"{c['strict']:,}/{c['testable']:,}" for c in calls], colors=[INK, INK, ORANGE, ORANGE])
+    rule(panel, .272)
+
+    context = validation["host_context"]
+    readouts = ["sgRNA", "Triple", "Barcode"]
+    n = context["sgRNA"]["all_shared"]["n"]
+    label(panel, .035, .229, f"Interaction penetrance across readouts   ·   {n:,} matched pairs",
+          bold=True, size=12)
+    cols = [.365, .615, .865]
+    row(panel, .183, "Cell line", cols, readouts, header=True, size=10.5)
+    rule(panel, .157)
+    for y, host in zip((.125, .081), hosts):
+        counts = [context[r]["thresholds"]["0.10"]["strong_in_host"][host] for r in readouts]
+        row(panel, y, host, cols, [f"{k:,}  ({k/n:.2%})" for k in counts])
+    label(panel, .035, .036, "Both replicates must have same-sign quadratic residuals of magnitude ≥ 0.10.",
+          color=MUTED, size=10.5)
 
 
-def energy_and_gi(energy, gi):
+def energy_and_gi(energy, gi, validation):
     fig, a, b = panels(
         ("Resource limits and hidden history", "Synthetic cell   ·   Finite pool versus unconstrained supply (free)"),
-        ("Human CRISPRi pairs   ·   GSE116198", "Gene-disjoint R²   ·   Tails ranked by absolute quadratic residual"))
+        ("Human CRISPRi pairs   ·   GSE116198", "Pair-disjoint R²   ·   Tails ranked by absolute quadratic residual"))
     energy_panel(a, energy)
-    gi_panel(b, gi["cell_lines"])
+    gi_panel(b, gi["cell_lines"], validation)
     return fig
 
 
@@ -364,7 +386,7 @@ def debate_panel(panel, debate):
     ax.grid(axis="y")
 
 
-def benchmark_panel(panel, data):
+def benchmark_panel(panel, data, live):
     auditors = {
         "coherence_single_agent": "Single-agent coherence",
         "symmetric_verbal_consensus": "Verbal consensus",
@@ -373,50 +395,60 @@ def benchmark_panel(panel, data):
         "restricted_probe_auditor": "Familiar probes",
         "counterfactual_probe_auditor": "Counterfactual probes",
     }
-    metrics = ["random_decoy_fpr", "coherent_misattribution_fpr", "true_mechanism_tpr"]
+    protocols = {
+        "verbal_only": "Verbal only",
+        "verbal_rebuttal": "Verbal rebuttal",
+        "familiar_obs_only": "Familiar observations",
+        "counterfactual_obs_only": "Counterfactual observations",
+    }
+    metrics = ["random_decoy_fpr", "coherent_misattribution_fpr", "true_mechanism_tpr", "accuracy"]
+    columns = ["Random FPR", "Coherent FPR", "True TPR", "Accuracy"]
+    label(panel, .035, .806, "Local deterministic proxies", bold=True, size=10)
     values = [[data["auditors"][k][m] for m in metrics] for k in auditors]
-    matrix(panel, [.353, .504, .612, .266], values, list(auditors.values()),
-           ["Random FPR", "Coherent FPR", "True TPR"], rates=True)
-    auc = data["verbal_roc"]["auc_true_vs_coherent"]
-    label(panel, .035, .459, f"Verbal AUC = {auc:g}    ·    Every coherent misattribution outranks every true mechanism.",
-          size=10.5, color=MUTED)
-    rule(panel, .417)
+    matrix(panel, [.345, .555, .62, .228], values, list(auditors.values()), columns, rates=True)
+    rule(panel, .535)
+    label(panel, .035, .5, "Live DeepSeek protocols", bold=True, size=10)
+    values = [[live["protocols"][k]["metrics"][m] for m in metrics] for k in protocols]
+    matrix(panel, [.345, .325, .62, .152], values, list(protocols.values()), columns, rates=True)
+    rule(panel, .303)
     curve = data["probe_sensitivity"]["curve"]
-    for x, metric, title in zip((.095, .58), metrics[1:], ("Coherent FPR", "True mechanism TPR")):
-        ax = panel.add_axes([x, .167, .365, .175])
+    for x, metric, title in zip((.095, .58), metrics[1:3], ("Coherent FPR", "True mechanism TPR")):
+        ax = panel.add_axes([x, .134, .365, .108])
         for budget, color, marker in [(2, BLUE, "o"), (3, ORANGE, "s"), (4, TEAL, "^")]:
             rows = [r for r in curve if r["probes_per_case"] == budget]
             ax.plot([r["reliability"] for r in rows], [r[metric] for r in rows],
                     marker=marker, color=color, ms=5, label=f"{budget} probes")
-        ax.set(xlim=(.48, 1.02), ylim=(-.05, 1.05), yticks=[0, .5, 1], xlabel="Probe reliability",
-               xticks=[.5, .6, .7, .8, .9, 1])
-        ax.set_title(title, fontsize=11, weight="bold", pad=9)
+        ax.set(xlim=(.48, 1.02), ylim=(-.05, 1.05), yticks=[0, .5, 1],
+               xlabel="Simulated probe reliability", xticks=[.5, .6, .7, .8, .9, 1])
+        ax.set_title(title, fontsize=11, weight="bold", pad=8)
         ax.grid(axis="y")
     panel.legend(*ax.get_legend_handles_labels(), ncol=3, loc="center", bbox_to_anchor=(.51, .034))
 
 
-def rebuttal_and_audit(audit, benchmark):
+def rebuttal_and_audit(audit, benchmark, live):
     debate = audit["debate"]
     rounds = debate["adversarial_skepticism"]["T"]
     fig, a, b = panels(
         ("Gaussian debate and the ROC curve", f"{rounds} rounds   ·   Verbal skepticism and independent counterfactual evidence"),
-        ("Frozen structured audit", f"{benchmark['n_cases']} authored cases   ·   {benchmark['evaluation_mode']}"))
+        ("Frozen structured audit", f"{benchmark['n_cases']} authored cases   ·   "
+         f"{benchmark['class_counts']['cross_scale_true_mechanism']} per class   ·   Blinding was self-reported"))
     debate_panel(a, debate)
-    benchmark_panel(b, benchmark)
+    benchmark_panel(b, benchmark, live)
     return fig
 
 
 FIGURES = {
-    "fig1_energy_and_gi.png": (energy_and_gi, "exp1_energy_hierarchy", "exp1_gi_confrontation"),
+    "fig1_energy_and_gi.png": (energy_and_gi, "exp1_energy_hierarchy", "exp1_gi_confrontation",
+                               "exp1_gi_validation"),
     "fig2_niche_and_deconvolution.png": (niche_and_deconvolution, "exp2_niche_toy"),
     "fig3_geo_spatial_stratification.png": (geo_spatial, "exp2_geo_confrontation"),
     "fig4_rebuttal_roc_and_audit.png": (rebuttal_and_audit, "exp3_agentic_audit",
-                                         "exp3_structured_benchmark"),
+                                         "exp3_structured_benchmark", "exp3_live_llm_eval"),
 }
 
 
 def make_figures(results_dir=ROOT / "results", output_dir=ROOT / "figures"):
-    """Read only the six published summaries. Use fixed fonts and an empty PNG text header."""
+    """Read only published summaries. Use fixed fonts and an empty PNG text header."""
     output_dir.mkdir(exist_ok=True, parents=True)
     with matplotlib.rc_context():
         matplotlib.rcdefaults()

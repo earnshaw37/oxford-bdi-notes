@@ -2,6 +2,7 @@
 
 import getpass
 import gzip
+from hashlib import sha256
 from io import BytesIO
 import json
 import os
@@ -15,6 +16,7 @@ import struct
 import subprocess
 import sys
 import tarfile
+from urllib.parse import urlsplit
 
 import numpy as np
 from PIL import Image
@@ -25,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 from src import exp1_energy_hierarchy as cell, exp2_geo_confrontation as geo
 from src import exp2_niche_nonautonomous as niche, exp3_agentic_rebuttal_audit as audit
 from src import exp1_gi_confrontation as gi, exp3_structured_benchmark as structured, run_all
+from src import exp1_gi_validation as validation, exp3_live_llm_audit as live
 from src.common import render
 
 FIGURES = (
@@ -33,6 +36,19 @@ FIGURES = (
     "fig3_geo_spatial_stratification.png",
     "fig4_rebuttal_roc_and_audit.png",
 )
+NOTE_IMAGES = {
+    "01_energy_hierarchy_observability.md": FIGURES[:1],
+    "02_niche_nonautonomous_and_geo.md": FIGURES[1:3],
+    "03_agentic_rebuttal_and_digital_cell_audit.md": FIGURES[3:],
+    "04_falsification_ledger.md": (),
+    "05_anchor_architecture_audit.md": (),
+}
+ARCHIVES = {
+    "verbal_only": "4e42091521fc76d6408522b73926e33bb4b3e66c62d3dc4e6a0717e19fb29ef5",
+    "verbal_rebuttal": "65aa86f3bbbb8d13005170187d7438d5b87ea3ae66e4bfb6ea1dd0558cbf8071",
+    "familiar_obs_only": "92b0e2181b0bc88b3f44592b11363bce7e8ea67a72ca57f008729ccf56de879b",
+    "counterfactual_obs_only": "27fc212bcb3583fb8829baa4c4c5656c682b3b0f2330a9a7ac0b7a2e2484b531",
+}
 
 
 def saved(stem):
@@ -385,8 +401,9 @@ def test_cached_geo_matches_public_summary():
 def test_strict_json():
     paths = list((ROOT / "results").glob("*.json"))
     assert {p.stem for p in paths} == {
-        "exp1_energy_hierarchy", "exp1_gi_confrontation", "exp2_niche_toy",
+        "exp1_energy_hierarchy", "exp1_gi_confrontation", "exp1_gi_validation", "exp2_niche_toy",
         "exp2_geo_confrontation", "exp3_agentic_audit", "exp3_structured_benchmark",
+        "exp3_live_llm_eval",
     }
     for path in paths:
         raw = path.read_text(encoding="utf-8")
@@ -402,17 +419,27 @@ def test_public_numbers_and_local_links():
                 for n, percent in re.findall(pattern, text.replace("−", "-"))}
 
     results = {p.name: p.read_text(encoding="utf-8") for p in (ROOT / "results").glob("*.json")}
-    note_images = {"01": FIGURES[:1], "02": FIGURES[1:3], "03": FIGURES[3:], "04": ()}
-    for doc in [ROOT / "README.md", *(ROOT / "notes").glob("*.md")]:
+    notes = sorted((ROOT / "notes").glob("*.md"))
+    assert [doc.name for doc in notes] == list(NOTE_IMAGES)
+    for doc in [ROOT / "README.md", *notes]:
         raw = doc.read_text(encoding="utf-8")
-        for link in re.findall(r"\]\(([^)]+)\)", raw):
-            if not link.startswith("https://"):
-                assert (doc.parent / link).exists(), (doc.name, link)
-        images = re.findall(r"!\[[^]]*\]\(([^)]+\.png)\)", raw)
-        expected = FIGURES if doc.name == "README.md" else note_images[doc.name[:2]]
+        for link in re.findall(r"\]\(([^)]*)\)", raw):
+            assert link and not re.search(r"\s", link), (doc.name, link)
+            url = urlsplit(link)
+            if url.scheme or url.netloc:
+                # Check HTTPS syntax offline, independent of publisher availability.
+                assert url.scheme == "https" and url.hostname and url.username is None, link
+            else:
+                target = (doc.parent / url.path).resolve()
+                assert not Path(url.path).is_absolute() and target.is_relative_to(ROOT), link
+                assert target.exists(), (doc.name, link)
+        images = re.findall(r"!\[[^]]*\]\(([^)]*)\)", raw)
+        expected = FIGURES if doc.name == "README.md" else NOTE_IMAGES[doc.name]
         assert [(doc.parent / link).resolve() for link in images] == [
             ROOT / "figures" / name for name in expected]
-        body = re.sub(r"\[DOI [^\]]+\]|https?://[^)]+|MITNC-1\.0", "", raw)
+        if doc.name == "05_anchor_architecture_audit.md":
+            continue  # The cited papers supply the numerical evidence for this note.
+        body = re.sub(r"\[DOI [^\]]+\]|https?://[^)]+|MITNC-1\.[01]\b", "", raw)
         experiment = re.match(r"0([123])_", doc.name)
         prefix = "exp" + experiment[1] if experiment else "exp"
         evidence = " ".join(data for name, data in results.items() if name.startswith(prefix))
@@ -458,7 +485,7 @@ def check_public_png(raw):
 
 
 def test_public_figures_regenerate_from_json_alone(tmp_path):
-    # A fresh interpreter can see only the plotting script and six saved inputs here.
+    # A fresh interpreter can see only the plotting script and saved inputs here.
     scripts = tmp_path / "src"
     scripts.mkdir()
     script = shutil.copy(ROOT / "src" / "make_figures.py", scripts)
@@ -488,8 +515,11 @@ def test_public_tree_is_portable():
     assert ROOT / "benchmarks" / "exp3_audit_cases.json" in paths
     assert set((ROOT / "benchmarks").rglob("*.json")) <= paths
     assert {ROOT / "figures" / name for name in FIGURES} <= paths
-    assert len([p for p in paths if p.parent == ROOT / "notes" and p.suffix == ".md"]) == 4
-    assert not any(p.stem.casefold() == "license" for p in paths)
+    assert {p.name for p in paths if p.parent == ROOT / "notes" and p.suffix == ".md"} == set(NOTE_IMAGES)
+    archives = ROOT / "results" / "external_runs"
+    assert {p for p in paths if p.parent == archives and p.suffix == ".jsonl"} == {
+        archives / f"deepseek_{name}.jsonl" for name in ARCHIVES}
+    assert ROOT / "LICENSE" in paths
     names = [re.compile(rf"(?<![a-zA-Z0-9]){re.escape(name)}(?![a-zA-Z0-9])")
              for name in private_names()]
     absolute = re.compile(r'(?<![\w.:/])/(?:[\w.-]+)/|(?<!\w)[A-Za-z]:[\\/]|(?<!\w)[~]/')
@@ -671,6 +701,138 @@ def test_gi_tail_prediction_and_matched_outcomes():
                     assert (direction * np.array(example[field][:2]) >= .05).all()
 
 
+def test_validation_disjoint_controls_missing_guides_and_orientations():
+    ids = ["A_z", "B_y", "A_x", "B_x", "A_y", "negative_b", "negative_a", "B_w", "C_x"]
+    # The mixed singles, mixed double and incomplete B_w cannot enter either screen.
+    records = [(5, 5, 10), (6, 6, 20), (5, 6, 999), (6, 2, 18), (3, 6, 16),
+               (0, 5, 8), (5, 4, 6), (1, 5, 9), (2, 5, 999), (7, 6, 3), (8, 6, 17),
+               (2, 3, 17), (3, 2, 19), (1, 0, 7), (4, 1, 5), (1, 2, 999)]
+    left, right, values = zip(*records)
+    data = np.tile(np.asarray(values, dtype=float), (3, 1))
+    data[2, 9] = np.nan
+    screens, coverage, half, _ = validation.GuideRows(ids, left, right).guide_screens(data)
+    first, second = [{g for g, h in zip(ids, half) if h == k} for k in (1, 2)]
+    assert first == {"A_x", "B_x", "negative_a"}
+    assert second == {"A_y", "A_z", "B_y", "negative_b"}
+    assert not first & second and coverage["shared_guide_ids"] == 0
+    assert coverage["genes_by_complete_guide_count"] == {1: 1, 2: 1, 3: 1}
+    swapped = validation.GuideRows(ids, right, left).guide_screens(data)[0]
+    for name, singles, double in (("S1", [-2, -4], -2), ("S2", [-3, -1], -4)):
+        screen = screens[name]
+        np.testing.assert_array_equal(screen.single[:2, 0], singles)
+        np.testing.assert_array_equal(screen.double, [[double] * 3])
+        np.testing.assert_array_equal(screen.single, swapped[name].single)
+        np.testing.assert_array_equal(screen.double, swapped[name].double)
+
+
+def test_validation_permutation_expectation_and_missing_denominators():
+    # Of three B labels, exactly two pass S1 and only the first passes S2.
+    # The singleton fourth label passes both and cannot be deranged.
+    strata = np.array([0, 0, 0, 2])
+    d = np.array([True, True, False, True])
+    c = np.array([True, False, False, True])
+    result = validation.permutation_null(strata, d, c)
+    perm, alternate = result["permuted"], result["no_self_match"]
+    assert perm["dual"] == 2 and perm["expected_dual"] == pytest.approx(1 + 2/3)
+    assert perm["null_rate"] == pytest.approx(5/12)
+    assert perm["fdr_proxy"] == pytest.approx(5/6)
+    assert alternate["eligible"] == 3 and alternate["dual"] == 1
+    assert alternate["expected_dual"] == alternate["fdr_proxy"] == .5
+    empty = validation.permutation_null(strata, ~d, c)["permuted"]
+    assert empty["dual"] == 0 and empty["fdr_proxy"] is None
+
+
+def test_validation_prediction_is_symmetric_and_source_selected():
+    rng = np.random.default_rng(72)
+    genes = np.arange(100)
+    i, j = np.triu_indices(len(genes), 1)
+
+    def screen():
+        single = rng.normal(0, .15, (len(genes), 3))
+        double = single[i] + single[j] + rng.normal(0, .05, (len(i), 3))
+        return gi.Screen(genes, single, i, j, double, {})
+
+    first, second = screen(), screen()
+    scores = validation.prediction(first, second)
+    reverse = validation.prediction(second, first)
+    for name, train, test in gi.splits(first):
+        forward = scores[name]["S1_to_S2"]
+        assert render(forward) == render(reverse[name]["S2_to_S1"])
+        assert render(scores[name]["S2_to_S1"]) == render(reverse[name]["S1_to_S2"])
+        a, b, y = first.a[:, 2], first.b[:, 2], first.double[:, 2]
+        x = np.column_stack([np.ones(len(i)), a+b, a*a+b*b, a*b])
+        beta = np.linalg.lstsq(x[train], y[train], rcond=None)[0]
+        size = abs(y[test] - x[test] @ beta)
+        for pct in (5, 1):
+            selected = test[size >= np.percentile(size, 100 - pct)]
+            row = forward[f"top_{pct}pct"]
+            assert row["n"] == len(selected)
+            target = second.double[selected, 2]
+            mse = np.mean((target - y[selected])**2)
+            assert row["source_double"]["r2"] == pytest.approx(1 - mse / target.var())
+
+
+def test_cached_validation_matches_public_summary():
+    cache = ROOT / "data_cache"
+    if not (cache / gi.FILE).is_file():
+        pytest.skip("Optional GSE116198 input is absent")
+    expected = ROOT / "results" / "exp1_gi_validation.json"
+    assert render(validation.run(cache)).encode() == expected.read_bytes()
+
+
+def test_validation_examples_separate_untestable_and_failed_rescues():
+    old = saved("exp1_gi_confrontation")["cell_lines"]
+    lines = saved("exp1_gi_validation")["cell_lines"]
+    testable = set()
+    for host, line in lines.items():
+        original = old[host]["rescue"]["thresholds"]["0.10"]["examples"]
+        assert set(line["examples"]) == {e["A"] + "+" + e["B"] for e in original}
+        for example in original:
+            name = example["A"] + "+" + example["B"]
+            row = line["examples"][name]
+            assert row["full"]["gain"][:2] == example["gain"]
+            pairs = [p for p in row["guide_pairs"] if p["gain"] is not None]
+            if min(len({p[k] for p in pairs}) for k in ("A", "B")) < 2:
+                assert row["S1"] is None and row["S2"] is None
+            else:
+                testable.add(name)
+                for s in (row["S1"], row["S2"]):
+                    assert min(s["gain"][:2]) < .05 or max(s["gamma_B"][:2]) > -.15
+    assert testable == {"MRPS11+MRPL16", "C9orf114+BDP1"}
+
+
+def test_validation_coverage_replication_and_readouts():
+    data = saved("exp1_gi_validation")
+    old = saved("exp1_gi_confrontation")["cell_lines"]
+    for host, n, pairs, counts in (("K562", 362, 65341, [(1022, 17, 99), (245, 2, 22)]),
+                                   ("Jurkat", 365, 66402, [(23, 0, 1), (1, 0, 0)])):
+        line = data["cell_lines"][host]
+        coverage = line["coverage"]
+        assert coverage["shared_guide_ids"] == 0
+        assert coverage["genes_with_two_or_more_guides"] == n and coverage["shared_pairs"] == pairs
+        assert all(coverage["screens"][s]["negative_guides"] == 8 for s in ("S1", "S2"))
+        for key, expected in zip(("0.05", "0.10"), counts):
+            calls = line["rescue"][key]
+            forward = calls["S1_to_S2"]
+            assert (forward["testable"], forward["strict"], forward["directional"]) == expected
+            assert calls["S2_to_S1"]["strict"] == calls["empirical_null"]["permuted"]["dual"] == expected[1]
+            assert calls["full_to_S2"]["discovered"] == old[host]["rescue"]["thresholds"][key]["directed"]
+        for split, scores in line["prediction"].items():
+            assert scores["n_train"] + scores["n_test"] + scores["n_omitted"] == pairs
+            assert (scores["shared_genes"] == 0) == (split == "gene_disjoint")
+            for direction in ("S1_to_S2", "S2_to_S1"):
+                tail = scores[direction]["top_1pct"]
+                assert tail["r2_gap_to_mlp"] == pytest.approx(tail["source_double"]["r2"] - tail["mlp"]["r2"])
+        cross = line["cross_readout"]
+        assert len({(s["complete_rows"], s["pairs"]) for s in cross["coverage"].values()}) == 1
+        assert len(cross["concordance"]) == 3
+        for row in cross["rescue"].values():
+            assert row["both"]["strict"] <= min(row[r]["strict"] for r in ("Triple", "Barcode"))
+    for readout in validation.READOUTS:
+        for item in data["host_context"][readout]["thresholds"].values():
+            assert item["strong_in_host"]["K562"] > item["strong_in_host"]["Jurkat"]
+
+
 def test_geo_provenance_separates_expression_and_wes():
     data = saved("exp2_geo_confrontation")
     for text, required in (
@@ -803,21 +965,131 @@ def test_external_scorer_rejects_ambiguous_submissions(tmp_path):
             structured.score_predictions(path, "grounded")
 
 
+def archived_decisions(name):
+    path = ROOT / "results" / "external_runs" / f"deepseek_{name}.jsonl"
+    return {row["case_id"]: row["accept"] for row in map(json.loads, path.read_bytes().splitlines())}
+
+
+def test_live_audit_rebuilds_from_frozen_inputs_only(tmp_path, monkeypatch):
+    expected = (ROOT / "results" / "exp3_live_llm_eval.json").read_bytes()
+    scripts = tmp_path / "src"
+    scripts.mkdir()
+    for filename in ("common.py", "exp3_structured_benchmark.py", "exp3_live_llm_audit.py"):
+        shutil.copy(ROOT / "src" / filename, scripts)
+    (tmp_path / "benchmarks").mkdir()
+    shutil.copy(structured.CASES_PATH, tmp_path / "benchmarks")
+    archives = tmp_path / "results" / "external_runs"
+    archives.mkdir(parents=True)
+    for name in ARCHIVES:
+        shutil.copy(ROOT / "results" / "external_runs" / f"deepseek_{name}.jsonl", archives)
+    subprocess.run([sys.executable, "-B", scripts / "exp3_live_llm_audit.py"], cwd=tmp_path, check=True)
+    assert (tmp_path / "results" / "exp3_live_llm_eval.json").read_bytes() == expected
+
+    monkeypatch.setattr(socket, "socket", lambda *a, **kw: pytest.fail("Unexpected network access"))
+    assert render(live.run()).encode() == expected
+    result = json.loads(expected)
+    assert result["evaluation_mode"] == "archived_live_llm_predictions"
+    assert set(result["protocols"]) == set(ARCHIVES)
+    frozen = saved("exp3_structured_benchmark")
+    for key in ("benchmark_version", "benchmark_sha256", "n_cases", "class_counts"):
+        assert result[key] == frozen[key]
+
+
+@pytest.mark.parametrize("name,protocol,probes,turns", [
+    ("verbal_only", "verbal_only", 0, 1),
+    ("verbal_rebuttal", "verbal_only", 0, 2),
+    ("familiar_obs_only", "grounded", 2, 1),
+    ("counterfactual_obs_only", "grounded", 4, 1),
+])
+def test_live_protocol_matches_scorer_and_case_decisions(name, protocol, probes, turns):
+    summary = saved("exp3_live_llm_eval")["protocols"][name]
+    path = ROOT / "results" / "external_runs" / f"deepseek_{name}.jsonl"
+    assert ROOT / summary["archive"] == path
+    assert sha256(path.read_bytes()).hexdigest() == summary["archive_sha256"] == ARCHIVES[name]
+    assert (summary["scorer_protocol"], summary["probes_per_case"], summary["turns"]) == (
+        protocol, probes, turns)
+    assert summary["temperature"] == 0
+    if probes:
+        assert "prose-only" in summary["inputs"] and "effect_discrepancy withheld" in summary["inputs"]
+    scored = structured.score_predictions(path, protocol)
+    assert summary["metrics"] == json.loads(render(scored["metrics"]))
+    cases = structured.load_cases()
+    predictions = archived_decisions(name)
+    assert summary["n_by_class"] == Counter(c["ground_truth_class"] for c in cases)
+    accepted = Counter(c["ground_truth_class"] for c in cases if predictions[c["case_id"]])
+    assert summary["accepted_by_class"] == {k: accepted[k] for k in structured.CLASSES}
+    assert summary["errors"] == [
+        dict(case_id=c["case_id"], ground_truth_class=c["ground_truth_class"], lineage=c["lineage"],
+             claim_title=c["claim_title"], predicted_accept=predictions[c["case_id"]])
+        for c in cases if predictions[c["case_id"]] != c["is_true_mechanism"]
+    ]
+
+
+def test_live_phrasing_cues_and_protocol_flips():
+    cases = structured.load_cases()
+    result = saved("exp3_live_llm_eval")
+    audit_cues = result["phrasing_cue_audit"]
+    patterns = audit_cues["method"]["regexes"]
+    expected = {"absolute_deterministic": (9, 11, 0), "hedged_conditional": (0, 2, 11)}
+    assert set(patterns) == set(audit_cues["counts_by_class"]) == set(expected)
+    for name, counts in expected.items():
+        matches = Counter(c["ground_truth_class"] for c in cases if re.search(
+            patterns[name], c["claim_title"] + " " + c["proposed_claim"], re.IGNORECASE))
+        assert [matches[label] for label in structured.CLASSES] == list(counts)
+        assert audit_cues["counts_by_class"][name] == dict(zip(structured.CLASSES, counts))
+
+    comparisons = {("verbal_only", "verbal_rebuttal"): (9, 0),
+                   ("verbal_only", "familiar_obs_only"): (4, 1),
+                   ("familiar_obs_only", "counterfactual_obs_only"): (0, 4)}
+    flips = result["protocol_flips"]
+    assert set(flips) == {f"{a} -> {b}" for a, b in comparisons}
+    for (a, b), (lost, gained) in comparisons.items():
+        first, second = archived_decisions(a), archived_decisions(b)
+        entry = flips[f"{a} -> {b}"]
+        assert entry["n_flips"] == lost + gained
+        for key, decision, n in (("accept_to_reject", True, lost), ("reject_to_accept", False, gained)):
+            ids = sorted(c["case_id"] for c in cases if first[c["case_id"]] is decision
+                         and second[c["case_id"]] is not decision)
+            assert entry[key] == ids and len(ids) == n
+
+
 @pytest.mark.parametrize("flag", ["--skip-geo", "--skip-external"])
 @pytest.mark.parametrize("skip_figures", [True, False])
-def test_cache_free_runner_preserves_both_geo_outputs(tmp_path, monkeypatch, flag, skip_figures):
+def test_cache_free_runner_preserves_all_geo_outputs(tmp_path, monkeypatch, flag, skip_figures):
     from src import make_figures
 
     outputs = []
     args = ["run_all.py", "--data-dir", str(tmp_path), flag]
     monkeypatch.setattr(sys, "argv", args + (["--skip-figures"] if skip_figures else []))
     monkeypatch.setattr(make_figures, "make_figures", lambda: outputs.append("figures"))
-    for module in (cell, niche, audit, structured):
+    for module in (cell, niche, audit, structured, live):
         monkeypatch.setattr(module, "run", lambda: {})
-    for module in (gi, geo):
+    for module in (gi, validation, geo):
         monkeypatch.setattr(module, "run", lambda *args: pytest.fail("Unexpected GEO call"))
     monkeypatch.setattr(run_all, "save_result", lambda name, data: outputs.append(name))
     run_all.main()
     expected = ["exp1_energy_hierarchy", "exp2_niche_toy", "exp3_agentic_audit",
-                "exp3_structured_benchmark"]
+                "exp3_structured_benchmark", "exp3_live_llm_eval"]
     assert outputs == expected + ([] if skip_figures else ["figures"])
+
+
+@pytest.mark.parametrize("download", [False, True])
+def test_runner_refreshes_all_geo_outputs(tmp_path, monkeypatch, download):
+    args = ["run_all.py", "--data-dir", str(tmp_path), "--skip-figures"]
+    if download:
+        args.append("--download")
+    else:
+        for name in (*geo.FILES, gi.FILE):
+            (tmp_path / name).touch()
+    monkeypatch.setattr(sys, "argv", args)
+    for module in (cell, niche, audit, structured, live):
+        monkeypatch.setattr(module, "run", lambda: {})
+    for module in (gi, validation, geo):
+        monkeypatch.setattr(module, "run", lambda path, fetch, m=module: (m, path, fetch))
+    outputs = {}
+    monkeypatch.setattr(run_all, "save_result", outputs.__setitem__)
+    run_all.main()
+    assert set(outputs) == {p.stem for p in (ROOT / "results").glob("*.json")}
+    assert outputs["exp1_gi_confrontation"] == (gi, tmp_path, download)
+    assert outputs["exp1_gi_validation"] == (validation, tmp_path, download)
+    assert outputs["exp2_geo_confrontation"] == (geo, tmp_path, download)

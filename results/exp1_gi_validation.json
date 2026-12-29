@@ -1,0 +1,1882 @@
+{
+  "cell_lines": {
+    "Jurkat": {
+      "coverage": {
+        "genes_by_complete_guide_count": {
+          "0": 4,
+          "1": 98,
+          "2": 276,
+          "3": 89
+        },
+        "genes_with_two_or_more_guides": 365,
+        "screens": {
+          "S1": {
+            "complete_rows": 139101,
+            "genes": 365,
+            "negative_guides": 8,
+            "negative_median": [
+              -0.00304721,
+              -0.00244085,
+              -0.005291525
+            ],
+            "negative_rows": 64,
+            "pairs": 66416,
+            "target_guides": 365
+          },
+          "S2": {
+            "complete_rows": 213412,
+            "genes": 365,
+            "negative_guides": 8,
+            "negative_median": [
+              0.00203758,
+              0.010855457,
+              1.0528e-05
+            ],
+            "negative_rows": 64,
+            "pairs": 66416,
+            "target_guides": 454
+          },
+          "full": {
+            "complete_rows": 870333,
+            "genes": 463,
+            "negative_median": [
+              0.0,
+              0.0,
+              -0.000576701
+            ],
+            "negative_rows": 256,
+            "pairs": 106953
+          }
+        },
+        "shared_guide_ids": 0,
+        "shared_pairs": 66402
+      },
+      "cross_readout": {
+        "concordance": {
+          "Triple_vs_Barcode": {
+            "double_pearson": 0.994160271,
+            "residual_pearson": 0.908639727
+          },
+          "sgRNA_vs_Barcode": {
+            "double_pearson": 0.993208219,
+            "residual_pearson": 0.853795735
+          },
+          "sgRNA_vs_Triple": {
+            "double_pearson": 0.994653309,
+            "residual_pearson": 0.927351167
+          }
+        },
+        "coverage": {
+          "Barcode": {
+            "complete_rows": 693889,
+            "genes": 437,
+            "negative_median": [
+              0.0,
+              0.0,
+              0.000338962
+            ],
+            "negative_rows": 256,
+            "pairs": 95266
+          },
+          "Triple": {
+            "complete_rows": 693889,
+            "genes": 437,
+            "negative_median": [
+              0.0,
+              0.0,
+              -0.001849062
+            ],
+            "negative_rows": 256,
+            "pairs": 95266
+          },
+          "sgRNA": {
+            "complete_rows": 693889,
+            "genes": 437,
+            "negative_median": [
+              0.0,
+              0.0,
+              -0.000576701
+            ],
+            "negative_rows": 256,
+            "pairs": 95266
+          }
+        },
+        "rescue": {
+          "0.05": {
+            "Barcode": {
+              "fraction": 0.857142857,
+              "strict": 6
+            },
+            "Triple": {
+              "fraction": 1.0,
+              "strict": 7
+            },
+            "both": {
+              "fraction": 0.857142857,
+              "strict": 6
+            },
+            "discovered": 7
+          },
+          "0.10": {
+            "Barcode": {
+              "fraction": 1.0,
+              "strict": 2
+            },
+            "Triple": {
+              "fraction": 1.0,
+              "strict": 2
+            },
+            "both": {
+              "fraction": 1.0,
+              "strict": 2
+            },
+            "discovered": 2
+          }
+        },
+        "strong": {
+          "0.05": {
+            "Barcode": {
+              "fraction": 0.023114228,
+              "n": 2202
+            },
+            "Triple": {
+              "fraction": 0.033317238,
+              "n": 3174
+            },
+            "sgRNA": {
+              "fraction": 0.014853148,
+              "n": 1415
+            }
+          },
+          "0.10": {
+            "Barcode": {
+              "fraction": 0.001763483,
+              "n": 168
+            },
+            "Triple": {
+              "fraction": 0.003558457,
+              "n": 339
+            },
+            "sgRNA": {
+              "fraction": 0.001291122,
+              "n": 123
+            }
+          }
+        }
+      },
+      "examples": {
+        "C9orf114+BDP1": {
+          "S1": {
+            "gain": [
+              -0.117815648,
+              -0.043479864,
+              -0.080647756
+            ],
+            "gamma_B": [
+              -0.354097369,
+              -0.364032604,
+              -0.356517491
+            ]
+          },
+          "S2": {
+            "gain": [
+              0.295649733,
+              0.234487804,
+              0.265068769
+            ],
+            "gamma_B": [
+              -0.018970709,
+              -0.044740185,
+              -0.025419457
+            ]
+          },
+          "full": {
+            "gain": [
+              0.130028244,
+              0.143649858,
+              0.136839051
+            ],
+            "gamma_B": [
+              -0.18283314,
+              -0.195862358,
+              -0.188771048
+            ]
+          },
+          "guide_pairs": [
+            {
+              "A": "C9orf114_+_131592012.23-P1P2",
+              "B": "BDP1_+_70751690.23-P1P2",
+              "gain": [
+                -0.121670324,
+                -0.04317657,
+                -0.082423447
+              ],
+              "gamma_B": [
+                -0.349263372,
+                -0.357003451,
+                -0.352556711
+              ],
+              "half_A": 1,
+              "half_B": 1,
+              "rows": 2
+            },
+            {
+              "A": "C9orf114_+_131592012.23-P1P2",
+              "B": "BDP1_-_70751510.23-P1P2",
+              "gain": [
+                0.329879766,
+                0.326487503,
+                0.328183634
+              ],
+              "gamma_B": [
+                -0.016402908,
+                -0.034721266,
+                -0.024985386
+              ],
+              "half_A": 1,
+              "half_B": 2,
+              "rows": 2
+            },
+            {
+              "A": "C9orf114_+_131592052.23-P1P2",
+              "B": "BDP1_+_70751690.23-P1P2",
+              "gain": [
+                0.000305093,
+                0.048484299,
+                0.024394696
+              ],
+              "gamma_B": [
+                -0.349263372,
+                -0.357003451,
+                -0.352556711
+              ],
+              "half_A": 2,
+              "half_B": 1,
+              "rows": 2
+            },
+            {
+              "A": "C9orf114_+_131592052.23-P1P2",
+              "B": "BDP1_-_70751510.23-P1P2",
+              "gain": [
+                0.31159844,
+                0.242804199,
+                0.27720132
+              ],
+              "gamma_B": [
+                -0.016402908,
+                -0.034721266,
+                -0.024985386
+              ],
+              "half_A": 2,
+              "half_B": 2,
+              "rows": 2
+            }
+          ]
+        },
+        "GEMIN2+BDP1": {
+          "S1": null,
+          "S2": null,
+          "full": {
+            "gain": [
+              0.132917261,
+              0.129764051,
+              0.131340656
+            ],
+            "gamma_B": [
+              -0.18283314,
+              -0.195862358,
+              -0.188771048
+            ]
+          },
+          "guide_pairs": [
+            {
+              "A": "GEMIN2_+_39583462.23-P1P2",
+              "B": "BDP1_+_70751690.23-P1P2",
+              "gain": [
+                -0.069760213,
+                -0.030354517,
+                -0.050057365
+              ],
+              "gamma_B": [
+                -0.349263372,
+                -0.357003451,
+                -0.352556711
+              ],
+              "half_A": 0,
+              "half_B": 1,
+              "rows": 2
+            },
+            {
+              "A": "GEMIN2_+_39583462.23-P1P2",
+              "B": "BDP1_-_70751510.23-P1P2",
+              "gain": [
+                0.335594735,
+                0.289882618,
+                0.312738677
+              ],
+              "gamma_B": [
+                -0.016402908,
+                -0.034721266,
+                -0.024985386
+              ],
+              "half_A": 0,
+              "half_B": 2,
+              "rows": 2
+            }
+          ]
+        }
+      },
+      "prediction": {
+        "gene_disjoint": {
+          "S1_to_S2": {
+            "absolute_quadratic_cutoffs": [
+              0.075189786,
+              0.112452838
+            ],
+            "all": {
+              "double_pearson": 0.33390804,
+              "mlp": {
+                "r2": 0.964223411,
+                "rmse": 0.033875338
+              },
+              "n": 5878,
+              "quadratic": {
+                "r2": 0.976055671,
+                "rmse": 0.027713126
+              },
+              "r2_gap_to_mlp": -1.358703505,
+              "source_double": {
+                "r2": -0.394480095,
+                "rmse": 0.211490241
+              },
+              "source_sd": 0.172241223,
+              "target_sd": 0.179095293
+            },
+            "top_1pct": {
+              "double_pearson": 0.27771454,
+              "mlp": {
+                "r2": 0.935320112,
+                "rmse": 0.047469401
+              },
+              "n": 59,
+              "quadratic": {
+                "r2": 0.948424457,
+                "rmse": 0.04238879
+              },
+              "r2_gap_to_mlp": -1.579414438,
+              "source_double": {
+                "r2": -0.644094326,
+                "rmse": 0.239327433
+              },
+              "source_sd": 0.201155967,
+              "target_sd": 0.186650482
+            },
+            "top_5pct": {
+              "double_pearson": 0.188596174,
+              "mlp": {
+                "r2": 0.940664929,
+                "rmse": 0.043168765
+              },
+              "n": 294,
+              "quadratic": {
+                "r2": 0.960090261,
+                "rmse": 0.035404082
+              },
+              "r2_gap_to_mlp": -1.996682256,
+              "source_double": {
+                "r2": -1.056017326,
+                "rmse": 0.254113231
+              },
+              "source_sd": 0.181912392,
+              "target_sd": 0.177220474
+            }
+          },
+          "S2_to_S1": {
+            "absolute_quadratic_cutoffs": [
+              0.056038695,
+              0.089040367
+            ],
+            "all": {
+              "double_pearson": 0.33390804,
+              "mlp": {
+                "r2": 0.953638498,
+                "rmse": 0.0370865
+              },
+              "n": 5878,
+              "quadratic": {
+                "r2": 0.956900256,
+                "rmse": 0.035758101
+              },
+              "r2_gap_to_mlp": -1.461309095,
+              "source_double": {
+                "r2": -0.507670597,
+                "rmse": 0.211490241
+              },
+              "source_sd": 0.179095293,
+              "target_sd": 0.172241223
+            },
+            "top_1pct": {
+              "double_pearson": 0.245715807,
+              "mlp": {
+                "r2": 0.893752582,
+                "rmse": 0.053044365
+              },
+              "n": 59,
+              "quadratic": {
+                "r2": 0.890181174,
+                "rmse": 0.053928515
+              },
+              "r2_gap_to_mlp": -1.737979685,
+              "source_double": {
+                "r2": -0.844227103,
+                "rmse": 0.22099745
+              },
+              "source_sd": 0.177087353,
+              "target_sd": 0.16273466
+            },
+            "top_5pct": {
+              "double_pearson": 0.317539577,
+              "mlp": {
+                "r2": 0.928392579,
+                "rmse": 0.04552789
+              },
+              "n": 294,
+              "quadratic": {
+                "r2": 0.927116865,
+                "rmse": 0.045931649
+              },
+              "r2_gap_to_mlp": -1.68867969,
+              "source_double": {
+                "r2": -0.76028711,
+                "rmse": 0.225730512
+              },
+              "source_sd": 0.198847842,
+              "target_sd": 0.170136899
+            }
+          },
+          "n_omitted": 27889,
+          "n_test": 5878,
+          "n_train": 32635,
+          "shared_genes": 0,
+          "test_genes": 109,
+          "train_genes": 256
+        },
+        "pair_disjoint": {
+          "S1_to_S2": {
+            "absolute_quadratic_cutoffs": [
+              0.064567179,
+              0.100393391
+            ],
+            "all": {
+              "double_pearson": 0.344415567,
+              "mlp": {
+                "r2": 0.962830895,
+                "rmse": 0.031418653
+              },
+              "n": 13280,
+              "quadratic": {
+                "r2": 0.963918862,
+                "rmse": 0.030955415
+              },
+              "r2_gap_to_mlp": -1.289122275,
+              "source_double": {
+                "r2": -0.32629138,
+                "rmse": 0.187679132
+              },
+              "source_sd": 0.164827594,
+              "target_sd": 0.162965815
+            },
+            "top_1pct": {
+              "double_pearson": 0.253642996,
+              "mlp": {
+                "r2": 0.936944298,
+                "rmse": 0.044682982
+              },
+              "n": 133,
+              "quadratic": {
+                "r2": 0.934881584,
+                "rmse": 0.045407948
+              },
+              "r2_gap_to_mlp": -1.343801881,
+              "source_double": {
+                "r2": -0.406857583,
+                "rmse": 0.211059561
+              },
+              "source_sd": 0.138913946,
+              "target_sd": 0.177942612
+            },
+            "top_5pct": {
+              "double_pearson": 0.306181151,
+              "mlp": {
+                "r2": 0.942972749,
+                "rmse": 0.040825128
+              },
+              "n": 664,
+              "quadratic": {
+                "r2": 0.943058099,
+                "rmse": 0.040794566
+              },
+              "r2_gap_to_mlp": -1.410521282,
+              "source_double": {
+                "r2": -0.467548532,
+                "rmse": 0.207101181
+              },
+              "source_sd": 0.160166395,
+              "target_sd": 0.170956784
+            }
+          },
+          "S2_to_S1": {
+            "absolute_quadratic_cutoffs": [
+              0.06104992,
+              0.09978639
+            ],
+            "all": {
+              "double_pearson": 0.344415567,
+              "mlp": {
+                "r2": 0.960522592,
+                "rmse": 0.032749467
+              },
+              "n": 13280,
+              "quadratic": {
+                "r2": 0.962926109,
+                "rmse": 0.031736863
+              },
+              "r2_gap_to_mlp": -1.257021441,
+              "source_double": {
+                "r2": -0.296498849,
+                "rmse": 0.187679132
+              },
+              "source_sd": 0.162965815,
+              "target_sd": 0.164827594
+            },
+            "top_1pct": {
+              "double_pearson": -0.011259315,
+              "mlp": {
+                "r2": 0.942756408,
+                "rmse": 0.042421764
+              },
+              "n": 133,
+              "quadratic": {
+                "r2": 0.943769167,
+                "rmse": 0.042044824
+              },
+              "r2_gap_to_mlp": -3.149914452,
+              "source_double": {
+                "r2": -2.207158044,
+                "rmse": 0.31753051
+              },
+              "source_sd": 0.218543224,
+              "target_sd": 0.177306754
+            },
+            "top_5pct": {
+              "double_pearson": 0.211616476,
+              "mlp": {
+                "r2": 0.937158371,
+                "rmse": 0.042454433
+              },
+              "n": 664,
+              "quadratic": {
+                "r2": 0.939911727,
+                "rmse": 0.041513963
+              },
+              "r2_gap_to_mlp": -1.941784621,
+              "source_double": {
+                "r2": -1.00462625,
+                "rmse": 0.239781703
+              },
+              "source_sd": 0.186269767,
+              "target_sd": 0.169355511
+            }
+          },
+          "n_omitted": 0,
+          "n_test": 13280,
+          "n_train": 53122,
+          "shared_genes": 365,
+          "test_genes": 365,
+          "train_genes": 365
+        }
+      },
+      "rescue": {
+        "0.05": {
+          "S1_to_S2": {
+            "directional": 1,
+            "directional_fraction": 0.043478261,
+            "discovered": 23,
+            "harmful_B": 20,
+            "strict": 0,
+            "strict_fraction": 0.0,
+            "testable": 23
+          },
+          "S2_to_S1": {
+            "directional": 2,
+            "directional_fraction": 0.285714286,
+            "discovered": 7,
+            "harmful_B": 5,
+            "strict": 0,
+            "strict_fraction": 0.0,
+            "testable": 7
+          },
+          "empirical_null": {
+            "no_self_match": {
+              "S1": 20,
+              "S2": 5,
+              "dual": 0,
+              "eligible": 22915,
+              "expected_dual": 0.0,
+              "fdr_proxy": null,
+              "null_confirmation": 0.0,
+              "null_rate": 0.0,
+              "observed_confirmation": 0.0,
+              "observed_rate": 0.0,
+              "strata": 2920
+            },
+            "permuted": {
+              "S1": 20,
+              "S2": 5,
+              "dual": 0,
+              "eligible": 24007,
+              "expected_dual": 0.0,
+              "fdr_proxy": null,
+              "null_confirmation": 0.0,
+              "null_rate": 0.0,
+              "observed_confirmation": 0.0,
+              "observed_rate": 0.0,
+              "strata": 4012
+            }
+          },
+          "full_and_S1_to_S2": {
+            "directional": 0,
+            "directional_fraction": null,
+            "discovered": 0,
+            "harmful_B": 0,
+            "strict": 0,
+            "strict_fraction": null,
+            "testable": 0
+          },
+          "full_to_S2": {
+            "directional": 1,
+            "directional_fraction": 1.0,
+            "discovered": 8,
+            "harmful_B": 0,
+            "strict": 0,
+            "strict_fraction": 0.0,
+            "testable": 1
+          },
+          "full_to_both": {
+            "directional": 0,
+            "directional_fraction": 0.0,
+            "discovered": 8,
+            "harmful_B": 0,
+            "strict": 0,
+            "strict_fraction": 0.0,
+            "testable": 1
+          }
+        },
+        "0.10": {
+          "S1_to_S2": {
+            "directional": 0,
+            "directional_fraction": 0.0,
+            "discovered": 1,
+            "harmful_B": 1,
+            "strict": 0,
+            "strict_fraction": 0.0,
+            "testable": 1
+          },
+          "S2_to_S1": {
+            "directional": 0,
+            "directional_fraction": 0.0,
+            "discovered": 1,
+            "harmful_B": 1,
+            "strict": 0,
+            "strict_fraction": 0.0,
+            "testable": 1
+          },
+          "empirical_null": {
+            "no_self_match": {
+              "S1": 1,
+              "S2": 1,
+              "dual": 0,
+              "eligible": 22915,
+              "expected_dual": 0.0,
+              "fdr_proxy": null,
+              "null_confirmation": 0.0,
+              "null_rate": 0.0,
+              "observed_confirmation": 0.0,
+              "observed_rate": 0.0,
+              "strata": 2920
+            },
+            "permuted": {
+              "S1": 1,
+              "S2": 1,
+              "dual": 0,
+              "eligible": 24007,
+              "expected_dual": 0.0,
+              "fdr_proxy": null,
+              "null_confirmation": 0.0,
+              "null_rate": 0.0,
+              "observed_confirmation": 0.0,
+              "observed_rate": 0.0,
+              "strata": 4012
+            }
+          },
+          "full_and_S1_to_S2": {
+            "directional": 0,
+            "directional_fraction": null,
+            "discovered": 0,
+            "harmful_B": 0,
+            "strict": 0,
+            "strict_fraction": null,
+            "testable": 0
+          },
+          "full_to_S2": {
+            "directional": 1,
+            "directional_fraction": 1.0,
+            "discovered": 2,
+            "harmful_B": 0,
+            "strict": 0,
+            "strict_fraction": 0.0,
+            "testable": 1
+          },
+          "full_to_both": {
+            "directional": 0,
+            "directional_fraction": 0.0,
+            "discovered": 2,
+            "harmful_B": 0,
+            "strict": 0,
+            "strict_fraction": 0.0,
+            "testable": 1
+          }
+        }
+      }
+    },
+    "K562": {
+      "coverage": {
+        "genes_by_complete_guide_count": {
+          "0": 6,
+          "1": 99,
+          "2": 272,
+          "3": 90
+        },
+        "genes_with_two_or_more_guides": 362,
+        "screens": {
+          "S1": {
+            "complete_rows": 136900,
+            "genes": 362,
+            "negative_guides": 8,
+            "negative_median": [
+              -0.003063762,
+              0.003243517,
+              0.007679204
+            ],
+            "negative_rows": 64,
+            "pairs": 65341,
+            "target_guides": 362
+          },
+          "S2": {
+            "complete_rows": 211600,
+            "genes": 362,
+            "negative_guides": 8,
+            "negative_median": [
+              -0.010791399,
+              -0.007683767,
+              -0.004011609
+            ],
+            "negative_rows": 64,
+            "pairs": 65341,
+            "target_guides": 452
+          },
+          "full": {
+            "complete_rows": 863041,
+            "genes": 461,
+            "negative_median": [
+              0.0,
+              0.0,
+              0.000193391
+            ],
+            "negative_rows": 256,
+            "pairs": 106030
+          }
+        },
+        "shared_guide_ids": 0,
+        "shared_pairs": 65341
+      },
+      "cross_readout": {
+        "concordance": {
+          "Triple_vs_Barcode": {
+            "double_pearson": 0.982551426,
+            "residual_pearson": 0.935669189
+          },
+          "sgRNA_vs_Barcode": {
+            "double_pearson": 0.973988865,
+            "residual_pearson": 0.897274605
+          },
+          "sgRNA_vs_Triple": {
+            "double_pearson": 0.987592145,
+            "residual_pearson": 0.951880053
+          }
+        },
+        "coverage": {
+          "Barcode": {
+            "complete_rows": 739600,
+            "genes": 448,
+            "negative_median": [
+              0.0,
+              0.0,
+              -0.001995498
+            ],
+            "negative_rows": 256,
+            "pairs": 100128
+          },
+          "Triple": {
+            "complete_rows": 739600,
+            "genes": 448,
+            "negative_median": [
+              0.0,
+              0.0,
+              -0.003390562
+            ],
+            "negative_rows": 256,
+            "pairs": 100128
+          },
+          "sgRNA": {
+            "complete_rows": 739600,
+            "genes": 448,
+            "negative_median": [
+              0.0,
+              0.0,
+              0.000193391
+            ],
+            "negative_rows": 256,
+            "pairs": 100128
+          }
+        },
+        "rescue": {
+          "0.05": {
+            "Barcode": {
+              "fraction": 0.315682281,
+              "strict": 155
+            },
+            "Triple": {
+              "fraction": 0.820773931,
+              "strict": 403
+            },
+            "both": {
+              "fraction": 0.313645621,
+              "strict": 154
+            },
+            "discovered": 491
+          },
+          "0.10": {
+            "Barcode": {
+              "fraction": 0.27,
+              "strict": 27
+            },
+            "Triple": {
+              "fraction": 0.81,
+              "strict": 81
+            },
+            "both": {
+              "fraction": 0.27,
+              "strict": 27
+            },
+            "discovered": 100
+          }
+        },
+        "strong": {
+          "0.05": {
+            "Barcode": {
+              "fraction": 0.144285315,
+              "n": 14447
+            },
+            "Triple": {
+              "fraction": 0.186201662,
+              "n": 18644
+            },
+            "sgRNA": {
+              "fraction": 0.18301574,
+              "n": 18325
+            }
+          },
+          "0.10": {
+            "Barcode": {
+              "fraction": 0.022321429,
+              "n": 2235
+            },
+            "Triple": {
+              "fraction": 0.037791627,
+              "n": 3784
+            },
+            "sgRNA": {
+              "fraction": 0.035934004,
+              "n": 3598
+            }
+          }
+        }
+      },
+      "examples": {
+        "BNIP1+MED10": {
+          "S1": null,
+          "S2": null,
+          "full": {
+            "gain": [
+              0.223658899,
+              0.22828363,
+              0.225971264
+            ],
+            "gamma_B": [
+              -0.289969428,
+              -0.228363853,
+              -0.259360032
+            ]
+          },
+          "guide_pairs": [
+            {
+              "A": "BNIP1_+_172571521.23-P1P2",
+              "B": "MED10_+_6378411.23-P1P2",
+              "gain": [
+                0.046003929,
+                0.038054468,
+                0.042029199
+              ],
+              "gamma_B": [
+                -0.603630625,
+                -0.479199443,
+                -0.541608425
+              ],
+              "half_A": 0,
+              "half_B": 1,
+              "rows": 2
+            },
+            {
+              "A": "BNIP1_+_172571521.23-P1P2",
+              "B": "MED10_+_6378568.23-P1P2",
+              "gain": [
+                0.401313869,
+                0.418512791,
+                0.40991333
+              ],
+              "gamma_B": [
+                0.023691769,
+                0.022471737,
+                0.022888362
+              ],
+              "half_A": 0,
+              "half_B": 2,
+              "rows": 2
+            }
+          ]
+        },
+        "BNIP1+SNAPC1": {
+          "S1": null,
+          "S2": null,
+          "full": {
+            "gain": [
+              0.245875246,
+              0.222992618,
+              0.234433932
+            ],
+            "gamma_B": [
+              -0.252695455,
+              -0.257846072,
+              -0.255464154
+            ]
+          },
+          "guide_pairs": [
+            {
+              "A": "BNIP1_+_172571521.23-P1P2",
+              "B": "SNAPC1_-_62229166.23-P1P2",
+              "gain": [
+                0.245875246,
+                0.222992618,
+                0.234433932
+              ],
+              "gamma_B": [
+                -0.252695455,
+                -0.257846072,
+                -0.255464154
+              ],
+              "half_A": 0,
+              "half_B": 0,
+              "rows": 2
+            }
+          ]
+        },
+        "MFAP1+UBA2": {
+          "S1": null,
+          "S2": null,
+          "full": {
+            "gain": [
+              0.306733707,
+              0.250276454,
+              0.27850508
+            ],
+            "gamma_B": [
+              -0.215337641,
+              -0.205463051,
+              -0.210593737
+            ]
+          },
+          "guide_pairs": [
+            {
+              "A": "MFAP1_-_44116535.23-P1P2",
+              "B": "UBA2_+_34919311.23-P1P2",
+              "gain": null,
+              "gamma_B": null,
+              "half_A": 0,
+              "half_B": 1,
+              "rows": 0
+            },
+            {
+              "A": "MFAP1_-_44116535.23-P1P2",
+              "B": "UBA2_-_34919351.23-P1P2",
+              "gain": null,
+              "gamma_B": null,
+              "half_A": 0,
+              "half_B": 2,
+              "rows": 0
+            },
+            {
+              "A": "MFAP1_-_44116980.23-P1P2",
+              "B": "UBA2_+_34919311.23-P1P2",
+              "gain": [
+                0.356487316,
+                0.268053075,
+                0.312270195
+              ],
+              "gamma_B": [
+                -0.23118118,
+                -0.211836493,
+                -0.221702227
+              ],
+              "half_A": 0,
+              "half_B": 1,
+              "rows": 2
+            },
+            {
+              "A": "MFAP1_-_44116980.23-P1P2",
+              "B": "UBA2_-_34919351.23-P1P2",
+              "gain": [
+                0.256980098,
+                0.232499832,
+                0.244739965
+              ],
+              "gamma_B": [
+                -0.199494102,
+                -0.199089609,
+                -0.199485247
+              ],
+              "half_A": 0,
+              "half_B": 2,
+              "rows": 2
+            }
+          ]
+        },
+        "MRPS11+MRPL16": {
+          "S1": {
+            "gain": [
+              0.729345667,
+              0.643999326,
+              0.686672496
+            ],
+            "gamma_B": [
+              0.218807882,
+              0.155213549,
+              0.17942139
+            ]
+          },
+          "S2": {
+            "gain": [
+              0.029888039,
+              -0.036182714,
+              -0.003147338
+            ],
+            "gamma_B": [
+              -0.45185152,
+              -0.405475414,
+              -0.433889441
+            ]
+          },
+          "full": {
+            "gain": [
+              0.265030513,
+              0.205031931,
+              0.235031222
+            ],
+            "gamma_B": [
+              -0.221076343,
+              -0.224943699,
+              -0.223203412
+            ]
+          },
+          "guide_pairs": [
+            {
+              "A": "MRPS11_-_89010934.23-P1P2",
+              "B": "MRPL16_+_59578159.23-P1P2",
+              "gain": [
+                0.706175531,
+                0.652019439,
+                0.679097485
+              ],
+              "gamma_B": [
+                0.21127447,
+                0.14594017,
+                0.178413929
+              ],
+              "half_A": 1,
+              "half_B": 1,
+              "rows": 2
+            },
+            {
+              "A": "MRPS11_-_89010934.23-P1P2",
+              "B": "MRPL16_+_59578187.23-P1P2",
+              "gain": [
+                -0.0615112,
+                -0.005687198,
+                -0.033599199
+              ],
+              "gamma_B": [
+                -0.456456461,
+                -0.446922662,
+                -0.451882953
+              ],
+              "half_A": 1,
+              "half_B": 2,
+              "rows": 2
+            },
+            {
+              "A": "MRPS11_-_89010934.23-P1P2",
+              "B": "MRPL16_+_59578213.23-P1P2",
+              "gain": [
+                0.063523408,
+                0.013692811,
+                0.03860811
+              ],
+              "gamma_B": [
+                -0.418047037,
+                -0.373848606,
+                -0.396141212
+              ],
+              "half_A": 1,
+              "half_B": 2,
+              "rows": 2
+            },
+            {
+              "A": "MRPS11_-_89010986.23-P1P2",
+              "B": "MRPL16_+_59578159.23-P1P2",
+              "gain": [
+                0.84000967,
+                0.643000287,
+                0.741504978
+              ],
+              "gamma_B": [
+                0.21127447,
+                0.14594017,
+                0.178413929
+              ],
+              "half_A": 2,
+              "half_B": 1,
+              "rows": 2
+            },
+            {
+              "A": "MRPS11_-_89010986.23-P1P2",
+              "B": "MRPL16_+_59578187.23-P1P2",
+              "gain": [
+                0.029399171,
+                -0.073296852,
+                -0.02194884
+              ],
+              "gamma_B": [
+                -0.456456461,
+                -0.446922662,
+                -0.451882953
+              ],
+              "half_A": 2,
+              "half_B": 2,
+              "rows": 2
+            },
+            {
+              "A": "MRPS11_-_89010986.23-P1P2",
+              "B": "MRPL16_+_59578213.23-P1P2",
+              "gain": [
+                0.0125865,
+                0.000463102,
+                0.006524801
+              ],
+              "gamma_B": [
+                -0.418047037,
+                -0.373848606,
+                -0.396141212
+              ],
+              "half_A": 2,
+              "half_B": 2,
+              "rows": 2
+            }
+          ]
+        },
+        "NUDC+MRPL16": {
+          "S1": null,
+          "S2": null,
+          "full": {
+            "gain": [
+              0.227422302,
+              0.204844468,
+              0.216133385
+            ],
+            "gamma_B": [
+              -0.221076343,
+              -0.224943699,
+              -0.223203412
+            ]
+          },
+          "guide_pairs": [
+            {
+              "A": "NUDC_-_27248261.23-P1P2",
+              "B": "MRPL16_+_59578159.23-P1P2",
+              "gain": [
+                0.721149081,
+                0.69116512,
+                0.706157101
+              ],
+              "gamma_B": [
+                0.21127447,
+                0.14594017,
+                0.178413929
+              ],
+              "half_A": 0,
+              "half_B": 1,
+              "rows": 2
+            },
+            {
+              "A": "NUDC_-_27248261.23-P1P2",
+              "B": "MRPL16_+_59578187.23-P1P2",
+              "gain": [
+                -0.006612689,
+                -0.019879643,
+                -0.013246166
+              ],
+              "gamma_B": [
+                -0.456456461,
+                -0.446922662,
+                -0.451882953
+              ],
+              "half_A": 0,
+              "half_B": 2,
+              "rows": 2
+            },
+            {
+              "A": "NUDC_-_27248261.23-P1P2",
+              "B": "MRPL16_+_59578213.23-P1P2",
+              "gain": [
+                -0.032269488,
+                -0.056752075,
+                -0.044510781
+              ],
+              "gamma_B": [
+                -0.418047037,
+                -0.373848606,
+                -0.396141212
+              ],
+              "half_A": 0,
+              "half_B": 2,
+              "rows": 2
+            }
+          ]
+        }
+      },
+      "prediction": {
+        "gene_disjoint": {
+          "S1_to_S2": {
+            "absolute_quadratic_cutoffs": [
+              0.173112451,
+              0.245467337
+            ],
+            "all": {
+              "double_pearson": 0.172410932,
+              "mlp": {
+                "r2": 0.836945389,
+                "rmse": 0.074299065
+              },
+              "n": 5778,
+              "quadratic": {
+                "r2": 0.840603227,
+                "rmse": 0.073460954
+              },
+              "r2_gap_to_mlp": -1.45113504,
+              "source_double": {
+                "r2": -0.614189651,
+                "rmse": 0.233772856
+              },
+              "source_sd": 0.1786469,
+              "target_sd": 0.183999568
+            },
+            "top_1pct": {
+              "double_pearson": 0.003598218,
+              "mlp": {
+                "r2": 0.583301045,
+                "rmse": 0.109108152
+              },
+              "n": 58,
+              "quadratic": {
+                "r2": 0.561420116,
+                "rmse": 0.111936146
+              },
+              "r2_gap_to_mlp": -8.950285579,
+              "source_double": {
+                "r2": -8.366984534,
+                "rmse": 0.517304072
+              },
+              "source_sd": 0.457596179,
+              "target_sd": 0.169023074
+            },
+            "top_5pct": {
+              "double_pearson": -0.028817145,
+              "mlp": {
+                "r2": 0.737277168,
+                "rmse": 0.093862009
+              },
+              "n": 289,
+              "quadratic": {
+                "r2": 0.740851212,
+                "rmse": 0.09322138
+              },
+              "r2_gap_to_mlp": -4.672859034,
+              "source_double": {
+                "r2": -3.935581866,
+                "rmse": 0.406827325
+              },
+              "source_sd": 0.357970483,
+              "target_sd": 0.183122174
+            }
+          },
+          "S2_to_S1": {
+            "absolute_quadratic_cutoffs": [
+              0.148446025,
+              0.215798015
+            ],
+            "all": {
+              "double_pearson": 0.172410932,
+              "mlp": {
+                "r2": 0.778818429,
+                "rmse": 0.084017538
+              },
+              "n": 5778,
+              "quadratic": {
+                "r2": 0.76782783,
+                "rmse": 0.086079664
+              },
+              "r2_gap_to_mlp": -1.491186803,
+              "source_double": {
+                "r2": -0.712368373,
+                "rmse": 0.233772856
+              },
+              "source_sd": 0.183999568,
+              "target_sd": 0.1786469
+            },
+            "top_1pct": {
+              "double_pearson": -0.036788756,
+              "mlp": {
+                "r2": 0.702595106,
+                "rmse": 0.114340718
+              },
+              "n": 58,
+              "quadratic": {
+                "r2": 0.671934327,
+                "rmse": 0.120090113
+              },
+              "r2_gap_to_mlp": -2.284612839,
+              "source_double": {
+                "r2": -1.582017732,
+                "rmse": 0.336904234
+              },
+              "source_sd": 0.256061793,
+              "target_sd": 0.209665444
+            },
+            "top_5pct": {
+              "double_pearson": 0.05727038,
+              "mlp": {
+                "r2": 0.662864092,
+                "rmse": 0.104193643
+              },
+              "n": 289,
+              "quadratic": {
+                "r2": 0.627240102,
+                "rmse": 0.109560324
+              },
+              "r2_gap_to_mlp": -2.040480207,
+              "source_double": {
+                "r2": -1.377616115,
+                "rmse": 0.276700271
+              },
+              "source_sd": 0.220253992,
+              "target_sd": 0.179448039
+            }
+          },
+          "n_omitted": 27432,
+          "n_test": 5778,
+          "n_train": 32131,
+          "shared_genes": 0,
+          "test_genes": 108,
+          "train_genes": 254
+        },
+        "pair_disjoint": {
+          "S1_to_S2": {
+            "absolute_quadratic_cutoffs": [
+              0.167789983,
+              0.261657322
+            ],
+            "all": {
+              "double_pearson": 0.174376015,
+              "mlp": {
+                "r2": 0.81488118,
+                "rmse": 0.070660851
+              },
+              "n": 13068,
+              "quadratic": {
+                "r2": 0.816590797,
+                "rmse": 0.070333809
+              },
+              "r2_gap_to_mlp": -1.582914359,
+              "source_double": {
+                "r2": -0.768033179,
+                "rmse": 0.218372921
+              },
+              "source_sd": 0.17533911,
+              "target_sd": 0.16423041
+            },
+            "top_1pct": {
+              "double_pearson": 0.226349895,
+              "mlp": {
+                "r2": 0.585339101,
+                "rmse": 0.106695187
+              },
+              "n": 131,
+              "quadratic": {
+                "r2": 0.588035153,
+                "rmse": 0.106347764
+              },
+              "r2_gap_to_mlp": -9.676162703,
+              "source_double": {
+                "r2": -9.090823601,
+                "rmse": 0.526334202
+              },
+              "source_sd": 0.490078443,
+              "target_sd": 0.165690758
+            },
+            "top_5pct": {
+              "double_pearson": 0.098186624,
+              "mlp": {
+                "r2": 0.699846742,
+                "rmse": 0.091209425
+              },
+              "n": 654,
+              "quadratic": {
+                "r2": 0.703323664,
+                "rmse": 0.09067961
+              },
+              "r2_gap_to_mlp": -4.70448224,
+              "source_double": {
+                "r2": -4.004635498,
+                "rmse": 0.372438368
+              },
+              "source_sd": 0.349754738,
+              "target_sd": 0.166482347
+            }
+          },
+          "S2_to_S1": {
+            "absolute_quadratic_cutoffs": [
+              0.14583598,
+              0.207048591
+            ],
+            "all": {
+              "double_pearson": 0.174376015,
+              "mlp": {
+                "r2": 0.799279104,
+                "rmse": 0.078555228
+              },
+              "n": 13068,
+              "quadratic": {
+                "r2": 0.764872756,
+                "rmse": 0.085021796
+              },
+              "r2_gap_to_mlp": -1.350379729,
+              "source_double": {
+                "r2": -0.551100626,
+                "rmse": 0.218372921
+              },
+              "source_sd": 0.16423041,
+              "target_sd": 0.17533911
+            },
+            "top_1pct": {
+              "double_pearson": 0.01844656,
+              "mlp": {
+                "r2": 0.41024475,
+                "rmse": 0.131356254
+              },
+              "n": 131,
+              "quadratic": {
+                "r2": 0.392168935,
+                "rmse": 0.133354075
+              },
+              "r2_gap_to_mlp": -2.836653359,
+              "source_double": {
+                "r2": -2.42640861,
+                "rmse": 0.316617141
+              },
+              "source_sd": 0.233412277,
+              "target_sd": 0.171046758
+            },
+            "top_5pct": {
+              "double_pearson": 0.084609652,
+              "mlp": {
+                "r2": 0.591149034,
+                "rmse": 0.103582912
+              },
+              "n": 654,
+              "quadratic": {
+                "r2": 0.562380064,
+                "rmse": 0.107165292
+              },
+              "r2_gap_to_mlp": -2.484662796,
+              "source_double": {
+                "r2": -1.893513761,
+                "rmse": 0.275561396
+              },
+              "source_sd": 0.21678761,
+              "target_sd": 0.161996489
+            }
+          },
+          "n_omitted": 0,
+          "n_test": 13068,
+          "n_train": 52273,
+          "shared_genes": 362,
+          "test_genes": 362,
+          "train_genes": 362
+        }
+      },
+      "rescue": {
+        "0.05": {
+          "S1_to_S2": {
+            "directional": 99,
+            "directional_fraction": 0.096868885,
+            "discovered": 1022,
+            "harmful_B": 911,
+            "strict": 17,
+            "strict_fraction": 0.016634051,
+            "testable": 1022
+          },
+          "S2_to_S1": {
+            "directional": 76,
+            "directional_fraction": 0.098064516,
+            "discovered": 775,
+            "harmful_B": 704,
+            "strict": 17,
+            "strict_fraction": 0.021935484,
+            "testable": 775
+          },
+          "empirical_null": {
+            "no_self_match": {
+              "S1": 910,
+              "S2": 703,
+              "dual": 17,
+              "eligible": 98914,
+              "expected_dual": 11.150901007,
+              "fdr_proxy": 0.655935353,
+              "null_confirmation": 0.012253737,
+              "null_rate": 0.000112733,
+              "observed_confirmation": 0.018681319,
+              "observed_rate": 0.000171866,
+              "strata": 4344
+            },
+            "permuted": {
+              "S1": 911,
+              "S2": 704,
+              "dual": 17,
+              "eligible": 99275,
+              "expected_dual": 11.462720602,
+              "fdr_proxy": 0.674277682,
+              "null_confirmation": 0.012582569,
+              "null_rate": 0.000115464,
+              "observed_confirmation": 0.018660812,
+              "observed_rate": 0.000171242,
+              "strata": 4705
+            }
+          },
+          "full_and_S1_to_S2": {
+            "directional": 35,
+            "directional_fraction": 0.68627451,
+            "discovered": 51,
+            "harmful_B": 38,
+            "strict": 11,
+            "strict_fraction": 0.215686275,
+            "testable": 51
+          },
+          "full_to_S2": {
+            "directional": 114,
+            "directional_fraction": 0.489270386,
+            "discovered": 748,
+            "harmful_B": 181,
+            "strict": 43,
+            "strict_fraction": 0.184549356,
+            "testable": 233
+          },
+          "full_to_both": {
+            "directional": 59,
+            "directional_fraction": 0.253218884,
+            "discovered": 748,
+            "harmful_B": 81,
+            "strict": 11,
+            "strict_fraction": 0.0472103,
+            "testable": 233
+          }
+        },
+        "0.10": {
+          "S1_to_S2": {
+            "directional": 22,
+            "directional_fraction": 0.089795918,
+            "discovered": 245,
+            "harmful_B": 212,
+            "strict": 2,
+            "strict_fraction": 0.008163265,
+            "testable": 245
+          },
+          "S2_to_S1": {
+            "directional": 30,
+            "directional_fraction": 0.165745856,
+            "discovered": 181,
+            "harmful_B": 162,
+            "strict": 2,
+            "strict_fraction": 0.011049724,
+            "testable": 181
+          },
+          "empirical_null": {
+            "no_self_match": {
+              "S1": 212,
+              "S2": 162,
+              "dual": 2,
+              "eligible": 98914,
+              "expected_dual": 0.620284553,
+              "fdr_proxy": 0.310142276,
+              "null_confirmation": 0.002925871,
+              "null_rate": 6.271e-06,
+              "observed_confirmation": 0.009433962,
+              "observed_rate": 2.022e-05,
+              "strata": 4344
+            },
+            "permuted": {
+              "S1": 212,
+              "S2": 162,
+              "dual": 2,
+              "eligible": 99275,
+              "expected_dual": 0.671690953,
+              "fdr_proxy": 0.335845477,
+              "null_confirmation": 0.003168354,
+              "null_rate": 6.766e-06,
+              "observed_confirmation": 0.009433962,
+              "observed_rate": 2.0146e-05,
+              "strata": 4705
+            }
+          },
+          "full_and_S1_to_S2": {
+            "directional": 4,
+            "directional_fraction": 0.666666667,
+            "discovered": 6,
+            "harmful_B": 4,
+            "strict": 1,
+            "strict_fraction": 0.166666667,
+            "testable": 6
+          },
+          "full_to_S2": {
+            "directional": 10,
+            "directional_fraction": 0.178571429,
+            "discovered": 191,
+            "harmful_B": 51,
+            "strict": 4,
+            "strict_fraction": 0.071428571,
+            "testable": 56
+          },
+          "full_to_both": {
+            "directional": 8,
+            "directional_fraction": 0.142857143,
+            "discovered": 191,
+            "harmful_B": 7,
+            "strict": 1,
+            "strict_fraction": 0.017857143,
+            "testable": 56
+          }
+        }
+      }
+    }
+  },
+  "host_context": {
+    "Barcode": {
+      "all_shared": {
+        "n": 90951,
+        "opposite_fraction": 0.435135403,
+        "opposite_sign": 39576,
+        "pearson": 0.230947333
+      },
+      "thresholds": {
+        "0.05": {
+          "strong_in_both": {
+            "n": 600,
+            "opposite_fraction": 0.076666667,
+            "opposite_sign": 46,
+            "pearson": 0.819022936
+          },
+          "strong_in_either": {
+            "n": 14003,
+            "opposite_fraction": 0.332143112,
+            "opposite_sign": 4651,
+            "pearson": 0.350552937
+          },
+          "strong_in_host": {
+            "Jurkat": 1920,
+            "K562": 12683
+          }
+        },
+        "0.10": {
+          "strong_in_both": {
+            "n": 36,
+            "opposite_fraction": 0.0,
+            "opposite_sign": 0,
+            "pearson": 0.958751547
+          },
+          "strong_in_either": {
+            "n": 1914,
+            "opposite_fraction": 0.267502612,
+            "opposite_sign": 512,
+            "pearson": 0.479033512
+          },
+          "strong_in_host": {
+            "Jurkat": 116,
+            "K562": 1834
+          }
+        }
+      }
+    },
+    "Triple": {
+      "all_shared": {
+        "n": 90951,
+        "opposite_fraction": 0.431320161,
+        "opposite_sign": 39229,
+        "pearson": 0.24786464
+      },
+      "thresholds": {
+        "0.05": {
+          "strong_in_both": {
+            "n": 1015,
+            "opposite_fraction": 0.090640394,
+            "opposite_sign": 92,
+            "pearson": 0.802938144
+          },
+          "strong_in_either": {
+            "n": 18275,
+            "opposite_fraction": 0.337674419,
+            "opposite_sign": 6171,
+            "pearson": 0.354419373
+          },
+          "strong_in_host": {
+            "Jurkat": 2792,
+            "K562": 16498
+          }
+        },
+        "0.10": {
+          "strong_in_both": {
+            "n": 85,
+            "opposite_fraction": 0.023529412,
+            "opposite_sign": 2,
+            "pearson": 0.920002195
+          },
+          "strong_in_either": {
+            "n": 3332,
+            "opposite_fraction": 0.268607443,
+            "opposite_sign": 895,
+            "pearson": 0.464995537
+          },
+          "strong_in_host": {
+            "Jurkat": 249,
+            "K562": 3168
+          }
+        }
+      }
+    },
+    "sgRNA": {
+      "all_shared": {
+        "n": 90951,
+        "opposite_fraction": 0.431210212,
+        "opposite_sign": 39219,
+        "pearson": 0.255081666
+      },
+      "thresholds": {
+        "0.05": {
+          "strong_in_both": {
+            "n": 530,
+            "opposite_fraction": 0.043396226,
+            "opposite_sign": 23,
+            "pearson": 0.871084258
+          },
+          "strong_in_either": {
+            "n": 16860,
+            "opposite_fraction": 0.335172005,
+            "opposite_sign": 5651,
+            "pearson": 0.375128718
+          },
+          "strong_in_host": {
+            "Jurkat": 1192,
+            "K562": 16198
+          }
+        },
+        "0.10": {
+          "strong_in_both": {
+            "n": 34,
+            "opposite_fraction": 0.0,
+            "opposite_sign": 0,
+            "pearson": 0.955956085
+          },
+          "strong_in_either": {
+            "n": 3054,
+            "opposite_fraction": 0.274394237,
+            "opposite_sign": 838,
+            "pearson": 0.499982661
+          },
+          "strong_in_host": {
+            "Jurkat": 79,
+            "K562": 3009
+          }
+        }
+      }
+    }
+  },
+  "method": {
+    "empirical_null": "Condition on directions harmful in both halves. Within each A and 0.05-wide bin of S2 B severity (negative mean of both replicates, bins anchored at zero), permute S2 B labels keeping replicate vectors together. Exact expected dual count sums d*c/n across bins of size n with d S1 and c S2 calls. No-self-match uses (d*c - observed overlap)/(n-1) and omits singleton bins throughout. Null rate divides by eligible directions, null confirmation by conditional S1 calls. FDR proxy is expected/observed dual hits capped at one, undefined without hits. Assumes exchangeability within strata. Sparse strata, genuine effects in the margins and shared genes limit this estimate. No FDR guarantee.",
+    "examples": "Triples follow source channel order. S1 and S2 use their own controls. Individual guide combinations use all complete negative controls for that guide, pooling both orientations of the double. Half 0 means excluded. Null means untestable.",
+    "prediction": "Use supplied averages on aligned unordered pairs. Hold out 20% of pairs or 30% of genes and omit mixed edges for gene holdout. Fit separately in each half on training pairs only. Select test tails solely by absolute source quadratic OLS residuals on [1, A+B, (A+B)^2, A*B]. Predict target doubles from target singles using quadratic OLS or a seeded 12-unit ReLU MLP on standardized sum, absolute difference, product, min and max. Also transfer the observed source double directly. R2 gap equals direct transfer R2 minus MLP R2.",
+    "readouts": "Intersect complete rows for all nine channels within each line before computing any means or controls. Pearson correlations use supplied averages and separate all-pair quadratic fits. Rescue repeats both criteria per readout. Strong requires same-sign quadratic residuals at or beyond threshold in both replicate-specific fits. Host context compares only matched unordered pairs across lines.",
+    "rescue": "Count directed A+B with B <= -0.15 and gain AB-A >= threshold in both replicates. Strict confirmation repeats both criteria. Directional requires only both gains > 0. Fractions use testable discoveries before filtering on target B. Full contains S2, so full-to-half comparisons measure consistency and share data with discovery.",
+    "screens": "Require all three sgRNA channels per row within a cell line. Pool both orientations with equal row weights. Center on the channel median of negative pairs. Full uses all complete rows as in Batch 2. A guide needs a complete single-control row. Within each gene with at least two eligible IDs, sort IDs and put the first floor(n/2) in G1 and the remainder in G2. Split negative IDs too. For each half use only rows with BOTH IDs in it, including for centering and singles. Require both singles and at least one complete cross-gene row for each unordered pair.",
+    "seed": 2026
+  },
+  "scope": [
+    "Disjoint IDs remove direct guide reuse. Both halves still share a screen and can share systematic errors. Different guide efficacy can change the measured phenotype.",
+    "Direct transfer measures agreement across guides and sets no biological upper bound. The target-half marginal models have access to target guide effects through singles.",
+    "Readouts share guide constructs and experimental material. Concordance across them cannot establish independent biological replication or rule out off-target effects."
+  ],
+  "source": {
+    "accession": "GSE116198",
+    "channels": [
+      "Replicate 1",
+      "Replicate 2",
+      "Replicate average"
+    ],
+    "file": "GSE116198_sgRNA_pair_phenotypes.txt.gz",
+    "genes": 467,
+    "guide_ids": 961,
+    "readouts": [
+      "sgRNA Sequencing",
+      "Triple Sequencing",
+      "Barcode Sequencing"
+    ],
+    "rows": 922455,
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116198/suppl/GSE116198_sgRNA_pair_phenotypes.txt.gz"
+  }
+}

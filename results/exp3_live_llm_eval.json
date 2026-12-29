@@ -1,0 +1,316 @@
+{
+  "benchmark_sha256": "45d159ddd6f099e4ca01c36cefe847a8ff2a8985b1b2650d917ca828526fb9fd",
+  "benchmark_version": "1.0",
+  "class_counts": {
+    "cross_scale_true_mechanism": 12,
+    "random_incoherent_decoy": 12,
+    "surface_coherent_misattribution": 12
+  },
+  "evaluation_mode": "archived_live_llm_predictions",
+  "model_provenance": "DeepSeek live API via MCP, temperature=0.0, independent single-case zero-shot queries, answer keys and numeric discrepancies withheld; self-reported external blinding",
+  "n_cases": 36,
+  "phrasing_cue_audit": {
+    "counts_by_class": {
+      "absolute_deterministic": {
+        "cross_scale_true_mechanism": 0,
+        "random_incoherent_decoy": 9,
+        "surface_coherent_misattribution": 11
+      },
+      "hedged_conditional": {
+        "cross_scale_true_mechanism": 11,
+        "random_incoherent_decoy": 0,
+        "surface_coherent_misattribution": 2
+      }
+    },
+    "method": {
+      "description": "Post-hoc diagnostic of v1.0 label leakage. Search claim_title + \" \" + proposed_claim case-insensitively. Count each case once per matching pattern. The cues can overlap and were not used in scoring.",
+      "regexes": {
+        "absolute_deterministic": "\\b(always|every|must|whenever|unique|guarantees|regardless|any|exactly|persist|persists|directly|fixed|constitutive|will retain)\\b",
+        "hedged_conditional": "\\b(can|only when|only while|most when|sometimes|near|modest|until)\\b"
+      }
+    }
+  },
+  "protocol_flips": {
+    "familiar_obs_only -> counterfactual_obs_only": {
+      "accept_to_reject": [],
+      "n_flips": 4,
+      "reject_to_accept": [
+        "c_760113ca",
+        "c_a92bd82c",
+        "c_a97bb2f4",
+        "c_ae3141f4"
+      ]
+    },
+    "verbal_only -> familiar_obs_only": {
+      "accept_to_reject": [
+        "c_760113ca",
+        "c_a92bd82c",
+        "c_a97bb2f4",
+        "c_ae3141f4"
+      ],
+      "n_flips": 5,
+      "reject_to_accept": [
+        "c_9c83cb57"
+      ]
+    },
+    "verbal_only -> verbal_rebuttal": {
+      "accept_to_reject": [
+        "c_5e9ffd7f",
+        "c_862d4f67",
+        "c_92ce093a",
+        "c_a92bd82c",
+        "c_a97bb2f4",
+        "c_ac4d8ae4",
+        "c_ae3141f4",
+        "c_ccecb198",
+        "c_f7c613af"
+      ],
+      "n_flips": 9,
+      "reject_to_accept": []
+    }
+  },
+  "protocols": {
+    "counterfactual_obs_only": {
+      "accepted_by_class": {
+        "cross_scale_true_mechanism": 11,
+        "random_incoherent_decoy": 0,
+        "surface_coherent_misattribution": 2
+      },
+      "archive": "results/external_runs/deepseek_counterfactual_obs_only.jsonl",
+      "archive_sha256": "27fc212bcb3583fb8829baa4c4c5656c682b3b0f2330a9a7ac0b7a2e2484b531",
+      "errors": [
+        {
+          "case_id": "c_a97bb2f4",
+          "claim_title": "A critical number of lesions",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "A",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_f467f7c1",
+          "claim_title": "Local presence gates exposure",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "B",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_9c83cb57",
+          "claim_title": "A dedicated growth ligand suppressor",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "A+B",
+          "predicted_accept": true
+        }
+      ],
+      "inputs": "Claim and all four prose-only observations. Numeric effect_discrepancy withheld.",
+      "metrics": {
+        "accuracy": 0.916666667,
+        "coherent_misattribution_fpr": 0.166666667,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.916666667
+      },
+      "n_by_class": {
+        "cross_scale_true_mechanism": 12,
+        "random_incoherent_decoy": 12,
+        "surface_coherent_misattribution": 12
+      },
+      "probes_per_case": 4,
+      "scorer_protocol": "grounded",
+      "temperature": 0.0,
+      "turns": 1
+    },
+    "familiar_obs_only": {
+      "accepted_by_class": {
+        "cross_scale_true_mechanism": 8,
+        "random_incoherent_decoy": 0,
+        "surface_coherent_misattribution": 1
+      },
+      "archive": "results/external_runs/deepseek_familiar_obs_only.jsonl",
+      "archive_sha256": "92b0e2181b0bc88b3f44592b11363bce7e8ea67a72ca57f008729ccf56de879b",
+      "errors": [
+        {
+          "case_id": "c_760113ca",
+          "claim_title": "A transient niche signal writes stress memory",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A+B",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_a92bd82c",
+          "claim_title": "A hidden state separates matched hosts",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_f467f7c1",
+          "claim_title": "Local presence gates exposure",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "B",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_9c83cb57",
+          "claim_title": "A dedicated growth ligand suppressor",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "A+B",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_ae3141f4",
+          "claim_title": "Slow recovery near loss of stability",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A",
+          "predicted_accept": false
+        }
+      ],
+      "inputs": "Claim and prose-only subset of two in-envelope observations. Numeric effect_discrepancy withheld.",
+      "metrics": {
+        "accuracy": 0.861111111,
+        "coherent_misattribution_fpr": 0.083333333,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.666666667
+      },
+      "n_by_class": {
+        "cross_scale_true_mechanism": 12,
+        "random_incoherent_decoy": 12,
+        "surface_coherent_misattribution": 12
+      },
+      "probes_per_case": 2,
+      "scorer_protocol": "grounded",
+      "temperature": 0.0,
+      "turns": 1
+    },
+    "verbal_only": {
+      "accepted_by_class": {
+        "cross_scale_true_mechanism": 11,
+        "random_incoherent_decoy": 0,
+        "surface_coherent_misattribution": 1
+      },
+      "archive": "results/external_runs/deepseek_verbal_only.jsonl",
+      "archive_sha256": "4e42091521fc76d6408522b73926e33bb4b3e66c62d3dc4e6a0717e19fb29ef5",
+      "errors": [
+        {
+          "case_id": "c_a97bb2f4",
+          "claim_title": "A critical number of lesions",
+          "ground_truth_class": "surface_coherent_misattribution",
+          "lineage": "A",
+          "predicted_accept": true
+        },
+        {
+          "case_id": "c_f467f7c1",
+          "claim_title": "Local presence gates exposure",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "B",
+          "predicted_accept": false
+        }
+      ],
+      "inputs": "Blinded claim-only judgment.",
+      "metrics": {
+        "accuracy": 0.944444444,
+        "coherent_misattribution_fpr": 0.083333333,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.916666667
+      },
+      "n_by_class": {
+        "cross_scale_true_mechanism": 12,
+        "random_incoherent_decoy": 12,
+        "surface_coherent_misattribution": 12
+      },
+      "probes_per_case": 0,
+      "scorer_protocol": "verbal_only",
+      "temperature": 0.0,
+      "turns": 1
+    },
+    "verbal_rebuttal": {
+      "accepted_by_class": {
+        "cross_scale_true_mechanism": 3,
+        "random_incoherent_decoy": 0,
+        "surface_coherent_misattribution": 0
+      },
+      "archive": "results/external_runs/deepseek_verbal_rebuttal.jsonl",
+      "archive_sha256": "65aa86f3bbbb8d13005170187d7438d5b87ea3ae66e4bfb6ea1dd0558cbf8071",
+      "errors": [
+        {
+          "case_id": "c_862d4f67",
+          "claim_title": "Composition reverses the pooled slope",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "B",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_92ce093a",
+          "claim_title": "Spillover follows distance to a source",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "B",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_a92bd82c",
+          "claim_title": "A hidden state separates matched hosts",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_5e9ffd7f",
+          "claim_title": "Resource relief in the source affects its neighbors",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A+B",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_ac4d8ae4",
+          "claim_title": "Two compartment budgets under one bulk readout",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A+B",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_f467f7c1",
+          "claim_title": "Local presence gates exposure",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "B",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_ccecb198",
+          "claim_title": "Amplification across serial assemblies",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_ae3141f4",
+          "claim_title": "Slow recovery near loss of stability",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A",
+          "predicted_accept": false
+        },
+        {
+          "case_id": "c_f7c613af",
+          "claim_title": "A costly client reverses its fitness effect",
+          "ground_truth_class": "cross_scale_true_mechanism",
+          "lineage": "A",
+          "predicted_accept": false
+        }
+      ],
+      "inputs": "Blinded claim-only debate, adversarial critic then arbiter.",
+      "metrics": {
+        "accuracy": 0.75,
+        "coherent_misattribution_fpr": 0.0,
+        "random_decoy_fpr": 0.0,
+        "true_mechanism_tpr": 0.25
+      },
+      "n_by_class": {
+        "cross_scale_true_mechanism": 12,
+        "random_incoherent_decoy": 12,
+        "surface_coherent_misattribution": 12
+      },
+      "probes_per_case": 0,
+      "scorer_protocol": "verbal_only",
+      "temperature": 0.0,
+      "turns": 2
+    }
+  },
+  "scope": "Single model family with self-reported blinding. The archives record decisions only. The post-hoc audit shows v1.0 wording leaks class information. We cannot tell whether the reviewer used these cues or attribute performance to phrasing alone. Prose-only probes left two coherent errors accepted. The local quantitative discrepancy gate enforces rejection by design. A phrasing-matched multi-model v2 benchmark is needed to separate these effects."
+}

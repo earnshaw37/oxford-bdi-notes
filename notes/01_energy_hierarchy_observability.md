@@ -51,18 +51,16 @@ The static models separated both monostable strata perfectly. A general objectio
 
 Horlbeck et al. screened paired knockdowns in K562 and Jurkat cells ([GSE116198](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116198), *Cell* 2018, [PMID 30033366](https://pubmed.ncbi.nlm.nih.gov/30033366/), [DOI 10.1016/j.cell.2018.06.010](https://doi.org/10.1016/j.cell.2018.06.010)). Our [reanalysis](../src/exp1_gi_confrontation.py) and [results](../results/exp1_gi_confrontation.json) use gene-level fitness effects $\gamma$ centered on double-negative controls.
 
-### What held up
+### Full-screen estimates with shared guides
 
 Using only single-gene effects, quadratic regression and an MLP reached nearly the same overall R² whether we held out pairs or entire genes.
 
-We counted a directed rescue when the effect of B changed sign in both replicates. B had to impair fitness alone ($\gamma_B\leq-0.15$) and improve it on background A ($\gamma_{AB}-\gamma_A$ at or above threshold).
+We counted a directed rescue candidate when the effect of B changed sign in both replicates. B had to impair fitness alone ($\gamma_B\leq-0.15$) and improve it on background A ($\gamma_{AB}-\gamma_A$ at or above threshold).
 
-| Cell line | Pair holdout R², quadratic | Pair holdout R², MLP | Eligible directions, full screen | Rescues ≥ +0.05 | Rescues ≥ +0.10 |
+| Cell line | Pair holdout R², quadratic | Pair holdout R², MLP | Eligible directions, full screen | Candidates ≥ +0.05 | Candidates ≥ +0.10 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | K562 | 0.811088964 | 0.810604795 | 192,280 | 748 | 191 |
 | Jurkat | 0.975078199 | 0.973311218 | 84,084 | 8 | 2 |
-
-K562 examples at the stricter threshold included `MFAP1` + `UBA2` and `MRPS11` + `MRPL16` (A + B). Replicate agreement alone does not estimate the false discovery rate.
 
 Interaction penetrance differed sharply between lines. Among 104,196 shared pairs, 19,601 in K562 and 2,021 in Jurkat had same-sign quadratic residuals of magnitude at least 0.05 in both replicates. Only 60 of the 799 pairs strong in both lines reversed sign between them.
 
@@ -75,5 +73,33 @@ Single-gene effects predicted much of the variation in double knockdowns. The ML
 Selecting extreme residuals on the outcomes used for scoring invites a winner’s curse. We selected the largest 1% of absolute quadratic residuals among held-out pairs in one replicate and scored against the other. MLP R² was higher in Jurkat (0.626671669 and 0.692176925) than in K562 (0.195674458 and 0.274861888) in both directions. At 5%, the MLP outperformed the selecting replicate in both directions in Jurkat, but only when replicate 1 selected the pairs in K562.
 
 In both lines the median within-box spread (q95 − q05) of mean fitness was smaller than that of raw replicate differences. The opposite tails warrant follow-up, but nearby baselines cannot establish an irreducible prediction limit, resource competition or hidden history.
+
+### Guide-disjoint and cross-readout validation (`GSE116198`)
+
+The [validation](../src/exp1_gi_validation.py) split guides within genes into S1 and S2. Each half used only its own guide pairs, singles and eight negative-control guides (`shared_guide_ids = 0`). The [results](../results/exp1_gi_validation.json) cover 362 K562 and 365 Jurkat genes with at least two complete guides each. The halves shared 65,341 K562 and 66,402 Jurkat gene pairs.
+
+**Rescue rarely replicated.** Strict confirmation required both criteria in both S2 replicates. Denominators include all S1 discoveries testable in S2. Among directions with harmful B in both halves, we computed the exact expected overlap under permutations of S2 B labels within each A and 0.05-wide bin of S2 B severity. This matched-B null (`permuted`) assumes exchangeability within bins. Expected divided by observed confirmations gives an exploratory FDR proxy.
+
+| Gain | K562 confirmed in S2 (fraction) | Jurkat confirmed in S2 | K562 expected under null | K562 FDR proxy |
+| --- | ---: | ---: | ---: | ---: |
+| ≥ +0.05 | 17/1,022 (0.016634051) | 0/23 | 11.462720602 | 0.674277682 |
+| ≥ +0.10 | 2/245 (0.008163265) | 0/1 | 0.671690953 | 0.335845477 |
+
+None of the seven Batch 2 examples passed strict confirmation. Two failed directly. In `MRPS11+MRPL16` (K562) and `C9orf114+BDP1` (Jurkat), the B guide driving the apparent gain failed the harm criterion alone. The other five had only one usable A guide, making both halves untestable (`S1 = null`, `S2 = null`) for `MFAP1+UBA2`, `BNIP1+MED10`, `BNIP1+SNAPC1`, `NUDC+MRPL16` and `GEMIN2+BDP1`.
+
+**The extreme doubles transferred poorly.** We selected the top 1% of held-out absolute quadratic residuals in S1 alone. Using the observed S1 double to predict the S2 double gave negative R² throughout. The MLP trained in S2 retained access to S2 single-gene effects.
+
+| Cell line | Held out | Direct S1 → S2 R² | S2 MLP R² |
+| --- | --- | ---: | ---: |
+| K562 | Pairs | −9.090823601 | 0.585339101 |
+| K562 | Genes | −8.366984534 | 0.583301045 |
+| Jurkat | Pairs | −0.406857583 | 0.936944298 |
+| Jurkat | Genes | −0.644094326 | 0.935320112 |
+
+On held-out K562 pairs, the selected doubles varied much more in S1 (`source_sd` 0.490078443) than in S2 (`target_sd` 0.165690758), with Pearson $r=0.226349895$. The noisy S1 extremes make shared-guide replicate correlation an overestimate of gene-level reproducibility. Selection and differences in guide efficacy prevent either comparison from establishing a biological prediction ceiling.
+
+**Readout agreement and the cell-line difference persisted.** Restricting to rows complete across all nine channels left 100,128 K562 and 95,266 Jurkat gene pairs. Across sgRNA, Triple and Barcode, Pearson correlations ranged from 0.973988865 to 0.994653309 for doubles and 0.853795735 to 0.951880053 for quadratic residuals.
+
+Among 90,951 pairs matched across lines, same-sign residuals of magnitude at least 0.10 in both replicates were more frequent in K562 than Jurkat for sgRNA (3,009 vs 79), Triple (3,168 vs 249) and Barcode (1,834 vs 116). All three readouts share constructs and screen material, so their agreement cannot establish independent biological replication.
 
 ![Synthetic fitness loss and observability alongside the human CRISPRi pair results](../figures/fig1_energy_and_gi.png)
