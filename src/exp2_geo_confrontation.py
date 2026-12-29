@@ -152,8 +152,13 @@ def single_cell(path):
                   "estimates exclude zero-depth cells. Shares divide each group's sum by the "
                   "corresponding total. Ratios divide the KRT-like mean by the MEL-like mean. "
                   "Empty means and zero-denominator ratios are null.",
-        "donors": "[UNVERIFIED / 待核] GEO overall design says two patients, sample titles list donors "
-                  "1, 2 and 3 with replicated material. No donor assignment applied.",
+        "donors": "Baron et al. (2025, PMC12204749, Results, scRNA-seq methods and Fig. 2a–b) "
+                  "and the GSE291160 design describe two patients and inDrop. Figshare 28281845 "
+                  "(project 234914) describes two tumors and 10x but supplies four matrices. "
+                  "GEO GSM8830227–GSM8830230 list donor 1, donor 2, donor 3 rep 1 and donor 3 "
+                  "rep 2 on four batch dates (2018-08-17, 2019-04-02, 2019-08-29, 2019-09-26). "
+                  "[UNVERIFIED / 待核] Donor count, sample mapping and platform discrepancy "
+                  "await author reconciliation. No donor assignment applied.",
         "caution": "MEL-like is a melanocytic proxy. Matrix depth, sparse detection and "
                    "replicate dependence limit cell-level inference. Pooled means weight cells "
                    "equally and can reflect sample composition. Pooled rho ignores sample nesting. "
@@ -344,8 +349,13 @@ def run(data_dir=ROOT / "data_cache", download=False):
     sc_path, roi_path = [cached_file(data_dir, name, download) for name in FILES]
     return {
         "modules": MODULES,
-        "scope": "Expression proxies only. [UNVERIFIED / 待核] Mutation burden is unavailable "
-                 "in these expression inputs. No genotype or causal inference.",
+        "scope": "Expression proxies only. PMC12204749 (Results and GeoMx methods) places the "
+                 "eight primary GeoMx melanomas within an 18-tumor cohort profiled separately "
+                 "by bulk WES (nine desmosome-mutated and nine wild-type). Mutation metadata "
+                 "are reported in Supplementary Table 2 and Figshare 28281854 (no explicit "
+                 "license metadata), outside GSE291159_All_Data_WTA.xlsx. [UNVERIFIED / 待核] "
+                 "Mutation burden and linkage to these segments are unavailable in the analyzed "
+                 "expression inputs. No genotype or causal inference.",
         "GSE291160": single_cell(sc_path), "GSE291159": spatial(roi_path),
     }
 

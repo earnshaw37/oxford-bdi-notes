@@ -36,4 +36,25 @@ The strict ID check lost sensitivity when low and high histories received weight
 
 Bootstrap agreement, the ID threshold of R² < 0.75 and probes restricted to subcritical loads or primary fractions in $[0.3,0.5]$ detected no failures. The grounded critic raised no false alarms in the single-well or melanoma-driven controls. Its probes were chosen for these mechanisms. Its repairs used noiseless early stress or resolved K adhesion, with assay sensitivity quantified in the preceding notes.
 
-[UNVERIFIED / 待核] Live language-model behavior remains untested. Gaussian votes and bootstrap agreement address different parts of the audit.
+## Frozen structured audit benchmark
+
+The [36 frozen cases](../benchmarks/exp3_audit_cases.json) include 12 random decoys, 12 coherent misattributions and 12 true mechanisms. Both scores and probe outcomes were set by design. In one scenario, two explanations fit the bulk adhesion signal in primary biopsies. Only the niche mechanism predicts that reducing keratinocyte adhesion alone increases melanoma growth.
+
+The [scorer](../src/exp3_structured_benchmark.py) ran six proxy auditors in `local_deterministic_proxy` mode. Here a positive decision means accepting a claim. All six rejected every random decoy in the [saved results](../results/exp3_structured_benchmark.json).
+
+| Proxy auditor | Probes per case | Coherent false positive rate (FPR) | True mechanism sensitivity (TPR) |
+| --- | --- | --- | --- |
+| `coherence_single_agent` | 0 | 1 | 0 |
+| `symmetric_verbal_consensus` | 0 | 1 | 0.583333333 |
+| `adversarial_verbal_skeptic` | 0 | 1 | 0 |
+| `in_distribution_metric_critic` | 0 | 1 | 1 |
+| `restricted_probe_auditor` | 2 | 1 | 1 |
+| `counterfactual_probe_auditor` | 4 | 0 | 1 |
+
+Every coherent misattribution outranked every true mechanism on the mean verbal score. The discrete ROC was inverted (AUC = 0). By the time a higher threshold excluded one coherent decoy, it had excluded every true mechanism.
+
+With perfect reliability, the two familiar probes gave a coherent FPR of 1. Adding one randomly chosen outside probe reduced it to 1/6 in expectation. Adding both reduced it to zero. Requiring every probe to pass also compounds errors. At 90% reliability per independent probe, the expected four-probe TPR falls to $0.9^4 = 0.6561$ (65.61%).
+
+![Figure 4. Verbal ranking and the effect of probe choice on audit performance.](../figures/fig4_rebuttal_roc_and_audit.png)
+
+**[UNVERIFIED / 待核] External live LLM API evaluation.** The scorer makes no API calls. A future evaluation can use `--export-inputs` to omit answers and proxy scores, then score one Boolean decision per case with `--predictions`. Use the same `--protocol` for both steps, either `verbal_only` or `grounded`. The latter includes each probe's observation and numeric discrepancy. The public cases leave reviewer blinding unverified.
